@@ -11,7 +11,6 @@ html, body, #__nuxt {
 }
 
 body {
-  font-size: rem(20);
   font-family: var(--font-family-base), sans-serif;
   color: var(--dark);
   background-color: var(--light);
@@ -20,6 +19,25 @@ body {
 #__nuxt {
   display: flex;
   flex-direction: column;
+}
+
+h1, .h1 {
+  @include fluid-text(140, 80);
+}
+h2, .h2 {
+  @include fluid-text(120, 50);
+}
+h3, .h3 {
+  font-size: rem(60);
+}
+h4, .h4 {
+  font-size: rem(30);
+}
+h5, .h5 {
+  font-size: rem(24);
+}
+h6, .h6 {
+  font-size: rem(20);
 }
 
 a,

@@ -8,6 +8,7 @@ export interface MenuLinkWithIcon {
     id: number
     icon: Component
     href: string
+    title?: string
 }
 
 export interface MenuLinkFull extends MenuLinkWithIcon {

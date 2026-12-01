@@ -15,7 +15,7 @@ defineProps<{
     <ul class="flex flex-col gap-4">
       <li v-for="link in links"
           :key="link.id"
-          class="text-base font-medium"
+          class="font-medium"
       >
         <NuxtLink :to="link.href">{{link.label}}</NuxtLink>
       </li>

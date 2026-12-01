@@ -36,7 +36,10 @@ import {headerActionLinks, headerMenuLinks} from "~/data/header.ts";
                :key="link.id"
                class="recolor-svg flex-center border-r border-gray-800 py-6 px-3"
           >
-            <NuxtLink :to="link.href">
+            <NuxtLink :to="link.href"
+                      :title="link.title"
+                      :aria-label="link.title"
+            >
               <Component :is="link.icon" />
             </NuxtLink>
           </div>
@@ -45,8 +48,8 @@ import {headerActionLinks, headerMenuLinks} from "~/data/header.ts";
     </div>
 
     <div class="container flex flex-col gap-2 text-center p-3">
-      <p>Members : Free Shipping on Orders $50+</p>
-      <a href="#" class="text-xl font-semibold underline">Join now</a>
+      <p class="text-lg leading-none">Members : Free Shipping on Orders $50+</p>
+      <a href="#" class="text-xl font-semibold underline leading-none">Join now</a>
     </div>
   </header>
 

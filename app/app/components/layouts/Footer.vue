@@ -57,7 +57,7 @@ const year = new Date().getFullYear()
           <ul class="flex items-center justify-between gap-3">
             <li v-for="link in footerBottomMenuLinks"
                 :key="link.id"
-                class="recolor-svg text-base font-medium"
+                class="recolor-svg font-medium"
             >
               <NuxtLink :to="link.href" class="flex items-center gap-2.5">
                 <Icon v-if="'icon' in link" :name="link.icon" :size="20"/>
