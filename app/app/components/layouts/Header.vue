@@ -2,14 +2,21 @@
 import logo from '~/assets/images/Logo.svg';
 
 import {headerActionLinks, headerMenuLinks} from "~/data/header.ts";
+import BurgerMenu from "~/components/layouts/BurgerMenu.vue";
+
+const isTablet = useMediaQuery('(max-width: 1023px)')
+
+const visibleActionLinks = computed(() => {
+  return isTablet.value ? headerActionLinks.filter(l => l.id !== 2) : headerActionLinks
+})
 </script>
 
 <template>
 
   <header>
     <div class="border-b border-gray-800">
-      <div class="container grid grid-cols-[140fr_910fr_330fr]">
-        <div class="flex items-center border-r border-gray-800 py-9 px-3">
+      <div class="container flex justify-between gap-3 lg:gap-0 lg:grid grid-cols-[140fr_910fr_330fr] py-6 lg:py-0">
+        <div class="flex items-center lg:border-r border-gray-800 lg:py-9 lg:px-3">
           <NuxtLink to="/">
             <NuxtImg :src="logo"
                      alt="Nike"
@@ -20,7 +27,7 @@ import {headerActionLinks, headerMenuLinks} from "~/data/header.ts";
           </NuxtLink>
         </div>
 
-        <nav class="border-r border-gray-800 py-9 px-3">
+        <nav class="hidden lg:block border-r border-gray-800 py-9 px-3">
           <ul class="h5 flex-center gap-8">
             <li v-for="link in headerMenuLinks"
                 :key="link.label"
@@ -31,10 +38,10 @@ import {headerActionLinks, headerMenuLinks} from "~/data/header.ts";
           </ul>
         </nav>
 
-        <div class="grid grid-cols-3">
-          <div v-for="link in headerActionLinks"
+        <div class="grid grid-cols-3 gap-4 lg:gap-0">
+          <div v-for="link in visibleActionLinks"
                :key="link.id"
-               class="recolor-svg flex-center border-r border-gray-800 py-6 px-3"
+               class="recolor-svg flex-center lg:border-r border-gray-800 lg:py-6 lg:px-3"
           >
             <NuxtLink :to="link.href"
                       :title="link.title"
@@ -43,13 +50,15 @@ import {headerActionLinks, headerMenuLinks} from "~/data/header.ts";
               <Component :is="link.icon" />
             </NuxtLink>
           </div>
+
+          <BurgerMenu v-if="isTablet"/>
         </div>
       </div>
     </div>
 
     <div class="container flex flex-col gap-2 text-center p-3">
       <p class="text-lg leading-none">Members : Free Shipping on Orders $50+</p>
-      <a href="#" class="h6 font-semibold underline leading-none">Join now</a>
+      <a href="#" class="h6 !font-semibold underline leading-none">Join now</a>
     </div>
   </header>
 

@@ -6,6 +6,7 @@ export default defineNuxtConfig({
     modules: [
         '@pinia/nuxt',
         '@nuxt/image',
+        '@vueuse/nuxt',
     ],
     css: [
         '~/assets/styles/global.css',
