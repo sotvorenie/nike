@@ -9,3 +9,7 @@ export interface MenuLinkWithIcon {
     icon: Component
     href: string
 }
+
+export interface MenuLinkFull extends MenuLinkWithIcon {
+    label: string
+}

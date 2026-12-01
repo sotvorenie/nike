@@ -1,4 +1,4 @@
-import type {MenuLink, MenuLinkWithIcon} from "~/types/menuLink.ts";
+import type {MenuLink, MenuLinkFull, MenuLinkWithIcon} from "~/types/menuLink.ts";
 
 import FacebookIcon from "~/components/icons/socials/FacebookIcon.vue";
 import InstagramIcon from "~/components/icons/socials/InstagramIcon.vue";
@@ -126,10 +126,11 @@ export const footerSocialLinks: MenuLinkWithIcon[] = [
     },
 ]
 
-export const footerBottomMenuLinks: Array<MenuLink | MenuLinkWithIcon> = [
+export const footerBottomMenuLinks: Array<MenuLink | MenuLinkFull> = [
     {
         id: 1,
         icon: LocationIcon,
+        label: 'Australia',
         href: '#',
     },
     {

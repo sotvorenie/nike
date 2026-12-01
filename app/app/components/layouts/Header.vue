@@ -7,18 +7,20 @@ import {headerActionLinks, headerMenuLinks} from "~/data/header.ts";
 <template>
 
   <header>
-    <div class="container">
-      <div class="grid grid-cols-[200fr_910fr_330fr] border border-b-gray-800">
-        <div class="flex-center border border-r-gray-800 py-9 px-3">
-          <NuxtImg :src="logo"
-                   alt="Nike"
-                   width="80"
-                   height="29"
-                   class="w-15 md:w-20"
-          />
+    <div class="border-b border-gray-800">
+      <div class="container grid grid-cols-[140fr_910fr_330fr]">
+        <div class="flex items-center border-r border-gray-800 py-9 px-3">
+          <NuxtLink to="/">
+            <NuxtImg :src="logo"
+                     alt="Nike"
+                     width="80"
+                     height="29"
+                     class="w-15 md:w-20"
+            />
+          </NuxtLink>
         </div>
 
-        <nav class="border border-r-gray-800 py-9 px-3">
+        <nav class="border-r border-gray-800 py-9 px-3">
           <ul class="flex-center gap-8 text-2xl">
             <li v-for="link in headerMenuLinks"
                 :key="link.label"
@@ -29,10 +31,10 @@ import {headerActionLinks, headerMenuLinks} from "~/data/header.ts";
           </ul>
         </nav>
 
-        <div class="grid grid-cols-3 py-6 mr-15">
+        <div class="grid grid-cols-3">
           <div v-for="link in headerActionLinks"
                :key="link.id"
-               class="flex-center border border-r-gray-800 px-3"
+               class="recolor-svg flex-center border-r border-gray-800 py-6 px-3"
           >
             <NuxtLink :to="link.href">
               <Component :is="link.icon" />
@@ -40,11 +42,11 @@ import {headerActionLinks, headerMenuLinks} from "~/data/header.ts";
           </div>
         </div>
       </div>
+    </div>
 
-      <div class="flex flex-col gap-2 text-center p-3">
-        <p>Members : Free Shipping on Orders $50+</p>
-        <a href="#" class="text-xl font-semibold underline">Join now</a>
-      </div>
+    <div class="container flex flex-col gap-2 text-center p-3">
+      <p>Members : Free Shipping on Orders $50+</p>
+      <a href="#" class="text-xl font-semibold underline">Join now</a>
     </div>
   </header>
 

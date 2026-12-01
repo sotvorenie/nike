@@ -7,7 +7,7 @@ import Footer from "~/components/layouts/Footer.vue";
 
   <Header/>
 
-  <main>
+  <main class="grow">
     <slot/>
   </main>
 

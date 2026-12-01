@@ -6,11 +6,20 @@
   }
 }
 
+html, body, #__nuxt {
+  height: 100%;
+}
+
 body {
   font-size: rem(20);
   font-family: var(--font-family-base), sans-serif;
   color: var(--dark);
   background-color: var(--light);
+}
+
+#__nuxt {
+  display: flex;
+  flex-direction: column;
 }
 
 a,
@@ -26,6 +35,13 @@ svg * {
           border-color var(--transition-duration),
           opacity var(--transition-duration),
           transform var(--transition-duration);
+}
+
+a {
+
+  @include hover() {
+    color: var(--red);
+  }
 }
 
 button {
