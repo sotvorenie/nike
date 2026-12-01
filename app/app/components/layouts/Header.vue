@@ -2,9 +2,10 @@
 import logo from '~/assets/images/Logo.svg';
 
 import {headerActionLinks, headerMenuLinks} from "~/data/header.ts";
+
 import BurgerMenu from "~/components/layouts/BurgerMenu.vue";
 
-const isTablet = useMediaQuery('(max-width: 1023px)')
+const {isTablet} = useResponsive()
 
 const visibleActionLinks = computed(() => {
   return isTablet.value ? headerActionLinks.filter(l => l.id !== 2) : headerActionLinks
