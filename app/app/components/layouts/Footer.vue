@@ -69,7 +69,7 @@ const year = new Date().getFullYear()
       </div>
 
       <div class="text-sm text-center">
-        © <time :datetime="String(year)">{{year}}</time> Olrich Redesign  | All Rights Reserved
+        © <time :datetime="String(year)">{{year}}</time> by Sotvorenie (Витос)  | All Rights Reserved
       </div>
     </div>
   </footer>
