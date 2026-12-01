@@ -1,0 +1,36 @@
+@use 'helpers' as *;
+
+:root {
+  --light: #FFFFFF;
+  --dark: #151414;
+
+  --brown-300: #240404;
+  --brown-200: #827070;
+  --brown-100: #CAC2C2;
+
+  --gray-900: #838383;
+  --gray-800: #B4B4B3;
+  --gray-700: #BBBBBB;
+  --gray-600: #DFD8D8;
+  --gray-500: #E3DADA;
+  --gray-400: #D9D9D9;
+  --gray-300: #DBDBD8;
+  --gray-200: #F4EDED;
+  --gray-100: #F6F6F6;
+
+  --green-300: #4A6634;
+  --green-200: #72B778;
+  --green-100: #ABBB70;
+
+  --red: #F37373;
+  --yellow: #E5BE67;
+
+  --font-family-base: 'Inter';
+  --font-family-accent: 'Anton';
+
+  --container-width: #{rem(1320)};
+  --container-padding-x: #{rem(30)};
+
+  --transition-duration: 0.2s;
+  --transition-duration-long: 0.5s;
+}

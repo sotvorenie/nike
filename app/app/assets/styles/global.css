@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme inline {
+    --color-light: var(--light);
+    --color-dark: var(--dark);
+    --color-brown-100: var(--brown-100);
+    --color-brown-200: var(--brown-200);
+    --color-brown-300: var(--brown-300);
+    --color-gray-100: var(--gray-100);
+    --color-gray-200: var(--gray-200);
+    --color-gray-300: var(--gray-300);
+    --color-gray-400: var(--gray-400);
+    --color-gray-500: var(--gray-500);
+    --color-gray-600: var(--gray-600);
+    --color-gray-700: var(--gray-700);
+    --color-gray-800: var(--gray-800);
+    --color-gray-900: var(--gray-900);
+    --color-green-100: var(--green-100);
+    --color-green-200: var(--green-200);
+    --color-green-300: var(--green-300);
+    --color-red: var(--red);
+    --color-yellow: var(--yellow);
+    --font-accent: 'Anton', sans-serif;
+}
+
+@utility abs-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+}
+
+@utility abs-x {
+    position: absolute;
+    left: 50%;
+    translate: -50%;
+}
+
+@utility abs-y {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+}
+
+@utility square-* {
+    width: calc(var(--spacing) * --value(number)) !important;
+    min-width: calc(var(--spacing) * --value(number)) !important;
+    height: calc(var(--spacing) * --value(number)) !important;
+    min-height: calc(var(--spacing) * --value(number)) !important;
+}
+
+@utility line-clamp-* {
+    display: -webkit-box;
+    -webkit-line-clamp: --value(integer);
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-wrap: break-word;
+}
+
+@utility flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
