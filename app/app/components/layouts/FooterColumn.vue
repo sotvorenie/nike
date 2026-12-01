@@ -10,7 +10,7 @@ defineProps<{
 <template>
 
   <div class="flex flex-col gap-4">
-    <span class="text-light font-accent text-2xl uppercase">{{title}}</span>
+    <span class="h5 text-light font-accent uppercase">{{title}}</span>
 
     <ul class="flex flex-col gap-4">
       <li v-for="link in links"

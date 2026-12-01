@@ -23,7 +23,7 @@ const year = new Date().getFullYear()
           <ul class="flex flex-col gap-4">
             <li v-for="link in footerMainLinks"
                 :key="link.id"
-                class="font-accent text-2xl uppercase"
+                class="h5 font-accent uppercase"
             >
               <NuxtLink :to="link.href">{{link.label}}</NuxtLink>
             </li>
@@ -38,7 +38,7 @@ const year = new Date().getFullYear()
           </div>
 
           <div class="flex flex-col gap-4">
-            <span class="text-light font-accent text-2xl uppercase">Social</span>
+            <span class="h5 text-light font-accent uppercase">Social</span>
 
             <ul class="flex items-center gap-6.5">
               <li v-for="link in footerSocialLinks"

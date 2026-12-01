@@ -2,7 +2,7 @@
 defineProps<{
   name: Component
   size: number
-  laptopSize?: number
+  mobileSize?: number
   recolor?: boolean
 }>()
 </script>
@@ -16,7 +16,7 @@ defineProps<{
   >
     <Component :is="name" :style="{
       '--desk-sz': `${size / 16}rem`,
-      '--lap-sz': `${(laptopSize || size) / 16}rem`,
+      '--mob-sz': `${(mobileSize || size) / 16}rem`,
     }"/>
   </i>
 
@@ -24,16 +24,16 @@ defineProps<{
 
 <style scoped>
 .icon-box svg {
-  --lap-sz: 20px;
+  --mob-sz: 20px;
   --desk-sz: 20px;
 
-  width: var(--lap-sz) !important;
-  min-width: var(--lap-sz) !important;
-  height: var(--lap-sz) !important;
-  min-height: var(--lap-sz) !important;
+  width: var(--mob-sz) !important;
+  min-width: var(--mob-sz) !important;
+  height: var(--mob-sz) !important;
+  min-height: var(--mob-sz) !important;
 }
 
-@media (min-width: 1920px) {
+@media (min-width: 1023px) {
   .icon-box svg {
     min-width: var(--desk-sz) !important;
     width: var(--desk-sz) !important;

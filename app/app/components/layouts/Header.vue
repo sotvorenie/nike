@@ -21,7 +21,7 @@ import {headerActionLinks, headerMenuLinks} from "~/data/header.ts";
         </div>
 
         <nav class="border-r border-gray-800 py-9 px-3">
-          <ul class="flex-center gap-8 text-2xl">
+          <ul class="h5 flex-center gap-8">
             <li v-for="link in headerMenuLinks"
                 :key="link.label"
                 class="font-medium"
@@ -49,7 +49,7 @@ import {headerActionLinks, headerMenuLinks} from "~/data/header.ts";
 
     <div class="container flex flex-col gap-2 text-center p-3">
       <p class="text-lg leading-none">Members : Free Shipping on Orders $50+</p>
-      <a href="#" class="text-xl font-semibold underline leading-none">Join now</a>
+      <a href="#" class="h6 font-semibold underline leading-none">Join now</a>
     </div>
   </header>
 
