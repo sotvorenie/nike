@@ -5,8 +5,10 @@ import IndexBannersSlider from "~/components/blocks/index/IndexBannersSlider.vue
 
 <template>
 
-  <IndexBannersSlider/>
+  <div>
+    <IndexBannersSlider/>
 
-  <IndexAbout/>
+    <IndexAbout/>
+  </div>
 
 </template>
