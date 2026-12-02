@@ -7,36 +7,63 @@ defineOptions({ name: 'CurvedText' })
 interface Props {
   text: string
   size: number
+  mobileSize: number
   radius: number
+  mobileRadius: number
   position?: 'top' | 'bottom'
   fontSize?: number
+  mobileFontSize?: number
   fontWeight?: string | number
   fontFamily?: string
   color?: string
   letterSpacing?: number
+  mobileLetterSpacing?: number
 }
 
 const props = withDefaults(defineProps<Props>(), {
   position: 'top',
   fontSize: 16,
+  mobileFontSize: 16,
   fontWeight: 600,
   fontFamily: 'inherit',
   color: 'currentColor',
   letterSpacing: 0,
+  mobileLetterSpacing: 0,
 })
 
-const id = `curve-${useId()}`
-const center = computed(() => props.size / 2)
+const { isMobile } = useResponsive()
 
+const id = `curve-${useId()}`
+
+const adaptiveSize = computed(() =>
+    isMobile.value ? props.mobileSize : props.size
+)
+
+const adaptiveRadius = computed(() =>
+    isMobile.value ? props.mobileRadius : props.radius
+)
+
+const adaptiveFontSize = computed(() =>
+    isMobile.value ? props.mobileFontSize : props.fontSize
+)
+
+const adaptiveLetterSpacing = computed(() =>
+    isMobile.value ? props.mobileLetterSpacing : props.letterSpacing
+)
+
+const center = computed(() => adaptiveSize.value / 2)
 
 const path = computed(() => {
-  const r = props.radius / 2
+  const r = adaptiveRadius.value / 2
   const c = center.value
 
-  // Дополнительная длина дуги для текста
+  const textWidth =
+      props.text.length * adaptiveFontSize.value * 0.6 +
+      Math.max(0, props.text.length - 1) * adaptiveLetterSpacing.value
+
   const extraAngle = Math.min(
       80,
-      (props.text.length * props.fontSize * 0.6 / r) * (180 / Math.PI)
+      (textWidth / r) * (180 / Math.PI)
   )
 
   const startAngle = props.position === 'top'
@@ -49,6 +76,7 @@ const path = computed(() => {
 
   const point = (angle: number) => {
     const rad = angle * Math.PI / 180
+
     return {
       x: c + r * Math.cos(rad),
       y: c - r * Math.sin(rad),
@@ -68,7 +96,7 @@ const path = computed(() => {
 <template>
   <svg
       class="curved-text"
-      :viewBox="`0 0 ${size} ${size}`"
+      :viewBox="`0 0 ${adaptiveSize} ${adaptiveSize}`"
       xmlns="http://www.w3.org/2000/svg"
   >
     <defs>
@@ -77,10 +105,10 @@ const path = computed(() => {
 
     <text
         :fill="color"
-        :font-size="fontSize"
+        :font-size="adaptiveFontSize"
         :font-weight="fontWeight"
         :font-family="fontFamily"
-        :letter-spacing="letterSpacing"
+        :letter-spacing="adaptiveLetterSpacing"
     >
       <textPath
           :href="`#${id}`"

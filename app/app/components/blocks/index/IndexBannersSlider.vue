@@ -35,7 +35,7 @@ import Skeleton from "~/components/ui/Skeleton.vue";
 
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 .banner-swiper {
   --autoplay-delay: 4000ms;
 
@@ -46,6 +46,16 @@ import Skeleton from "~/components/ui/Skeleton.vue";
   --swiper-pagination-bullet-border-radius: 10px;
   --swiper-pagination-bullet-inactive-color: var(--light);
   --swiper-pagination-bullet-inactive-opacity: 0.4;
+
+  @media (max-width: 767px) {
+    --swiper-pagination-bottom: 1.375rem;
+    --swiper-pagination-bullet-horizontal-gap: 0.3125rem;
+    --swiper-pagination-bullet-width: 1.25rem;
+    --swiper-pagination-bullet-height: 0.375rem;
+    --swiper-pagination-bullet-border-radius: 10px;
+    --swiper-pagination-bullet-inactive-color: var(--light);
+    --swiper-pagination-bullet-inactive-opacity: 0.4;
+  }
 }
 
 :global(.swiper-pagination-bullet-active) {
