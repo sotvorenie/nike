@@ -38,7 +38,7 @@ const visibleLastBottomMenuLinks = computed(() => {
             </li>
           </ul>
 
-          <div class="grid grid-cols-3 gap-10 xl:gap-29">
+          <div class="grid md:grid-cols-3 gap-10 xl:gap-29">
             <FooterColumn title="Get help" :links="footerGetHelpLinks"/>
 
             <FooterColumn title="About nike" :links="footerAboutNikeLinks"/>
@@ -70,7 +70,7 @@ const visibleLastBottomMenuLinks = computed(() => {
       </div>
 
       <FooterBottomLinks v-if="isMobile"
-                         class="mt-7.5"
+                         class="mt-6"
                          :links="visibleLastBottomMenuLinks"
       />
     </div>
