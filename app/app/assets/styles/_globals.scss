@@ -11,6 +11,10 @@ html, body, #__nuxt {
   overflow-x: hidden;
 }
 
+html, body {
+  overflow: hidden;
+}
+
 body {
   font-family: var(--font-family-base), sans-serif;
   color: var(--dark);
@@ -85,4 +89,31 @@ button {
 
 .overflow-y-auto {
   overflow-x: hidden;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--red) var(--gray-700);
+}
+::-webkit-scrollbar {
+  width: rem(8);
+  height: rem(8);
+}
+::-webkit-scrollbar-track {
+  background: var(--red);
+  border-radius: rem(8);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--red);
+  border-radius: rem(8);
+  border: 2px solid var(--gray-700);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--red);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-button {
+  display: none;
 }
