@@ -9,6 +9,8 @@ export default defineNuxtConfig({
         '@vueuse/nuxt',
     ],
     css: [
+        'swiper/css',
+        'swiper/css/pagination',
         '~/assets/styles/global.css',
         '~/assets/styles/main.scss',
     ],

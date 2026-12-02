@@ -1,0 +1,75 @@
+<script setup lang="ts">
+import {Swiper, SwiperSlide} from "swiper/vue";
+import {Pagination, Autoplay} from "swiper/modules";
+
+import {indexBanners} from "~/data";
+
+import IndexBanner from "~/components/blocks/index/IndexBanner.vue";
+
+import Skeleton from "~/components/ui/Skeleton.vue";
+</script>
+
+<template>
+
+  <section>
+    <ClientOnly>
+      <Swiper class="banner-swiper"
+              :modules="[Pagination, Autoplay]"
+              :slides-per-view="1"
+              pagination
+              loop
+              :style="{ '--autoplay-delay': '4000ms' }"
+      >
+        <SwiperSlide v-for="banner in indexBanners"
+                     :key="banner.id"
+        >
+          <IndexBanner :banner="banner"/>
+        </SwiperSlide>
+      </Swiper>
+
+      <template #fallback>
+        <Skeleton class="h-[47rem]"/>
+      </template>
+    </ClientOnly>
+  </section>
+
+</template>
+
+<style scoped>
+.banner-swiper {
+  --autoplay-delay: 4000ms;
+
+  --swiper-pagination-bottom: 2.5rem;
+  --swiper-pagination-bullet-horizontal-gap: 0.625rem;
+  --swiper-pagination-bullet-width: 2.5rem;
+  --swiper-pagination-bullet-height: 0.375rem;
+  --swiper-pagination-bullet-border-radius: 10px;
+  --swiper-pagination-bullet-inactive-color: var(--light);
+  --swiper-pagination-bullet-inactive-opacity: 0.4;
+}
+
+:global(.swiper-pagination-bullet-active) {
+  background-color: color-mix(in srgb, var(--light) 40%, transparent);
+  position: relative;
+  overflow: hidden;
+}
+:global(.swiper-pagination-bullet-active::before) {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+  background: var(--light);
+  animation: fill-progress-width var(--autoplay-delay, 4000ms) linear forwards;
+}
+
+@keyframes fill-progress-width {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+</style>

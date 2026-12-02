@@ -2,13 +2,12 @@
 
 @media (min-width: 1920px) {
   html {
-    font-size: calc(16px + (100vw - 1920px) * 0.003);
+    font-size: calc(16px + (100vw - 1920px) * 0.001);
   }
 }
 
 html, body, #__nuxt {
   height: 100%;
-  overflow-x: hidden;
 }
 
 html, body {
@@ -28,6 +27,7 @@ body {
 #__nuxt {
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
 }
 
 h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
@@ -96,16 +96,16 @@ button {
   scrollbar-color: var(--red) var(--gray-700);
 }
 ::-webkit-scrollbar {
-  width: rem(8);
-  height: rem(8);
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--red);
-  border-radius: rem(8);
+  background: var(--gray-700);
+  border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb {
   background: var(--red);
-  border-radius: rem(8);
+  border-radius: 8px;
   border: 2px solid var(--gray-700);
 }
 ::-webkit-scrollbar-thumb:hover {

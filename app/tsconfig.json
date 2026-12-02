@@ -14,5 +14,9 @@
     {
       "path": "./.nuxt/tsconfig.node.json"
     }
+  ],
+  "extends": "./.nuxt/tsconfig.json",
+  "include": [
+    "types/**/*.d.ts"
   ]
 }
