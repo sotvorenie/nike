@@ -4,6 +4,7 @@ import {products} from "~/data/products.ts";
 import IndexAbout from "~/components/blocks/index/about/IndexAbout.vue";
 import IndexBannersSlider from "~/components/blocks/index/banner/IndexBannersSlider.vue";
 import IndexShopByCollection from "~/components/blocks/index/IndexShopByCollection.vue";
+import IndexNewCollection from "~/components/blocks/index/IndexNewCollection.vue";
 
 import ProductsSliderSection from "~/components/common/productsSliderSection/ProductsSliderSection.vue";
 </script>
@@ -19,6 +20,8 @@ import ProductsSliderSection from "~/components/common/productsSliderSection/Pro
     />
 
     <IndexShopByCollection/>
+
+    <IndexNewCollection/>
 
     <IndexAbout/>
   </div>

@@ -71,3 +71,18 @@ export const shopByCollection = [
         imgSrc: '/images/shopByCollection/3.png',
     },
 ]
+
+export const newCollection = [
+    {
+        id: 1,
+        title: 'NIKE X SPACE JAME : A NEW LEGACY',
+        about: 'To celebrate the release of Space Jam: A New Legacy, Nike and Converse have joined forces to create an apparel and footwear collection worthy of Bugs Bunny and LeBron.',
+        imgSrc: '/images/newCollection/1.png',
+    },
+    {
+        id: 2,
+        title: 'Nike Black History Month',
+        about: 'Nike is celebrating Black History Month with a new collection highlighted by customizable Air Force 1 sneakers.',
+        imgSrc: '/images/newCollection/2.png',
+    },
+]

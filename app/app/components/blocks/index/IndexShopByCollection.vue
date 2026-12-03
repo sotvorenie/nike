@@ -28,7 +28,7 @@ const {isMobile} = useResponsive()
                      placeholder
                      loading="lazy"
                      :alt="card.title"
-                     class="transition-transform duration-500 hover:scale-105 will-change-transform"
+                     class="upscale-in-hover"
             />
           </NuxtLink>
 

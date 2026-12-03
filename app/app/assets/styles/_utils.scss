@@ -47,3 +47,12 @@
     }
   }
 }
+
+.upscale-in-hover {
+  transition: transform var(--transition-duration-long);
+  will-change: transform;
+
+  @include hover() {
+    transform: scale(1.05);
+  }
+}
