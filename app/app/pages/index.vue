@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {products} from "~/data/products.ts";
 
-import IndexAbout from "~/components/blocks/index/about/IndexAbout.vue";
+import IndexAbout from "~/components/blocks/index/IndexAbout.vue";
 import IndexBannersSlider from "~/components/blocks/index/banner/IndexBannersSlider.vue";
 import IndexShopByCollection from "~/components/blocks/index/IndexShopByCollection.vue";
 import IndexNewCollection from "~/components/blocks/index/IndexNewCollection.vue";

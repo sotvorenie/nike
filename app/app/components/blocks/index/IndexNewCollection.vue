@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import {indexNewCollectionData} from "~/data";
 
 import SectionHeader from "~/components/common/SectionHeader.vue";
-import {newCollection} from "~/data";
 </script>
 
 <template>
@@ -11,7 +11,7 @@ import {newCollection} from "~/data";
       <SectionHeader title="Our new collection"/>
 
       <ul class="grid md:grid-cols-2 gap-x-10 gap-y-12">
-        <li v-for="card in newCollection"
+        <li v-for="card in indexNewCollectionData"
             :key="card.id"
             class="flex flex-col gap-6 md:gap-4"
         >

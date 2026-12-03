@@ -1,6 +1,6 @@
 import type {Banner} from "~/types/banner.ts";
 
-export const indexBanners: Banner[] = [
+export const indexBannersData: Banner[] = [
     {
         id: 1,
         imageSrc: '/images/products/1.png',
@@ -51,7 +51,20 @@ export const indexBanners: Banner[] = [
     },
 ]
 
-export const shopByCollection = [
+export const indexAboutData = [
+    {
+        id: 1,
+        title: 'IT STARTED WITH A HANDSHAKE',
+        text: 'It started with a handshake. Two visionaries, Bill Bowerman and his University of Oregon runner Phil Knight, thought they could do a better job of designing and selling shoes to runners. They were right. Today Nike is the world’s leading innovator in athletic footwear, apparel, equipment and accessories. Along the way, Nike helped the world’s best athletes win races, games and championships.',
+    },
+    {
+        id: 2,
+        title: 'WE LEAD WITH INNOVATIVE PRODUCT',
+        text: 'True innovation isn’t just new and different. It’s new and better. It’s surprising. Sometimes it’s shocking. Nobody does that better than Nike. Yet we know you can’t anoint yourself as innovative the consumer ultimately decides that for themselves. That’s why we spend so much time with athletes and consumers listening, observing, studying and then creating products that enhance athletic performance and overall consumer experiences.',
+    },
+]
+
+export const indexShopByCollectionData = [
     {
         id: 1,
         href: '#',
@@ -72,7 +85,7 @@ export const shopByCollection = [
     },
 ]
 
-export const newCollection = [
+export const indexNewCollectionData = [
     {
         id: 1,
         title: 'NIKE X SPACE JAME : A NEW LEGACY',

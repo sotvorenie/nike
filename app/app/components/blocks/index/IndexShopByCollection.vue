@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {shopByCollection} from "~/data";
+import {indexShopByCollectionData} from "~/data";
 
 import SectionHeader from "~/components/common/SectionHeader.vue";
 
@@ -15,7 +15,7 @@ const {isMobile} = useResponsive()
       <SectionHeader title="Shop by collection" title-center-in-mobile/>
 
       <ul class="grid md:grid-cols-3 gap-10 md:gap-0">
-        <li v-for="card in shopByCollection"
+        <li v-for="card in indexShopByCollectionData"
             :key="card.id"
             class="relative flex flex-col items-center gap-6"
         >
