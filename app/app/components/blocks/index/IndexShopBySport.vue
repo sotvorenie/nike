@@ -19,7 +19,7 @@ const nextBtnRef = ref<ArrowRef | null>(null)
     <div class="container">
       <SectionHeader title="Shop by sport">
         <template #left>
-          <div class="flex items-center gap-2.5">
+          <div class="hidden md:flex items-center gap-2.5">
             <SliderArrow direction="left" ref="prevBtnRef"/>
             <SliderArrow direction="right" ref="nextBtnRef"/>
           </div>
@@ -37,7 +37,7 @@ const nextBtnRef = ref<ArrowRef | null>(null)
                   :speed="500"
                   :slides-offset-before="20"
                   :slides-offset-after="20"
-                  :slides-per-view="1.35"
+                  :slides-per-view="1.22"
                   :breakpoints="{
                     767: {
                       slidesOffsetBefore: 0,
@@ -54,15 +54,26 @@ const nextBtnRef = ref<ArrowRef | null>(null)
             <SwiperSlide v-for="card in indexShopBySportData"
                          :key="card.id"
             >
-              <div class="img-container w-full aspect-[412/481]">
-                <NuxtImg :src="card.imgSrc"
-                         format="webp"
-                         quality="80"
-                         placeholder
-                         loading="lazy"
-                         :alt="card.title"
-                />
-              </div>
+              <NuxtLink :to="card.href"
+                        class="flex flex-col gap-10 w-full h-full"
+              >
+                <div class="img-container w-full aspect-[320/481] md:aspect-[412/481]">
+                  <NuxtImg :src="card.imgSrc"
+                           format="webp"
+                           quality="80"
+                           placeholder
+                           loading="lazy"
+                           :alt="card.title"
+                           class="upscale-in-hover"
+                  />
+                </div>
+
+                <div class="flex flex-col gap-2.5">
+                  <h4 class="font-accent leading-[1.5]">{{card.title}}</h4>
+
+                  <span class="h6 leading-[1.2] !font-bold">{{card.itemsCount}} items</span>
+                </div>
+              </NuxtLink>
             </SwiperSlide>
           </Swiper>
         </ClientOnly>

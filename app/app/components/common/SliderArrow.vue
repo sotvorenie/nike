@@ -15,7 +15,7 @@ defineExpose({
 <template>
 
   <button :class="[
-            'recolor-svg square-13 hidden md:flex-center rounded-full border-[2px] border-gray-500 text-gray-500 pr-1 hover:text-red hover:border-red',
+            'recolor-svg square-13 flex-center rounded-full border-[2px] border-gray-500 text-gray-500 pr-1 hover:text-red hover:border-red',
             direction === 'right' && 'rotate-180',
           ]"
           type="button"
