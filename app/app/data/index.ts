@@ -130,3 +130,109 @@ export const indexShopBySportData = [
         imgSrc: '/images/shopBySport/1.png',
     },
 ]
+
+export const indexLinksData = [
+    {
+        id: 1,
+        href: '#',
+        title: 'Shoes',
+        links: [
+            {
+                id: 1,
+                href: '#',
+                label: 'Golf Shoes',
+            },
+            {
+                id: 2,
+                href: '#',
+                label: 'Winter Trainers',
+            },
+            {
+                id: 3,
+                href: '#',
+                label: 'Gore Tex Trainers',
+            },
+            {
+                id: 4,
+                href: '#',
+                label: 'Walking Trainers',
+            },
+        ],
+    },
+    {
+        id: 2,
+        href: '#',
+        title: 'Clothing',
+        links: [
+            {
+                id: 1,
+                href: '#',
+                label: 'All Clothing',
+            },
+            {
+                id: 2,
+                href: '#',
+                label: 'Yoga Trousers',
+            },
+            {
+                id: 3,
+                href: '#',
+                label: 'Tech Fleece Joggers',
+            },
+            {
+                id: 4,
+                href: '#',
+                label: 'Tech Fleece Pants',
+            },
+        ],
+    },
+    {
+        id: 3,
+        href: '#',
+        title: 'Kids',
+        links: [
+            {
+                id: 1,
+                href: '#',
+                label: "Kids’ Sliders",
+            },
+            {
+                id: 2,
+                href: '#',
+                label: "Kids’ Tracksuit Sale",
+            },
+            {
+                id: 3,
+                href: '#',
+                label: "Kids’ Puffer Jacket",
+            },
+        ],
+    },
+    {
+        id: 4,
+        href: '#',
+        title: 'Featured',
+        links: [
+            {
+                id: 1,
+                href: '#',
+                label: "Football Club Teams",
+            },
+            {
+                id: 2,
+                href: '#',
+                label: "Football",
+            },
+            {
+                id: 3,
+                href: '#',
+                label: "Nike Run Club",
+            },
+            {
+                id: 4,
+                href: '#',
+                label: "Nike Training Club",
+            },
+        ],
+    },
+]

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {indexAboutData} from "~/data";
+import {indexAboutData, indexLinksData} from "~/data";
 
 import ButtonUi from "~/components/ui/ButtonUi.vue";
 </script>
@@ -28,6 +28,29 @@ import ButtonUi from "~/components/ui/ButtonUi.vue";
           SIGNUP FOR FREE!
         </ButtonUi>
       </div>
+    </div>
+
+    <div class="container py-10 md:py-25">
+      <ul class="grid grid-cols-4 gap-x-30 gap-y-10">
+        <li v-for="col in indexLinksData"
+            :key="col.id"
+            class="flex flex-col gap-4"
+        >
+          <NuxtLink :to="col.href">
+            <h4 class="font-accent leading-[1.5] uppercase">{{col.title}}</h4>
+          </NuxtLink>
+
+          <ul class="flex flex-col gap-4">
+            <li v-for="link in col.links">
+              <NuxtLink :to="link.href"
+                        class="h6 text-brown-200 !font-semibold leading-[1.2]"
+              >
+                {{link.label}}
+              </NuxtLink>
+            </li>
+          </ul>
+        </li>
+      </ul>
     </div>
   </section>
 
