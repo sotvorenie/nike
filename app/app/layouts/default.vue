@@ -7,7 +7,7 @@ import Footer from "~/components/layouts/Footer.vue";
 
   <Header/>
 
-  <main class="grow flex flex-col gap-25">
+  <main class="grow">
     <slot/>
   </main>
 

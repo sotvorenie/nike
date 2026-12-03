@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import CurvedText from "~/components/ui/CurvedText.vue";
+
 import LogoIcon from "~/components/icons/LogoIcon.vue";
 
 defineProps<{
@@ -13,7 +14,7 @@ defineProps<{
 <template>
 
   <div :class="[
-      'recolor-svg text-light bg-green-300 rounded-full w-38 md:w-44.5 aspect-square',
+      'recolor-svg text-light bg-green-300 rounded-full square-38 md:square-44.5',
       `bg-${badge.bgColor}`,
   ]">
     <CurvedText

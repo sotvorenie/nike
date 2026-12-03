@@ -1,7 +1,7 @@
 import type {MenuLink, MenuLinkWithIcon} from "~/types/menuLink.ts";
 
 import SearchIcon from "~/components/icons/SearchIcon.vue";
-import LikeIcon from "~/components/icons/LikeIcon.vue";
+import FavoritesIcon from "~/components/icons/FavoritesIcon.vue";
 import CartIcon from "~/components/icons/CartIcon.vue";
 
 export const headerMenuLinks: MenuLink[] = [
@@ -41,7 +41,7 @@ export const headerActionLinks: MenuLinkWithIcon[] = [
     },
     {
         id: 2,
-        icon: LikeIcon,
+        icon: FavoritesIcon,
         href: '#',
         title: 'Favorites',
     },

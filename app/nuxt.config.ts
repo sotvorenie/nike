@@ -11,6 +11,7 @@ export default defineNuxtConfig({
     css: [
         'swiper/css',
         'swiper/css/pagination',
+        'swiper/css/navigation',
         '~/assets/styles/global.css',
         '~/assets/styles/main.scss',
     ],

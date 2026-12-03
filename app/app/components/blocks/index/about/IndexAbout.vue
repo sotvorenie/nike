@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import IndexAboutColumn from "~/components/blocks/index/IndexAboutColumn.vue";
+import IndexAboutColumn from "~/components/blocks/index/about/IndexAboutColumn.vue";
 import ButtonUi from "~/components/ui/ButtonUi.vue";
 </script>
 

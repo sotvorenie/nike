@@ -4,7 +4,7 @@ import {Pagination, Autoplay} from "swiper/modules";
 
 import {indexBanners} from "~/data";
 
-import IndexBanner from "~/components/blocks/index/IndexBanner.vue";
+import IndexBanner from "~/components/blocks/index/banner/IndexBanner.vue";
 
 import Skeleton from "~/components/ui/Skeleton.vue";
 
@@ -23,6 +23,7 @@ const autoPlayDelay = 4000
               :autoplay="{
                 delay: autoPlayDelay,
               }"
+              :speed="1000"
               :style="{ '--autoplay-delay': `${autoPlayDelay}ms` }"
       >
         <SwiperSlide v-for="banner in indexBanners"

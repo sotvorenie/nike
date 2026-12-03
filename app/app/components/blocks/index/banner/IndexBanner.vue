@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type {Banner} from "~/types/banner.ts";
 
-import IndexBannerBadge from "~/components/blocks/index/IndexBannerBadge.vue";
+import IndexBannerBadge from "~/components/blocks/index/banner/IndexBannerBadge.vue";
 
 defineProps<{
   banner: Banner

@@ -3,7 +3,7 @@ import type {Banner} from "~/types/banner.ts";
 export const indexBanners: Banner[] = [
     {
         id: 1,
-        imageSrc: '/images/index/IndexBannerSneaker.png',
+        imageSrc: '/images/products/1.png',
         altImageText: 'Nike Dunk Low',
         title: 'Retro Low',
         secondTitle: 'VOODOO',
@@ -19,7 +19,7 @@ export const indexBanners: Banner[] = [
     },
     {
         id: 2,
-        imageSrc: '/images/index/IndexBannerSneaker.png',
+        imageSrc: '/images/products/1.png',
         altImageText: 'Nike Dunk Low',
         title: 'Retro Low',
         secondTitle: 'VOODOO',
@@ -35,7 +35,7 @@ export const indexBanners: Banner[] = [
     },
     {
         id: 3,
-        imageSrc: '/images/index/IndexBannerSneaker.png',
+        imageSrc: '/images/products/1.png',
         altImageText: 'Nike Dunk Low',
         title: 'Retro Low',
         secondTitle: 'VOODOO',
