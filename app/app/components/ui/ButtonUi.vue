@@ -12,7 +12,6 @@ withDefaults(
       isSubmit?: boolean
     }>(), {
       variant: 'light',
-      size: 'default',
     }
 )
 </script>
@@ -22,7 +21,7 @@ withDefaults(
   <button :class="[
               'recolor-svg relative leading-none',
               variant === 'light' ? 'bg-light text-dark hover:bg-dark hover:text-light' : 'bg-dark text-light hover:bg-light hover:text-dark',
-              size === 'small' ? 'h-12.5 md:h-15' : 'h-20',
+              size ? size === 'small' ? 'h-12.5 md:h-15' : 'h-20' : '',
           ]"
           :disabled="isLoading || isDisabled"
           :type="isSubmit ? 'submit' : 'button'"

@@ -50,3 +50,24 @@ export const indexBanners: Banner[] = [
         },
     },
 ]
+
+export const shopByCollection = [
+    {
+        id: 1,
+        href: '#',
+        title: 'Womens',
+        imgSrc: '/images/shopByCollection/1.png',
+    },
+    {
+        id: 2,
+        href: '#',
+        title: 'Mens',
+        imgSrc: '/images/shopByCollection/2.png',
+    },
+    {
+        id: 3,
+        href: '#',
+        title: 'Kids',
+        imgSrc: '/images/shopByCollection/3.png',
+    },
+]
