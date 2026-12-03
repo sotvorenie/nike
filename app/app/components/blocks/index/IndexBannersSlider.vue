@@ -7,6 +7,8 @@ import {indexBanners} from "~/data";
 import IndexBanner from "~/components/blocks/index/IndexBanner.vue";
 
 import Skeleton from "~/components/ui/Skeleton.vue";
+
+const autoPlayDelay = 4000
 </script>
 
 <template>
@@ -18,7 +20,10 @@ import Skeleton from "~/components/ui/Skeleton.vue";
               :slides-per-view="1"
               pagination
               loop
-              :style="{ '--autoplay-delay': '4000ms' }"
+              :autoplay="{
+                delay: autoPlayDelay,
+              }"
+              :style="{ '--autoplay-delay': `${autoPlayDelay}ms` }"
       >
         <SwiperSlide v-for="banner in indexBanners"
                      :key="banner.id"
