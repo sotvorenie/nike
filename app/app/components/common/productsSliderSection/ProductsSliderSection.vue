@@ -4,6 +4,7 @@ import { Navigation } from 'swiper/modules'
 
 import ProductSliderSectionArrow from "~/components/common/productsSliderSection/ProductSliderSectionArrow.vue";
 import ProductCard from "~/components/common/productCard/ProductCard.vue";
+import SectionHeader from "~/components/common/SectionHeader.vue";
 
 interface ArrowComponent {
   buttonRef: HTMLButtonElement | null
@@ -23,23 +24,22 @@ const nextBtnRef = ref<ArrowComponent | null>(null)
 
   <section>
     <div class="container">
-      <div class="flex items-center justify-between flex-wrap gap-x-10 gap-y-2 mb-10 md:mb-17.5">
-        <div class="flex items-center gap-10">
-          <h3 class="font-accent">{{title}}</h3>
-
+      <SectionHeader :title="title">
+        <template #left>
           <div class="hidden md:flex items-center gap-2.5">
             <ProductSliderSectionArrow direction="left" ref="prevBtnRef"/>
             <ProductSliderSectionArrow direction="right" ref="nextBtnRef"/>
           </div>
-        </div>
+        </template>
 
-        <NuxtLink v-if="link"
-                  :to="link.href"
-                  class="text-base md:text-xl !font-bold underline"
-        >
-          {{link.label}}
-        </NuxtLink>
-      </div>
+        <template v-if="link" #right>
+          <NuxtLink :to="link.href"
+                    class="text-base md:text-xl !font-bold underline"
+          >
+            {{link.label}}
+          </NuxtLink>
+        </template>
+      </SectionHeader>
 
       <div class="slider">
         <ClientOnly>
