@@ -2,13 +2,11 @@
 import {Swiper, SwiperSlide} from "swiper/vue";
 import { Navigation } from 'swiper/modules'
 
-import ProductSliderSectionArrow from "~/components/common/productsSliderSection/ProductSliderSectionArrow.vue";
-import ProductCard from "~/components/common/productCard/ProductCard.vue";
-import SectionHeader from "~/components/common/SectionHeader.vue";
+import type {ArrowRef} from "~/types/arrow.ts";
 
-interface ArrowComponent {
-  buttonRef: HTMLButtonElement | null
-}
+import SliderArrow from "~/components/common/SliderArrow.vue";
+import ProductCard from "~/components/common/ProductCard.vue";
+import SectionHeader from "~/components/common/SectionHeader.vue";
 
 defineProps<{
   title: string
@@ -16,8 +14,8 @@ defineProps<{
   products: ProductPreview[]
 }>()
 
-const prevBtnRef = ref<ArrowComponent | null>(null)
-const nextBtnRef = ref<ArrowComponent | null>(null)
+const prevBtnRef = ref<ArrowRef | null>(null)
+const nextBtnRef = ref<ArrowRef | null>(null)
 </script>
 
 <template>
@@ -27,8 +25,8 @@ const nextBtnRef = ref<ArrowComponent | null>(null)
       <SectionHeader :title="title">
         <template #left>
           <div class="hidden md:flex items-center gap-2.5">
-            <ProductSliderSectionArrow direction="left" ref="prevBtnRef"/>
-            <ProductSliderSectionArrow direction="right" ref="nextBtnRef"/>
+            <SliderArrow direction="left" ref="prevBtnRef"/>
+            <SliderArrow direction="right" ref="nextBtnRef"/>
           </div>
         </template>
 
@@ -41,7 +39,7 @@ const nextBtnRef = ref<ArrowComponent | null>(null)
         </template>
       </SectionHeader>
 
-      <div class="slider">
+      <div class="fullwidth-slider">
         <ClientOnly>
           <Swiper :modules="[Navigation]"
                   :navigation="{
@@ -52,7 +50,7 @@ const nextBtnRef = ref<ArrowComponent | null>(null)
                   :speed="500"
                   :slides-offset-before="20"
                   :slides-offset-after="20"
-                  :slides-per-view="1.35"
+                  :slides-per-view="1.22"
                   :breakpoints="{
                     767: {
                       slidesOffsetBefore: 0,
@@ -83,13 +81,3 @@ const nextBtnRef = ref<ArrowComponent | null>(null)
   </section>
 
 </template>
-
-<style scoped>
-.slider {
-  
-  @media (max-width: 767px) {
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-  }
-}
-</style>

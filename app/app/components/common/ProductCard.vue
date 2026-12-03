@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Like from "~/components/common/productCard/Like.vue";
+import Like from "~/components/common/Like.vue";
 
 defineProps<{
   product: ProductPreview

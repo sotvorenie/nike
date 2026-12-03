@@ -99,3 +99,34 @@ export const indexNewCollectionData = [
         imgSrc: '/images/newCollection/2.png',
     },
 ]
+
+export const indexShopBySportData = [
+    {
+        id: 1,
+        href: '#',
+        title: 'FOOTBALL',
+        itemsCount: 1904,
+        imgSrc: '/images/shopBySport/1.png',
+    },
+    {
+        id: 2,
+        href: '#',
+        title: 'BASKETBALL',
+        itemsCount: 1106,
+        imgSrc: '/images/shopBySport/2.png',
+    },
+    {
+        id: 3,
+        href: '#',
+        title: 'TENNIS',
+        itemsCount: 1629,
+        imgSrc: '/images/shopBySport/3.png',
+    },
+    {
+        id: 4,
+        href: '#',
+        title: 'FOOTBALL',
+        itemsCount: 1904,
+        imgSrc: '/images/shopBySport/1.png',
+    },
+]

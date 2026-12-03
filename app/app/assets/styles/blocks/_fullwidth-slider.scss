@@ -1,0 +1,9 @@
+@use '../helpers' as *;
+
+.fullwidth-slider {
+
+  @include mobile {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+}
