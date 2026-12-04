@@ -5,6 +5,10 @@ import IndexShopByCollection from "~/components/blocks/index/IndexShopByCollecti
 import IndexNewCollection from "~/components/blocks/index/IndexNewCollection.vue";
 import IndexShopBySport from "~/components/blocks/index/IndexShopBySport.vue";
 import IndexNewArrivals from "~/components/blocks/index/IndexNewArrivals.vue";
+
+definePageMeta({
+  headerMembersTheme: 'light',
+})
 </script>
 
 <template>

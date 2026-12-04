@@ -5,6 +5,11 @@ import {headerActionLinks, headerMenuLinks} from "~/data/header.ts";
 
 import BurgerMenu from "~/components/layouts/BurgerMenu.vue";
 
+const route = useRoute()
+const appConfig = useAppConfig()
+
+const membersTheme = computed(() => route.meta.headerMembersTheme ?? appConfig.headerMembersTheme)
+
 const {isTablet} = useResponsive()
 
 const visibleActionLinks = computed(() => {
@@ -57,9 +62,11 @@ const visibleActionLinks = computed(() => {
       </div>
     </div>
 
-    <div class="container flex flex-col gap-2 text-center p-3">
-      <p class="text-lg leading-none">Members : Free Shipping on Orders $50+</p>
-      <a href="#" class="h6 !font-semibold underline leading-none">Join now</a>
+    <div :class="membersTheme === 'dark' && 'bg-dark text-light'">
+      <div class="container flex flex-col gap-2 text-center p-3">
+        <p class="text-lg leading-none">Members : Free Shipping on Orders $50+</p>
+        <a href="#" class="h6 !font-semibold underline leading-none">Join now</a>
+      </div>
     </div>
   </header>
 
