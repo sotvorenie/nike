@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import NewArrivalsFilter from "~/components/blocks/new_arrivals/NewArrivalsFilter.vue";
+import NewArrivalsFilters from "~/components/blocks/new_arrivals/NewArrivalsFilters.vue";
+import NewArrivalsProducts from "~/components/blocks/new_arrivals/NewArrivalsProducts.vue";
 
 import Breadcrumbs from "~/components/common/Breadcrumbs.vue";
 
@@ -36,8 +37,10 @@ const breadcrumbsLinks = computed(() => [
         </div>
       </section>
 
-      <NewArrivalsFilter/>
+      <NewArrivalsFilters/>
     </div>
+
+    <NewArrivalsProducts/>
   </div>
 
 </template>

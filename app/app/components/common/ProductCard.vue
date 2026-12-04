@@ -3,13 +3,14 @@ import Like from "~/components/common/Like.vue";
 
 defineProps<{
   product: ProductPreview
+  fixMobileHeight?: number
 }>()
 
 const isLoading = ref(false)
 
 const previewPositionsClasses = {
-  center: 'abs-center w-full',
-  bottom: 'abs-x bottom-0 h-full',
+  center: 'w-full top-[18%]',
+  bottom: 'bottom-0 h-full',
 }
 
 const handleLike = async () => {
@@ -22,7 +23,11 @@ const handleLike = async () => {
   <NuxtLink :to="product.detailHref"
             class="flex flex-col gap-4 !transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-100"
   >
-    <div class="w-full aspect-square relative bg-gray-100">
+    <div :class="[
+           'w-full relative bg-gray-100 overflow-hidden',
+           fixMobileHeight ? 'h-[18.75rem] xs:aspect-square' : 'aspect-square',
+         ]"
+    >
       <Like class="absolute z-1 top-2.5 left-2.5"
             :is-loading="isLoading"
             :is-liked="product.isLiked"
@@ -35,7 +40,7 @@ const handleLike = async () => {
                placeholder
                loading="lazy"
                :alt="product.name"
-               :class="previewPositionsClasses[product.previewPosition ?? 'center']"
+               :class="['abs-x', previewPositionsClasses[product.previewPosition ?? 'center']]"
       />
     </div>
 

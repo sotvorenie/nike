@@ -21,6 +21,8 @@
     --color-red: var(--red);
     --color-yellow: var(--yellow);
     --font-accent: 'Anton', sans-serif;
+
+    --breakpoint-xs: 490px;
 }
 
 @utility abs-center {
