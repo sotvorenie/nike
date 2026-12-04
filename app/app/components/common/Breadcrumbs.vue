@@ -25,7 +25,7 @@ defineProps<{
       </NuxtLink>
 
       <ArrowIcon v-if="index < links.length - 1"
-                 class="abs-y left-[calc(100%_+_17px)] w-2 rotate-180"
+                 class="abs-y left-[calc(100%_+_17px)] w-[0.4375rem] rotate-180"
       />
     </li>
   </ul>
