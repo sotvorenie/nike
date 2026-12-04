@@ -18,26 +18,32 @@ import Modal from "~/components/ui/Modal.vue";
       <div class="flex gap-6">
         <SelectUi :options="genderOptionsData"
                   placeholder="Gender"
+                  is-absolute
         />
 
         <SelectUi :options="categoryOptionsData"
                   placeholder="Category"
+                  is-absolute
         />
 
         <SelectUi :options="productTypeOptionsData"
                   placeholder="Product type"
+                  is-absolute
         />
 
         <SelectUi :options="sizeOptionsData"
                   placeholder="Size"
+                  is-absolute
         />
 
         <SelectUi :options="priseOptionsData"
                   placeholder="Prise"
+                  is-absolute
         />
 
         <SelectUi :options="colorOptionsData"
                   placeholder="Color"
+                  is-absolute
         />
 
         <Modal>
@@ -58,6 +64,7 @@ import Modal from "~/components/ui/Modal.vue";
 
       <SelectUi :options="sortByData"
                 placeholder="Sort By"
+                is-absolute
       />
     </div>
   </section>
