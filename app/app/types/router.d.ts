@@ -1,13 +1,17 @@
 export {}
 
+type HeaderMembersTheme = 'dark' | 'light'
+
 declare module '#app' {
     interface PageMeta {
-        headerMembersTheme?: 'dark' | 'light'
+        headerMembersTheme?: HeaderMembersTheme
+        pageName?: string
     }
 }
 
 declare module 'vue-router' {
     interface RouteMeta {
-        headerMembersTheme?: 'dark' | 'light'
+        headerMembersTheme?: HeaderMembersTheme
+        pageName?: string
     }
 }
