@@ -4,9 +4,9 @@ import {sortByData} from "~/data/newArrivals.ts";
 import SelectUi from "~/components/ui/SelectUi.vue";
 
 import NewArrivalFiltersDesktop
-  from "~/components/blocks/new_arrivals/NewArrivalFiltersButton/NewArrivalFiltersDesktop.vue";
+  from "~/components/blocks/new_arrivals/newArrivalFilters/NewArrivalFiltersDesktop.vue";
 import NewArrivalFiltersMobile
-  from "~/components/blocks/new_arrivals/NewArrivalFiltersButton/NewArrivalFiltersMobile.vue";
+  from "~/components/blocks/new_arrivals/newArrivalFilters/NewArrivalFiltersMobile.vue";
 
 const {isDesktop} = useResponsive()
 </script>

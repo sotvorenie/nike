@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import NewArrivalsFilters from "~/components/blocks/new_arrivals/NewArrivalFiltersButton/NewArrivalsFilters.vue";
+import NewArrivalsFilters from "~/components/blocks/new_arrivals/newArrivalFilters/NewArrivalsFilters.vue";
 import NewArrivalsProducts from "~/components/blocks/new_arrivals/NewArrivalsProducts.vue";
 
 import Breadcrumbs from "~/components/common/Breadcrumbs.vue";

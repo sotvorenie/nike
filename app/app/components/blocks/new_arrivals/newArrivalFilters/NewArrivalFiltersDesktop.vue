@@ -8,7 +8,7 @@ import {
 } from "~/data/newArrivals.ts";
 
 import NewArrivalFiltersButton
-  from "~/components/blocks/new_arrivals/NewArrivalFiltersButton/NewArrivalFiltersButton.vue";
+  from "~/components/blocks/new_arrivals/newArrivalFilters/NewArrivalFiltersButton.vue";
 
 import Modal from "~/components/ui/Modal.vue";
 import SelectUi from "~/components/ui/SelectUi.vue";
