@@ -8,6 +8,8 @@ import SliderArrow from "~/components/common/SliderArrow.vue";
 import ProductCard from "~/components/common/ProductCard.vue";
 import SectionHeader from "~/components/common/SectionHeader.vue";
 
+import Skeleton from "~/components/ui/Skeleton.vue";
+
 defineProps<{
   title: string
   link?: {label: string; href: string }
@@ -75,6 +77,12 @@ const nextBtnRef = ref<ArrowRef | null>(null)
               <ProductCard :product="product"/>
             </SwiperSlide>
           </Swiper>
+
+          <template #fallback>
+            <div class="container grid grid-cols-[repeat(4,18.75rem)] gap-10">
+              <Skeleton v-for="_ in Array.from({length: 4})" class="h-100"/>
+            </div>
+          </template>
         </ClientOnly>
       </div>
     </div>
