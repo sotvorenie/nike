@@ -10,6 +10,7 @@ withDefaults(
       isLoading?: boolean
       isDisabled?: boolean
       isSubmit?: boolean
+      hasBorder?: boolean
     }>(), {
       variant: 'light',
     }
@@ -22,6 +23,7 @@ withDefaults(
               'recolor-svg relative leading-none',
               variant === 'light' ? 'bg-light text-dark hover:bg-dark hover:text-light' : 'bg-dark text-light hover:bg-light hover:text-dark',
               size ? size === 'small' ? 'h-12.5 md:h-15' : 'h-20' : '',
+              hasBorder && 'border',
           ]"
           :disabled="isLoading || isDisabled"
           :type="isSubmit ? 'submit' : 'button'"

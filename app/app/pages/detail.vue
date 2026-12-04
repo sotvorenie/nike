@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import DetailSimilar from "~/components/blocks/detail/DetailSimilar.vue";
+import DetailInfo from "~/components/blocks/detail/info/DetailInfo.vue";
 
 import Breadcrumbs from "~/components/common/Breadcrumbs.vue";
 
@@ -34,6 +35,8 @@ const breadcrumbsLinks = computed(() => [
         <Breadcrumbs :links="breadcrumbsLinks"/>
       </div>
     </section>
+
+    <DetailInfo/>
 
     <DetailSimilar/>
   </div>

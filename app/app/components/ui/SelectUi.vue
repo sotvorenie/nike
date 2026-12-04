@@ -39,7 +39,7 @@ onBeforeUnmount(() => window.removeEventListener('click', onClick))
        ref="selectRef"
   >
     <div
-        class="recolor-svg flex items-center gap-3 cursor-pointer pl-3 pr-4.5 py-4.5"
+        class="recolor-svg flex-center h-full gap-3 cursor-pointer pl-3 pr-4.5 py-4.5"
         @click="isOpen = !isOpen"
     >
       <span class="h6 !font-semibold">{{ placeholder }}</span>
