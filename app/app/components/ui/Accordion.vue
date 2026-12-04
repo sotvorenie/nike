@@ -38,7 +38,7 @@ const visibleContent = computed(() => {
     >
       <slot name="header"/>
 
-      <div v-if="visibleIcon" class="relative" type="button">
+      <div v-if="visibleIcon" class="relative">
         <div :class="[
             'abs-center bg-light w-0.5 h-3.5 rounded-sm transition-transform',
             isOpen && 'rotate-90',
