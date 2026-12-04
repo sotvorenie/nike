@@ -3,9 +3,11 @@ const props = withDefaults(
     defineProps<{
       visibleHeaderIcon?: boolean
       visibleOnlyInMobile?: boolean
+      iconTheme?: 'dark' | 'light'
     }>(), {
       visibleHeaderIcon: true,
       visibleOnlyInMobile: false,
+      iconTheme: 'light'
     }
 )
 
@@ -40,10 +42,15 @@ const visibleContent = computed(() => {
 
       <div v-if="visibleIcon" class="relative">
         <div :class="[
-            'abs-center bg-light w-0.5 h-3.5 rounded-sm transition-transform',
+            'abs-center w-0.5 h-3.5 rounded-sm transition-transform',
             isOpen && 'rotate-90',
+            iconTheme === 'dark' ? 'bg-dark' : 'bg-light',
         ]"/>
-        <div class="abs-center bg-light h-0.5 w-3.5 rounded-sm"/>
+        <div :class="[
+               'abs-center h-0.5 w-3.5 rounded-sm',
+               iconTheme === 'dark' ? 'bg-dark' : 'bg-light',
+             ]"
+        />
       </div>
     </div>
 

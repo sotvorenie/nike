@@ -7,7 +7,7 @@ const props = withDefaults(
       size?: number
       isClosable?: boolean
     }>(), {
-      closeVisible: false,
+      closeVisible: true,
       size: 400,
       isClosable: true,
     }
@@ -42,11 +42,24 @@ onBeforeUnmount(() => document.removeEventListener('keydown', handleEsc))
            class="absolute inset-0 z-[10000] flex-center bg-dark/40 backdrop-blur-[5px]"
            @click="close"
       >
-        <div class="bg-light p-5 rounded-medium"
-             :style="{width: `${(size ?? 400) / 16}rem`}"
+        <div class="relative bg-light rounded-medium w-full mx-5 max-h-[70vh] flex flex-col"
+             :style="{maxWidth: `${(size ?? 400) / 16}rem`}"
              @click.stop
         >
-          <slot name="default" :close="close"/>
+          <div class="overflow-y-auto p-5">
+            <slot name="default" :close="close"/>
+          </div>
+
+          <button v-if="closeVisible"
+                  class="square-7 flex-center absolute -top-3 -right-3 rounded-full bg-gray-100 z-10"
+                  type="button"
+                  title="Close"
+                  aria-label="Close"
+                  @click="close"
+          >
+            <span class="abs-center w-4 h-0.5 bg-dark -rotate-45"/>
+            <span class="abs-center w-4 h-0.5 bg-dark rotate-45"/>
+          </button>
         </div>
       </div>
     </Teleport>
