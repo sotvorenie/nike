@@ -13,7 +13,9 @@ import LikeIcon from "~/components/icons/LikeIcon.vue";
 
   <section>
     <div class="container grid grid-cols-[784fr_516fr] gap-5">
-      <DetailGallery :images="detailImagesData"/>
+      <ClientOnly>
+        <DetailGallery :images="detailImagesData"/>
+      </ClientOnly>
 
       <div>
         <div class="flex flex-col gap-10 pb-10">
@@ -23,16 +25,15 @@ import LikeIcon from "~/components/icons/LikeIcon.vue";
             AIR JORDAN 1 RETRO LOW VOODOO
           </h3>
 
-          <div>
-            <p class="h6 !font-semibold">104,99€</p>
+          <p class="h6 !font-semibold">104,99€</p>
 
+          <div class="flex flex-col gap-4">
             <p class="h6">
               New signature release for NBA player Zion Williamson, as he gets his first collaboration on a sneaker.
-
               The Air Jordan 1 Retro Low OG Zion Williamson Voodoo features a highly intricate design with a voodoo doll-inspired theme The Air Jordan 1 Retro Low OG Zion Williamson Voodoo features a highly intricate design with a voodoo doll-inspired theme
             </p>
 
-            <button class="h6 !font-semibold underline hover:text-red"
+            <button class="h6 !font-semibold underline hover:text-red text-left w-fit"
                     type="button"
             >
               See more
@@ -62,6 +63,7 @@ import LikeIcon from "~/components/icons/LikeIcon.vue";
             <SelectUi class="w-20"
                       placeholder="1"
                       :options="detailCountsOptionsData"
+                      is-absolute
             />
 
             <ButtonUi class="grow px-3"

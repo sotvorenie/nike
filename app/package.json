@@ -10,6 +10,7 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@fancyapps/ui": "^6.1.15",
     "@nuxt/image": "^2.2.1",
     "@pinia/nuxt": "^1.0.3",
     "@vueuse/nuxt": "^15.1.0",

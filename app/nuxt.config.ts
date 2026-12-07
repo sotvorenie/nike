@@ -12,6 +12,7 @@ export default defineNuxtConfig({
         'swiper/css',
         'swiper/css/pagination',
         'swiper/css/navigation',
+        '@fancyapps/ui/dist/fancybox/fancybox.css',
         '~/assets/styles/global.css',
         '~/assets/styles/main.scss',
     ],
