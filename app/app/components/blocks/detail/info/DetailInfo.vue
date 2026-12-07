@@ -5,6 +5,7 @@ import DetailGallery from "~/components/blocks/detail/info/DetailGallery.vue";
 
 import SelectUi from "~/components/ui/SelectUi.vue";
 import ButtonUi from "~/components/ui/ButtonUi.vue";
+import Skeleton from "~/components/ui/Skeleton.vue";
 
 import LikeIcon from "~/components/icons/LikeIcon.vue";
 </script>
@@ -15,6 +16,14 @@ import LikeIcon from "~/components/icons/LikeIcon.vue";
     <div class="container grid grid-cols-[784fr_516fr] gap-5">
       <ClientOnly>
         <DetailGallery :images="detailImagesData"/>
+
+        <template #fallback>
+          <div class="grid grid-cols-2 gap-4 auto-rows-[1fr]">
+            <Skeleton v-for="(_, index) in Array.from({length: 5})"
+                      :class="index === 4 ? 'col-span-2' : 'aspect-square'"
+            />
+          </div>
+        </template>
       </ClientOnly>
 
       <div>
