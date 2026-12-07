@@ -954,6 +954,7 @@ export type ProductImageScalarFieldEnum = (typeof ProductImageScalarFieldEnum)[k
 export const ProductVariantScalarFieldEnum = {
   id: 'id',
   size: 'size',
+  isAvailable: 'isAvailable',
   productId: 'productId'
 } as const
 
@@ -1067,6 +1068,13 @@ export type EnumProductImagePositionFieldRefInput<$PrismaModel> = FieldRefInputT
  * Reference to a field of type 'ProductImagePosition[]'
  */
 export type ListEnumProductImagePositionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProductImagePosition[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 /**

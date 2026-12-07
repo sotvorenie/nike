@@ -124,6 +124,7 @@ export type ProductImageScalarFieldEnum = (typeof ProductImageScalarFieldEnum)[k
 export const ProductVariantScalarFieldEnum = {
   id: 'id',
   size: 'size',
+  isAvailable: 'isAvailable',
   productId: 'productId'
 } as const
 

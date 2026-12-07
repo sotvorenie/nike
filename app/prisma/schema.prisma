@@ -72,8 +72,9 @@ model ProductImage {
 }
 
 model ProductVariant {
-  id   Int   @id @default(autoincrement())
-  size Float
+  id          Int     @id @default(autoincrement())
+  size        Float
+  isAvailable Boolean @default(false) @map("is_available")
 
   productId Int     @map("product_id")
   product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
