@@ -5,9 +5,9 @@ import {productFullSelect, productPreviewSelect} from "#server/selects/productSe
 
 export const ProductService = {
     async getProducts(
-        currentUserId: number,
         page: number,
         limit: number,
+        currentUserId?: number | null,
     ) {
         const skip = getSkip(page, limit)
 
@@ -17,7 +17,7 @@ export const ProductService = {
                     ...productPreviewSelect,
                     like: {
                         where: {
-                            userId: currentUserId,
+                            userId: currentUserId ?? -1,
                         },
                         select: {
                             id: true,
@@ -41,7 +41,7 @@ export const ProductService = {
         }))
 
         return {
-            result,
+            products: result,
             total,
             skip,
         }
@@ -49,9 +49,9 @@ export const ProductService = {
 
     async getProduct(
         id: number,
-        currentUserId: number,
+        currentUserId?: number,
     ) {
-        const product =  db.product.findUnique({
+        const product = await db.product.findUnique({
             where: {
                 id,
             },
@@ -59,7 +59,7 @@ export const ProductService = {
                 ...productFullSelect,
                 like: {
                     where: {
-                        userId: currentUserId,
+                        userId: currentUserId ?? -1,
                     },
                     select: {
                         id: true,
@@ -73,5 +73,5 @@ export const ProductService = {
                 isLiked: product.like.length > 0,
                 like: undefined,
             } : null
-    }
+    },
 }

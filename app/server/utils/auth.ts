@@ -1,4 +1,8 @@
+import type {H3Event} from "h3";
 import jwt from "jsonwebtoken";
+
+import type { User } from "#shared/types/user";
+
 import { db } from "#server/utils/db";
 import {jwtException} from "#server/utils/httpExceptions.ts";
 
@@ -22,10 +26,14 @@ export const createJWTToken = (
     return jwt.sign(payload, config.secretKey, { expiresIn })
 }
 
-export const getUser = async (
+export function getUser(event: H3Event): Promise<User>
+export function getUser(event: H3Event, required: true): Promise<User>
+export function getUser(event: H3Event, required: false): Promise<User | null>
+
+export async function getUser(
     event: any,
     required = true,
-) => {
+) {
     const config = useRuntimeConfig(event)
     const authHeader = getHeader(event, "authorization")
 

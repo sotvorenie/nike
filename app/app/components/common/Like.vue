@@ -31,7 +31,7 @@ const titleText = computed(() => {
           :disabled="isLoading"
           :title="titleText"
           :aria-label="titleText"
-          @click="emit('like')"
+          @click.stop="emit('like')"
           type="button"
   >
     <Icon :name="LikeIcon" :size="20"/>
