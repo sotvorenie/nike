@@ -202,7 +202,7 @@ export type ProductGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type ProductGroupByOutputType = {
   id: number
   name: string
-  about: string
+  about: string | null
   price: number
   createdAt: Date
   updatedAt: Date
@@ -235,7 +235,7 @@ export type ProductWhereInput = {
   NOT?: Prisma.ProductWhereInput | Prisma.ProductWhereInput[]
   id?: Prisma.IntFilter<"Product"> | number
   name?: Prisma.StringFilter<"Product"> | string
-  about?: Prisma.StringFilter<"Product"> | string
+  about?: Prisma.StringNullableFilter<"Product"> | string | null
   price?: Prisma.FloatFilter<"Product"> | number
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
@@ -249,7 +249,7 @@ export type ProductWhereInput = {
 export type ProductOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  about?: Prisma.SortOrder
+  about?: Prisma.SortOrderInput | Prisma.SortOrder
   price?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -266,7 +266,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ProductWhereInput[]
   NOT?: Prisma.ProductWhereInput | Prisma.ProductWhereInput[]
   name?: Prisma.StringFilter<"Product"> | string
-  about?: Prisma.StringFilter<"Product"> | string
+  about?: Prisma.StringNullableFilter<"Product"> | string | null
   price?: Prisma.FloatFilter<"Product"> | number
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
@@ -280,7 +280,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
 export type ProductOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  about?: Prisma.SortOrder
+  about?: Prisma.SortOrderInput | Prisma.SortOrder
   price?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -298,7 +298,7 @@ export type ProductScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ProductScalarWhereWithAggregatesInput | Prisma.ProductScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Product"> | number
   name?: Prisma.StringWithAggregatesFilter<"Product"> | string
-  about?: Prisma.StringWithAggregatesFilter<"Product"> | string
+  about?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
   price?: Prisma.FloatWithAggregatesFilter<"Product"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
@@ -307,7 +307,7 @@ export type ProductScalarWhereWithAggregatesInput = {
 
 export type ProductCreateInput = {
   name: string
-  about: string
+  about?: string | null
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -320,7 +320,7 @@ export type ProductCreateInput = {
 export type ProductUncheckedCreateInput = {
   id?: number
   name: string
-  about: string
+  about?: string | null
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -332,7 +332,7 @@ export type ProductUncheckedCreateInput = {
 
 export type ProductUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  about?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -345,7 +345,7 @@ export type ProductUpdateInput = {
 export type ProductUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  about?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -358,7 +358,7 @@ export type ProductUncheckedUpdateInput = {
 export type ProductCreateManyInput = {
   id?: number
   name: string
-  about: string
+  about?: string | null
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -367,7 +367,7 @@ export type ProductCreateManyInput = {
 
 export type ProductUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  about?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -376,7 +376,7 @@ export type ProductUpdateManyMutationInput = {
 export type ProductUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  about?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -452,6 +452,10 @@ export type ProductUpdateOneRequiredWithoutLikeNestedInput = {
   upsert?: Prisma.ProductUpsertWithoutLikeInput
   connect?: Prisma.ProductWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutLikeInput, Prisma.ProductUpdateWithoutLikeInput>, Prisma.ProductUncheckedUpdateWithoutLikeInput>
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type FloatFieldUpdateOperationsInput = {
@@ -542,7 +546,7 @@ export type ProductUncheckedUpdateManyWithoutSectionNestedInput = {
 
 export type ProductCreateWithoutLikeInput = {
   name: string
-  about: string
+  about?: string | null
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -554,7 +558,7 @@ export type ProductCreateWithoutLikeInput = {
 export type ProductUncheckedCreateWithoutLikeInput = {
   id?: number
   name: string
-  about: string
+  about?: string | null
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -581,7 +585,7 @@ export type ProductUpdateToOneWithWhereWithoutLikeInput = {
 
 export type ProductUpdateWithoutLikeInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  about?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -593,7 +597,7 @@ export type ProductUpdateWithoutLikeInput = {
 export type ProductUncheckedUpdateWithoutLikeInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  about?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -604,7 +608,7 @@ export type ProductUncheckedUpdateWithoutLikeInput = {
 
 export type ProductCreateWithoutImagesInput = {
   name: string
-  about: string
+  about?: string | null
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -616,7 +620,7 @@ export type ProductCreateWithoutImagesInput = {
 export type ProductUncheckedCreateWithoutImagesInput = {
   id?: number
   name: string
-  about: string
+  about?: string | null
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -643,7 +647,7 @@ export type ProductUpdateToOneWithWhereWithoutImagesInput = {
 
 export type ProductUpdateWithoutImagesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  about?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -655,7 +659,7 @@ export type ProductUpdateWithoutImagesInput = {
 export type ProductUncheckedUpdateWithoutImagesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  about?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -666,7 +670,7 @@ export type ProductUncheckedUpdateWithoutImagesInput = {
 
 export type ProductCreateWithoutVariantsInput = {
   name: string
-  about: string
+  about?: string | null
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -678,7 +682,7 @@ export type ProductCreateWithoutVariantsInput = {
 export type ProductUncheckedCreateWithoutVariantsInput = {
   id?: number
   name: string
-  about: string
+  about?: string | null
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -705,7 +709,7 @@ export type ProductUpdateToOneWithWhereWithoutVariantsInput = {
 
 export type ProductUpdateWithoutVariantsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  about?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -717,7 +721,7 @@ export type ProductUpdateWithoutVariantsInput = {
 export type ProductUncheckedUpdateWithoutVariantsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  about?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -728,7 +732,7 @@ export type ProductUncheckedUpdateWithoutVariantsInput = {
 
 export type ProductCreateWithoutSectionInput = {
   name: string
-  about: string
+  about?: string | null
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -740,7 +744,7 @@ export type ProductCreateWithoutSectionInput = {
 export type ProductUncheckedCreateWithoutSectionInput = {
   id?: number
   name: string
-  about: string
+  about?: string | null
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -781,7 +785,7 @@ export type ProductScalarWhereInput = {
   NOT?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
   id?: Prisma.IntFilter<"Product"> | number
   name?: Prisma.StringFilter<"Product"> | string
-  about?: Prisma.StringFilter<"Product"> | string
+  about?: Prisma.StringNullableFilter<"Product"> | string | null
   price?: Prisma.FloatFilter<"Product"> | number
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
@@ -791,7 +795,7 @@ export type ProductScalarWhereInput = {
 export type ProductCreateManySectionInput = {
   id?: number
   name: string
-  about: string
+  about?: string | null
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -799,7 +803,7 @@ export type ProductCreateManySectionInput = {
 
 export type ProductUpdateWithoutSectionInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  about?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -811,7 +815,7 @@ export type ProductUpdateWithoutSectionInput = {
 export type ProductUncheckedUpdateWithoutSectionInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  about?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -823,7 +827,7 @@ export type ProductUncheckedUpdateWithoutSectionInput = {
 export type ProductUncheckedUpdateManyWithoutSectionInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  about?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -951,7 +955,7 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
-    about: string
+    about: string | null
     price: number
     createdAt: Date
     updatedAt: Date
