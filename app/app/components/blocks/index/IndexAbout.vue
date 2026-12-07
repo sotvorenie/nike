@@ -43,7 +43,7 @@ import ButtonUi from "~/components/ui/ButtonUi.vue";
           <ul class="flex flex-col gap-4">
             <li v-for="link in col.links">
               <NuxtLink :to="link.href"
-                        class="h6 text-brown-200 !font-semibold leading-[1.2]"
+                        class="h6 text-brown-200 !font-semibold "
               >
                 {{link.label}}
               </NuxtLink>

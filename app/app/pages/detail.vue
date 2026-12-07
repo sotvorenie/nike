@@ -36,7 +36,7 @@ const breadcrumbsLinks = computed(() => [
       </div>
     </section>
 
-    <DetailInfo/>
+    <DetailInfo class="-mt-15 lg:mt-0"/>
 
     <DetailSimilar/>
   </div>

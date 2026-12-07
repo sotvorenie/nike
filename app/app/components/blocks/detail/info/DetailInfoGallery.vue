@@ -7,18 +7,33 @@ defineProps<{
   images: DetailImg[]
 }>()
 
+const gallery = ref<HTMLElement | null>(null)
+
 onMounted(() => {
-  Fancybox.bind("[data-fancybox='gallery']", {
-    zoomEffect: true,
-  })
+  if (!gallery.value) return
+
+  Fancybox.bind(
+      gallery.value,
+      "[data-fancybox='gallery']",
+      {
+        zoomEffect: true,
+      }
+  )
 })
 
-onBeforeUnmount(() => Fancybox.destroy())
+onBeforeUnmount(() => {
+  if (!gallery.value) return
+
+  Fancybox.unbind(
+      gallery.value,
+      "[data-fancybox='gallery']"
+  )
+})
 </script>
 
 <template>
 
-  <div class="grid grid-cols-2 gap-4 auto-rows-[1fr]">
+  <div class="grid grid-cols-2 gap-4 auto-rows-[1fr]" ref="gallery">
     <a v-for="(image, index) in images"
        :key="index"
        :href="image.src"

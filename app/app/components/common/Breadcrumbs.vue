@@ -10,14 +10,14 @@ defineProps<{
 
 <template>
 
-  <ul class="flex items-center gap-y-2 gap-x-10 flex-wrap">
+  <ul class="flex items-center gap-y-2.5 gap-x-10 flex-wrap">
     <li v-for="(link, index) in links"
         :key="index"
         class="recolor-svg relative text-brown-200"
     >
       <NuxtLink :to="link.href"
                 :class="[
-                    'text-lg font-medium leading-[1.2]',
+                    'text-lg font-medium',
                     index === links.length - 1 && 'pointer-events-none',
                 ]"
       >

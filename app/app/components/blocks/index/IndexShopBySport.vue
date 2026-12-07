@@ -71,7 +71,7 @@ const nextBtnRef = ref<ArrowRef | null>(null)
                 <div class="flex flex-col gap-2.5">
                   <h4 class="font-accent leading-[1.5] uppercase">{{card.title}}</h4>
 
-                  <span class="h6 leading-[1.2] !font-bold">{{card.itemsCount}} items</span>
+                  <span class="h6  !font-bold">{{card.itemsCount}} items</span>
                 </div>
               </NuxtLink>
             </SwiperSlide>

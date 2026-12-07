@@ -45,9 +45,9 @@ const handleLike = async () => {
     </div>
 
     <div class="flex flex-col gap-2">
-      <p class="line-clamp-2 h6 !font-bold leading-[1.2] text-dark">{{product.name}}</p>
-      <p class="h6 text-gray-900 leading-[1.2] truncate">{{product.section.name}}</p>
-      <p class="h6 !font-semibold leading-[1.2] text-dark">{{product.price}}€</p>
+      <p class="line-clamp-2 h6 !font-bold  text-dark">{{product.name}}</p>
+      <p class="h6 text-gray-900  truncate">{{product.section.name}}</p>
+      <p class="h6 !font-semibold  text-dark">{{product.price}}€</p>
     </div>
   </NuxtLink>
 
