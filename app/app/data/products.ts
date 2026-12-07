@@ -1,7 +1,7 @@
 export const products: ProductPreview[] = [
     {
         id: 1,
-        detailHref: '#',
+        detailHref: '/detail',
         name: 'Dunk Low Active Fuchsia',
         section: {
             id: 2,
@@ -14,7 +14,7 @@ export const products: ProductPreview[] = [
     },
     {
         id: 2,
-        detailHref: '#',
+        detailHref: '/detail',
         name: 'Dunk Low Black White',
         section: {
             id: 3,
@@ -27,7 +27,7 @@ export const products: ProductPreview[] = [
     },
     {
         id: 3,
-        detailHref: '#',
+        detailHref: '/detail',
         name: 'Package Lightweight Jacket',
         section: {
             id: 4,
@@ -40,7 +40,7 @@ export const products: ProductPreview[] = [
     },
     {
         id: 4,
-        detailHref: '#',
+        detailHref: '/detail',
         name: 'Nocta',
         section: {
             id: 4,
@@ -53,7 +53,7 @@ export const products: ProductPreview[] = [
     },
     {
         id: 5,
-        detailHref: '#',
+        detailHref: '/detail',
         name: 'Air Jordan Retro Low Quai 54',
         section: {
             id: 1,
@@ -66,7 +66,7 @@ export const products: ProductPreview[] = [
     },
     {
         id: 6,
-        detailHref: '#',
+        detailHref: '/detail',
         name: 'Nike Star Runner',
         section: {
             id: 2,
@@ -79,7 +79,7 @@ export const products: ProductPreview[] = [
     },
     {
         id: 7,
-        detailHref: '#',
+        detailHref: '/detail',
         name: 'Nike Pegasus 40 SE',
         section: {
             id: 2,
@@ -92,7 +92,7 @@ export const products: ProductPreview[] = [
     },
     {
         id: 8,
-        detailHref: '#',
+        detailHref: '/detail',
         name: 'Nike Swoosh High Support',
         section: {
             id: 5,
@@ -105,7 +105,7 @@ export const products: ProductPreview[] = [
     },
     {
         id: 9,
-        detailHref: '#',
+        detailHref: '/detail',
         name: 'Dunk Low 85 Neptune Green',
         section: {
             id: 1,
@@ -118,7 +118,7 @@ export const products: ProductPreview[] = [
     },
     {
         id: 10,
-        detailHref: '#',
+        detailHref: '/detail',
         name: 'Nike Sportswear Club+',
         section: {
             id: 6,
@@ -131,7 +131,7 @@ export const products: ProductPreview[] = [
     },
     {
         id: 11,
-        detailHref: '#',
+        detailHref: '/detail',
         name: 'Nike Dri-FIT Club',
         section: {
             id: 7,
@@ -144,7 +144,7 @@ export const products: ProductPreview[] = [
     },
     {
         id: 12,
-        detailHref: '#',
+        detailHref: '/detail',
         name: 'Air Jordan 1 Retro Low Voodoo',
         section: {
             id: 1,
