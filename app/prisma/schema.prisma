@@ -44,15 +44,18 @@ model Like {
 model Product {
   id    Int    @id @default(autoincrement())
   name  String @db.VarChar(255)
+  about String @db.Text
   price Float
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
+  sectionId Int?
+
   images   ProductImage[]
   variants ProductVariant[]
-  section  Section[]
-  Like     Like[]
+  section  Section?         @relation(fields: [sectionId], references: [id], onDelete: SetNull)
+  like     Like[]
 
   @@map("products")
 }
@@ -86,9 +89,7 @@ model Section {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  productId Int     @map("product_id")
-  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  products Product[]
 
-  @@unique([productId, name])
   @@map("sections")
 }

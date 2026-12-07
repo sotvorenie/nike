@@ -33,7 +33,7 @@ const nextBtnRef = ref<ArrowRef | null>(null)
         </template>
 
         <template v-if="link" #right>
-          <NuxtLink :to="link.href"
+          <NuxtLink to="/products"
                     class="text-base md:text-xl !font-bold underline"
           >
             {{link.label}}
@@ -57,17 +57,17 @@ const nextBtnRef = ref<ArrowRef | null>(null)
                     767: {
                       slidesOffsetBefore: 0,
                       slidesOffsetAfter: 0,
-                      slidesPerView: 2,
+                      slidesPerView: 2
                     },
                     1023: {
                       slidesOffsetBefore: 0,
                       slidesOffsetAfter: 0,
-                      slidesPerView: 3,
+                      slidesPerView: 3
                     },
                     1280: {
                       slidesOffsetBefore: 0,
                       slidesOffsetAfter: 0,
-                      slidesPerView: 4,
+                      slidesPerView: 4
                     }
                   }"
           >

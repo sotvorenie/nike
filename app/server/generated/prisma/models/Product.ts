@@ -29,35 +29,43 @@ export type AggregateProduct = {
 export type ProductAvgAggregateOutputType = {
   id: number | null
   price: number | null
+  sectionId: number | null
 }
 
 export type ProductSumAggregateOutputType = {
   id: number | null
   price: number | null
+  sectionId: number | null
 }
 
 export type ProductMinAggregateOutputType = {
   id: number | null
   name: string | null
+  about: string | null
   price: number | null
   createdAt: Date | null
   updatedAt: Date | null
+  sectionId: number | null
 }
 
 export type ProductMaxAggregateOutputType = {
   id: number | null
   name: string | null
+  about: string | null
   price: number | null
   createdAt: Date | null
   updatedAt: Date | null
+  sectionId: number | null
 }
 
 export type ProductCountAggregateOutputType = {
   id: number
   name: number
+  about: number
   price: number
   createdAt: number
   updatedAt: number
+  sectionId: number
   _all: number
 }
 
@@ -65,35 +73,43 @@ export type ProductCountAggregateOutputType = {
 export type ProductAvgAggregateInputType = {
   id?: true
   price?: true
+  sectionId?: true
 }
 
 export type ProductSumAggregateInputType = {
   id?: true
   price?: true
+  sectionId?: true
 }
 
 export type ProductMinAggregateInputType = {
   id?: true
   name?: true
+  about?: true
   price?: true
   createdAt?: true
   updatedAt?: true
+  sectionId?: true
 }
 
 export type ProductMaxAggregateInputType = {
   id?: true
   name?: true
+  about?: true
   price?: true
   createdAt?: true
   updatedAt?: true
+  sectionId?: true
 }
 
 export type ProductCountAggregateInputType = {
   id?: true
   name?: true
+  about?: true
   price?: true
   createdAt?: true
   updatedAt?: true
+  sectionId?: true
   _all?: true
 }
 
@@ -186,9 +202,11 @@ export type ProductGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type ProductGroupByOutputType = {
   id: number
   name: string
+  about: string
   price: number
   createdAt: Date
   updatedAt: Date
+  sectionId: number | null
   _count: ProductCountAggregateOutputType | null
   _avg: ProductAvgAggregateOutputType | null
   _sum: ProductSumAggregateOutputType | null
@@ -217,25 +235,29 @@ export type ProductWhereInput = {
   NOT?: Prisma.ProductWhereInput | Prisma.ProductWhereInput[]
   id?: Prisma.IntFilter<"Product"> | number
   name?: Prisma.StringFilter<"Product"> | string
+  about?: Prisma.StringFilter<"Product"> | string
   price?: Prisma.FloatFilter<"Product"> | number
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
+  sectionId?: Prisma.IntNullableFilter<"Product"> | number | null
   images?: Prisma.ProductImageListRelationFilter
   variants?: Prisma.ProductVariantListRelationFilter
-  section?: Prisma.SectionListRelationFilter
-  Like?: Prisma.LikeListRelationFilter
+  section?: Prisma.XOR<Prisma.SectionNullableScalarRelationFilter, Prisma.SectionWhereInput> | null
+  like?: Prisma.LikeListRelationFilter
 }
 
 export type ProductOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  about?: Prisma.SortOrder
   price?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  sectionId?: Prisma.SortOrderInput | Prisma.SortOrder
   images?: Prisma.ProductImageOrderByRelationAggregateInput
   variants?: Prisma.ProductVariantOrderByRelationAggregateInput
-  section?: Prisma.SectionOrderByRelationAggregateInput
-  Like?: Prisma.LikeOrderByRelationAggregateInput
+  section?: Prisma.SectionOrderByWithRelationInput
+  like?: Prisma.LikeOrderByRelationAggregateInput
 }
 
 export type ProductWhereUniqueInput = Prisma.AtLeast<{
@@ -244,21 +266,25 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ProductWhereInput[]
   NOT?: Prisma.ProductWhereInput | Prisma.ProductWhereInput[]
   name?: Prisma.StringFilter<"Product"> | string
+  about?: Prisma.StringFilter<"Product"> | string
   price?: Prisma.FloatFilter<"Product"> | number
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
+  sectionId?: Prisma.IntNullableFilter<"Product"> | number | null
   images?: Prisma.ProductImageListRelationFilter
   variants?: Prisma.ProductVariantListRelationFilter
-  section?: Prisma.SectionListRelationFilter
-  Like?: Prisma.LikeListRelationFilter
+  section?: Prisma.XOR<Prisma.SectionNullableScalarRelationFilter, Prisma.SectionWhereInput> | null
+  like?: Prisma.LikeListRelationFilter
 }, "id">
 
 export type ProductOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  about?: Prisma.SortOrder
   price?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  sectionId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ProductCountOrderByAggregateInput
   _avg?: Prisma.ProductAvgOrderByAggregateInput
   _max?: Prisma.ProductMaxOrderByAggregateInput
@@ -272,67 +298,76 @@ export type ProductScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ProductScalarWhereWithAggregatesInput | Prisma.ProductScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Product"> | number
   name?: Prisma.StringWithAggregatesFilter<"Product"> | string
+  about?: Prisma.StringWithAggregatesFilter<"Product"> | string
   price?: Prisma.FloatWithAggregatesFilter<"Product"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
+  sectionId?: Prisma.IntNullableWithAggregatesFilter<"Product"> | number | null
 }
 
 export type ProductCreateInput = {
   name: string
+  about: string
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
   images?: Prisma.ProductImageCreateNestedManyWithoutProductInput
   variants?: Prisma.ProductVariantCreateNestedManyWithoutProductInput
-  section?: Prisma.SectionCreateNestedManyWithoutProductInput
-  Like?: Prisma.LikeCreateNestedManyWithoutProductInput
+  section?: Prisma.SectionCreateNestedOneWithoutProductsInput
+  like?: Prisma.LikeCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateInput = {
   id?: number
   name: string
+  about: string
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  sectionId?: number | null
   images?: Prisma.ProductImageUncheckedCreateNestedManyWithoutProductInput
   variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutProductInput
-  section?: Prisma.SectionUncheckedCreateNestedManyWithoutProductInput
-  Like?: Prisma.LikeUncheckedCreateNestedManyWithoutProductInput
+  like?: Prisma.LikeUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   images?: Prisma.ProductImageUpdateManyWithoutProductNestedInput
   variants?: Prisma.ProductVariantUpdateManyWithoutProductNestedInput
-  section?: Prisma.SectionUpdateManyWithoutProductNestedInput
-  Like?: Prisma.LikeUpdateManyWithoutProductNestedInput
+  section?: Prisma.SectionUpdateOneWithoutProductsNestedInput
+  like?: Prisma.LikeUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sectionId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   images?: Prisma.ProductImageUncheckedUpdateManyWithoutProductNestedInput
   variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutProductNestedInput
-  section?: Prisma.SectionUncheckedUpdateManyWithoutProductNestedInput
-  Like?: Prisma.LikeUncheckedUpdateManyWithoutProductNestedInput
+  like?: Prisma.LikeUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateManyInput = {
   id?: number
   name: string
+  about: string
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  sectionId?: number | null
 }
 
 export type ProductUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -341,9 +376,11 @@ export type ProductUpdateManyMutationInput = {
 export type ProductUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sectionId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type ProductScalarRelationFilter = {
@@ -354,35 +391,53 @@ export type ProductScalarRelationFilter = {
 export type ProductCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  about?: Prisma.SortOrder
   price?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  sectionId?: Prisma.SortOrder
 }
 
 export type ProductAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  sectionId?: Prisma.SortOrder
 }
 
 export type ProductMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  about?: Prisma.SortOrder
   price?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  sectionId?: Prisma.SortOrder
 }
 
 export type ProductMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  about?: Prisma.SortOrder
   price?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  sectionId?: Prisma.SortOrder
 }
 
 export type ProductSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  sectionId?: Prisma.SortOrder
+}
+
+export type ProductListRelationFilter = {
+  every?: Prisma.ProductWhereInput
+  some?: Prisma.ProductWhereInput
+  none?: Prisma.ProductWhereInput
+}
+
+export type ProductOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type ProductCreateNestedOneWithoutLikeInput = {
@@ -401,6 +456,14 @@ export type ProductUpdateOneRequiredWithoutLikeNestedInput = {
 
 export type FloatFieldUpdateOperationsInput = {
   set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
   increment?: number
   decrement?: number
   multiply?: number
@@ -435,39 +498,69 @@ export type ProductUpdateOneRequiredWithoutVariantsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutVariantsInput, Prisma.ProductUpdateWithoutVariantsInput>, Prisma.ProductUncheckedUpdateWithoutVariantsInput>
 }
 
-export type ProductCreateNestedOneWithoutSectionInput = {
-  create?: Prisma.XOR<Prisma.ProductCreateWithoutSectionInput, Prisma.ProductUncheckedCreateWithoutSectionInput>
-  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutSectionInput
-  connect?: Prisma.ProductWhereUniqueInput
+export type ProductCreateNestedManyWithoutSectionInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutSectionInput, Prisma.ProductUncheckedCreateWithoutSectionInput> | Prisma.ProductCreateWithoutSectionInput[] | Prisma.ProductUncheckedCreateWithoutSectionInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutSectionInput | Prisma.ProductCreateOrConnectWithoutSectionInput[]
+  createMany?: Prisma.ProductCreateManySectionInputEnvelope
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
 }
 
-export type ProductUpdateOneRequiredWithoutSectionNestedInput = {
-  create?: Prisma.XOR<Prisma.ProductCreateWithoutSectionInput, Prisma.ProductUncheckedCreateWithoutSectionInput>
-  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutSectionInput
-  upsert?: Prisma.ProductUpsertWithoutSectionInput
-  connect?: Prisma.ProductWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutSectionInput, Prisma.ProductUpdateWithoutSectionInput>, Prisma.ProductUncheckedUpdateWithoutSectionInput>
+export type ProductUncheckedCreateNestedManyWithoutSectionInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutSectionInput, Prisma.ProductUncheckedCreateWithoutSectionInput> | Prisma.ProductCreateWithoutSectionInput[] | Prisma.ProductUncheckedCreateWithoutSectionInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutSectionInput | Prisma.ProductCreateOrConnectWithoutSectionInput[]
+  createMany?: Prisma.ProductCreateManySectionInputEnvelope
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+}
+
+export type ProductUpdateManyWithoutSectionNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutSectionInput, Prisma.ProductUncheckedCreateWithoutSectionInput> | Prisma.ProductCreateWithoutSectionInput[] | Prisma.ProductUncheckedCreateWithoutSectionInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutSectionInput | Prisma.ProductCreateOrConnectWithoutSectionInput[]
+  upsert?: Prisma.ProductUpsertWithWhereUniqueWithoutSectionInput | Prisma.ProductUpsertWithWhereUniqueWithoutSectionInput[]
+  createMany?: Prisma.ProductCreateManySectionInputEnvelope
+  set?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  disconnect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  delete?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  update?: Prisma.ProductUpdateWithWhereUniqueWithoutSectionInput | Prisma.ProductUpdateWithWhereUniqueWithoutSectionInput[]
+  updateMany?: Prisma.ProductUpdateManyWithWhereWithoutSectionInput | Prisma.ProductUpdateManyWithWhereWithoutSectionInput[]
+  deleteMany?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
+}
+
+export type ProductUncheckedUpdateManyWithoutSectionNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutSectionInput, Prisma.ProductUncheckedCreateWithoutSectionInput> | Prisma.ProductCreateWithoutSectionInput[] | Prisma.ProductUncheckedCreateWithoutSectionInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutSectionInput | Prisma.ProductCreateOrConnectWithoutSectionInput[]
+  upsert?: Prisma.ProductUpsertWithWhereUniqueWithoutSectionInput | Prisma.ProductUpsertWithWhereUniqueWithoutSectionInput[]
+  createMany?: Prisma.ProductCreateManySectionInputEnvelope
+  set?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  disconnect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  delete?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  update?: Prisma.ProductUpdateWithWhereUniqueWithoutSectionInput | Prisma.ProductUpdateWithWhereUniqueWithoutSectionInput[]
+  updateMany?: Prisma.ProductUpdateManyWithWhereWithoutSectionInput | Prisma.ProductUpdateManyWithWhereWithoutSectionInput[]
+  deleteMany?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
 }
 
 export type ProductCreateWithoutLikeInput = {
   name: string
+  about: string
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
   images?: Prisma.ProductImageCreateNestedManyWithoutProductInput
   variants?: Prisma.ProductVariantCreateNestedManyWithoutProductInput
-  section?: Prisma.SectionCreateNestedManyWithoutProductInput
+  section?: Prisma.SectionCreateNestedOneWithoutProductsInput
 }
 
 export type ProductUncheckedCreateWithoutLikeInput = {
   id?: number
   name: string
+  about: string
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  sectionId?: number | null
   images?: Prisma.ProductImageUncheckedCreateNestedManyWithoutProductInput
   variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutProductInput
-  section?: Prisma.SectionUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutLikeInput = {
@@ -488,44 +581,48 @@ export type ProductUpdateToOneWithWhereWithoutLikeInput = {
 
 export type ProductUpdateWithoutLikeInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   images?: Prisma.ProductImageUpdateManyWithoutProductNestedInput
   variants?: Prisma.ProductVariantUpdateManyWithoutProductNestedInput
-  section?: Prisma.SectionUpdateManyWithoutProductNestedInput
+  section?: Prisma.SectionUpdateOneWithoutProductsNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutLikeInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sectionId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   images?: Prisma.ProductImageUncheckedUpdateManyWithoutProductNestedInput
   variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutProductNestedInput
-  section?: Prisma.SectionUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutImagesInput = {
   name: string
+  about: string
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
   variants?: Prisma.ProductVariantCreateNestedManyWithoutProductInput
-  section?: Prisma.SectionCreateNestedManyWithoutProductInput
-  Like?: Prisma.LikeCreateNestedManyWithoutProductInput
+  section?: Prisma.SectionCreateNestedOneWithoutProductsInput
+  like?: Prisma.LikeCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutImagesInput = {
   id?: number
   name: string
+  about: string
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  sectionId?: number | null
   variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutProductInput
-  section?: Prisma.SectionUncheckedCreateNestedManyWithoutProductInput
-  Like?: Prisma.LikeUncheckedCreateNestedManyWithoutProductInput
+  like?: Prisma.LikeUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutImagesInput = {
@@ -546,44 +643,48 @@ export type ProductUpdateToOneWithWhereWithoutImagesInput = {
 
 export type ProductUpdateWithoutImagesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   variants?: Prisma.ProductVariantUpdateManyWithoutProductNestedInput
-  section?: Prisma.SectionUpdateManyWithoutProductNestedInput
-  Like?: Prisma.LikeUpdateManyWithoutProductNestedInput
+  section?: Prisma.SectionUpdateOneWithoutProductsNestedInput
+  like?: Prisma.LikeUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutImagesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sectionId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutProductNestedInput
-  section?: Prisma.SectionUncheckedUpdateManyWithoutProductNestedInput
-  Like?: Prisma.LikeUncheckedUpdateManyWithoutProductNestedInput
+  like?: Prisma.LikeUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutVariantsInput = {
   name: string
+  about: string
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
   images?: Prisma.ProductImageCreateNestedManyWithoutProductInput
-  section?: Prisma.SectionCreateNestedManyWithoutProductInput
-  Like?: Prisma.LikeCreateNestedManyWithoutProductInput
+  section?: Prisma.SectionCreateNestedOneWithoutProductsInput
+  like?: Prisma.LikeCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutVariantsInput = {
   id?: number
   name: string
+  about: string
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  sectionId?: number | null
   images?: Prisma.ProductImageUncheckedCreateNestedManyWithoutProductInput
-  section?: Prisma.SectionUncheckedCreateNestedManyWithoutProductInput
-  Like?: Prisma.LikeUncheckedCreateNestedManyWithoutProductInput
+  like?: Prisma.LikeUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutVariantsInput = {
@@ -604,44 +705,48 @@ export type ProductUpdateToOneWithWhereWithoutVariantsInput = {
 
 export type ProductUpdateWithoutVariantsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   images?: Prisma.ProductImageUpdateManyWithoutProductNestedInput
-  section?: Prisma.SectionUpdateManyWithoutProductNestedInput
-  Like?: Prisma.LikeUpdateManyWithoutProductNestedInput
+  section?: Prisma.SectionUpdateOneWithoutProductsNestedInput
+  like?: Prisma.LikeUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutVariantsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sectionId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   images?: Prisma.ProductImageUncheckedUpdateManyWithoutProductNestedInput
-  section?: Prisma.SectionUncheckedUpdateManyWithoutProductNestedInput
-  Like?: Prisma.LikeUncheckedUpdateManyWithoutProductNestedInput
+  like?: Prisma.LikeUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutSectionInput = {
   name: string
+  about: string
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
   images?: Prisma.ProductImageCreateNestedManyWithoutProductInput
   variants?: Prisma.ProductVariantCreateNestedManyWithoutProductInput
-  Like?: Prisma.LikeCreateNestedManyWithoutProductInput
+  like?: Prisma.LikeCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutSectionInput = {
   id?: number
   name: string
+  about: string
   price: number
   createdAt?: Date | string
   updatedAt?: Date | string
   images?: Prisma.ProductImageUncheckedCreateNestedManyWithoutProductInput
   variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutProductInput
-  Like?: Prisma.LikeUncheckedCreateNestedManyWithoutProductInput
+  like?: Prisma.LikeUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutSectionInput = {
@@ -649,36 +754,79 @@ export type ProductCreateOrConnectWithoutSectionInput = {
   create: Prisma.XOR<Prisma.ProductCreateWithoutSectionInput, Prisma.ProductUncheckedCreateWithoutSectionInput>
 }
 
-export type ProductUpsertWithoutSectionInput = {
-  update: Prisma.XOR<Prisma.ProductUpdateWithoutSectionInput, Prisma.ProductUncheckedUpdateWithoutSectionInput>
-  create: Prisma.XOR<Prisma.ProductCreateWithoutSectionInput, Prisma.ProductUncheckedCreateWithoutSectionInput>
-  where?: Prisma.ProductWhereInput
+export type ProductCreateManySectionInputEnvelope = {
+  data: Prisma.ProductCreateManySectionInput | Prisma.ProductCreateManySectionInput[]
+  skipDuplicates?: boolean
 }
 
-export type ProductUpdateToOneWithWhereWithoutSectionInput = {
-  where?: Prisma.ProductWhereInput
+export type ProductUpsertWithWhereUniqueWithoutSectionInput = {
+  where: Prisma.ProductWhereUniqueInput
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutSectionInput, Prisma.ProductUncheckedUpdateWithoutSectionInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutSectionInput, Prisma.ProductUncheckedCreateWithoutSectionInput>
+}
+
+export type ProductUpdateWithWhereUniqueWithoutSectionInput = {
+  where: Prisma.ProductWhereUniqueInput
   data: Prisma.XOR<Prisma.ProductUpdateWithoutSectionInput, Prisma.ProductUncheckedUpdateWithoutSectionInput>
+}
+
+export type ProductUpdateManyWithWhereWithoutSectionInput = {
+  where: Prisma.ProductScalarWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateManyMutationInput, Prisma.ProductUncheckedUpdateManyWithoutSectionInput>
+}
+
+export type ProductScalarWhereInput = {
+  AND?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
+  OR?: Prisma.ProductScalarWhereInput[]
+  NOT?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
+  id?: Prisma.IntFilter<"Product"> | number
+  name?: Prisma.StringFilter<"Product"> | string
+  about?: Prisma.StringFilter<"Product"> | string
+  price?: Prisma.FloatFilter<"Product"> | number
+  createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
+  sectionId?: Prisma.IntNullableFilter<"Product"> | number | null
+}
+
+export type ProductCreateManySectionInput = {
+  id?: number
+  name: string
+  about: string
+  price: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type ProductUpdateWithoutSectionInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   images?: Prisma.ProductImageUpdateManyWithoutProductNestedInput
   variants?: Prisma.ProductVariantUpdateManyWithoutProductNestedInput
-  Like?: Prisma.LikeUpdateManyWithoutProductNestedInput
+  like?: Prisma.LikeUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutSectionInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   images?: Prisma.ProductImageUncheckedUpdateManyWithoutProductNestedInput
   variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutProductNestedInput
-  Like?: Prisma.LikeUncheckedUpdateManyWithoutProductNestedInput
+  like?: Prisma.LikeUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateManyWithoutSectionInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  about?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -689,15 +837,13 @@ export type ProductUncheckedUpdateWithoutSectionInput = {
 export type ProductCountOutputType = {
   images: number
   variants: number
-  section: number
-  Like: number
+  like: number
 }
 
 export type ProductCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   images?: boolean | ProductCountOutputTypeCountImagesArgs
   variants?: boolean | ProductCountOutputTypeCountVariantsArgs
-  section?: boolean | ProductCountOutputTypeCountSectionArgs
-  Like?: boolean | ProductCountOutputTypeCountLikeArgs
+  like?: boolean | ProductCountOutputTypeCountLikeArgs
 }
 
 /**
@@ -727,13 +873,6 @@ export type ProductCountOutputTypeCountVariantsArgs<ExtArgs extends runtime.Type
 /**
  * ProductCountOutputType without action
  */
-export type ProductCountOutputTypeCountSectionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.SectionWhereInput
-}
-
-/**
- * ProductCountOutputType without action
- */
 export type ProductCountOutputTypeCountLikeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.LikeWhereInput
 }
@@ -742,65 +881,81 @@ export type ProductCountOutputTypeCountLikeArgs<ExtArgs extends runtime.Types.Ex
 export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  about?: boolean
   price?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  sectionId?: boolean
   images?: boolean | Prisma.Product$imagesArgs<ExtArgs>
   variants?: boolean | Prisma.Product$variantsArgs<ExtArgs>
   section?: boolean | Prisma.Product$sectionArgs<ExtArgs>
-  Like?: boolean | Prisma.Product$LikeArgs<ExtArgs>
+  like?: boolean | Prisma.Product$likeArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
 export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  about?: boolean
   price?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  sectionId?: boolean
+  section?: boolean | Prisma.Product$sectionArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
 export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  about?: boolean
   price?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  sectionId?: boolean
+  section?: boolean | Prisma.Product$sectionArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
 export type ProductSelectScalar = {
   id?: boolean
   name?: boolean
+  about?: boolean
   price?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  sectionId?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "price" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "about" | "price" | "createdAt" | "updatedAt" | "sectionId", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   images?: boolean | Prisma.Product$imagesArgs<ExtArgs>
   variants?: boolean | Prisma.Product$variantsArgs<ExtArgs>
   section?: boolean | Prisma.Product$sectionArgs<ExtArgs>
-  Like?: boolean | Prisma.Product$LikeArgs<ExtArgs>
+  like?: boolean | Prisma.Product$likeArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type ProductIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type ProductIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type ProductIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  section?: boolean | Prisma.Product$sectionArgs<ExtArgs>
+}
+export type ProductIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  section?: boolean | Prisma.Product$sectionArgs<ExtArgs>
+}
 
 export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Product"
   objects: {
     images: Prisma.$ProductImagePayload<ExtArgs>[]
     variants: Prisma.$ProductVariantPayload<ExtArgs>[]
-    section: Prisma.$SectionPayload<ExtArgs>[]
-    Like: Prisma.$LikePayload<ExtArgs>[]
+    section: Prisma.$SectionPayload<ExtArgs> | null
+    like: Prisma.$LikePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
+    about: string
     price: number
     createdAt: Date
     updatedAt: Date
+    sectionId: number | null
   }, ExtArgs["result"]["product"]>
   composites: {}
 }
@@ -1197,8 +1352,8 @@ export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   images<T extends Prisma.Product$imagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   variants<T extends Prisma.Product$variantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$variantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductVariantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  section<T extends Prisma.Product$sectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$sectionArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  Like<T extends Prisma.Product$LikeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$LikeArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LikePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  section<T extends Prisma.Product$sectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$sectionArgs<ExtArgs>>): Prisma.Prisma__SectionClient<runtime.Types.Result.GetResult<Prisma.$SectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  like<T extends Prisma.Product$likeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$likeArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LikePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1230,9 +1385,11 @@ export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.
 export interface ProductFieldRefs {
   readonly id: Prisma.FieldRef<"Product", 'Int'>
   readonly name: Prisma.FieldRef<"Product", 'String'>
+  readonly about: Prisma.FieldRef<"Product", 'String'>
   readonly price: Prisma.FieldRef<"Product", 'Float'>
   readonly createdAt: Prisma.FieldRef<"Product", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Product", 'DateTime'>
+  readonly sectionId: Prisma.FieldRef<"Product", 'Int'>
 }
     
 
@@ -1487,6 +1644,10 @@ export type ProductCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    */
   data: Prisma.ProductCreateManyInput | Prisma.ProductCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1557,6 +1718,10 @@ export type ProductUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many Products to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1690,17 +1855,12 @@ export type Product$sectionArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   include?: Prisma.SectionInclude<ExtArgs> | null
   where?: Prisma.SectionWhereInput
-  orderBy?: Prisma.SectionOrderByWithRelationInput | Prisma.SectionOrderByWithRelationInput[]
-  cursor?: Prisma.SectionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.SectionScalarFieldEnum | Prisma.SectionScalarFieldEnum[]
 }
 
 /**
- * Product.Like
+ * Product.like
  */
-export type Product$LikeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Product$likeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Like
    */

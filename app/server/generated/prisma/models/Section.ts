@@ -28,12 +28,10 @@ export type AggregateSection = {
 
 export type SectionAvgAggregateOutputType = {
   id: number | null
-  productId: number | null
 }
 
 export type SectionSumAggregateOutputType = {
   id: number | null
-  productId: number | null
 }
 
 export type SectionMinAggregateOutputType = {
@@ -41,7 +39,6 @@ export type SectionMinAggregateOutputType = {
   name: string | null
   createdAt: Date | null
   updatedAt: Date | null
-  productId: number | null
 }
 
 export type SectionMaxAggregateOutputType = {
@@ -49,7 +46,6 @@ export type SectionMaxAggregateOutputType = {
   name: string | null
   createdAt: Date | null
   updatedAt: Date | null
-  productId: number | null
 }
 
 export type SectionCountAggregateOutputType = {
@@ -57,19 +53,16 @@ export type SectionCountAggregateOutputType = {
   name: number
   createdAt: number
   updatedAt: number
-  productId: number
   _all: number
 }
 
 
 export type SectionAvgAggregateInputType = {
   id?: true
-  productId?: true
 }
 
 export type SectionSumAggregateInputType = {
   id?: true
-  productId?: true
 }
 
 export type SectionMinAggregateInputType = {
@@ -77,7 +70,6 @@ export type SectionMinAggregateInputType = {
   name?: true
   createdAt?: true
   updatedAt?: true
-  productId?: true
 }
 
 export type SectionMaxAggregateInputType = {
@@ -85,7 +77,6 @@ export type SectionMaxAggregateInputType = {
   name?: true
   createdAt?: true
   updatedAt?: true
-  productId?: true
 }
 
 export type SectionCountAggregateInputType = {
@@ -93,7 +84,6 @@ export type SectionCountAggregateInputType = {
   name?: true
   createdAt?: true
   updatedAt?: true
-  productId?: true
   _all?: true
 }
 
@@ -188,7 +178,6 @@ export type SectionGroupByOutputType = {
   name: string
   createdAt: Date
   updatedAt: Date
-  productId: number
   _count: SectionCountAggregateOutputType | null
   _avg: SectionAvgAggregateOutputType | null
   _sum: SectionSumAggregateOutputType | null
@@ -219,8 +208,7 @@ export type SectionWhereInput = {
   name?: Prisma.StringFilter<"Section"> | string
   createdAt?: Prisma.DateTimeFilter<"Section"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Section"> | Date | string
-  productId?: Prisma.IntFilter<"Section"> | number
-  product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
+  products?: Prisma.ProductListRelationFilter
 }
 
 export type SectionOrderByWithRelationInput = {
@@ -228,29 +216,25 @@ export type SectionOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  productId?: Prisma.SortOrder
-  product?: Prisma.ProductOrderByWithRelationInput
+  products?: Prisma.ProductOrderByRelationAggregateInput
 }
 
 export type SectionWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   name?: string
-  productId_name?: Prisma.SectionProductIdNameCompoundUniqueInput
   AND?: Prisma.SectionWhereInput | Prisma.SectionWhereInput[]
   OR?: Prisma.SectionWhereInput[]
   NOT?: Prisma.SectionWhereInput | Prisma.SectionWhereInput[]
   createdAt?: Prisma.DateTimeFilter<"Section"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Section"> | Date | string
-  productId?: Prisma.IntFilter<"Section"> | number
-  product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
-}, "id" | "name" | "productId_name">
+  products?: Prisma.ProductListRelationFilter
+}, "id" | "name">
 
 export type SectionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  productId?: Prisma.SortOrder
   _count?: Prisma.SectionCountOrderByAggregateInput
   _avg?: Prisma.SectionAvgOrderByAggregateInput
   _max?: Prisma.SectionMaxOrderByAggregateInput
@@ -266,14 +250,13 @@ export type SectionScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Section"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Section"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Section"> | Date | string
-  productId?: Prisma.IntWithAggregatesFilter<"Section"> | number
 }
 
 export type SectionCreateInput = {
   name: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  product: Prisma.ProductCreateNestedOneWithoutSectionInput
+  products?: Prisma.ProductCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateInput = {
@@ -281,14 +264,14 @@ export type SectionUncheckedCreateInput = {
   name: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  productId: number
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  product?: Prisma.ProductUpdateOneRequiredWithoutSectionNestedInput
+  products?: Prisma.ProductUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateInput = {
@@ -296,7 +279,7 @@ export type SectionUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  productId?: Prisma.IntFieldUpdateOperationsInput | number
+  products?: Prisma.ProductUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateManyInput = {
@@ -304,7 +287,6 @@ export type SectionCreateManyInput = {
   name: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  productId: number
 }
 
 export type SectionUpdateManyMutationInput = {
@@ -318,22 +300,11 @@ export type SectionUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  productId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
-export type SectionListRelationFilter = {
-  every?: Prisma.SectionWhereInput
-  some?: Prisma.SectionWhereInput
-  none?: Prisma.SectionWhereInput
-}
-
-export type SectionOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
-}
-
-export type SectionProductIdNameCompoundUniqueInput = {
-  productId: number
-  name: string
+export type SectionNullableScalarRelationFilter = {
+  is?: Prisma.SectionWhereInput | null
+  isNot?: Prisma.SectionWhereInput | null
 }
 
 export type SectionCountOrderByAggregateInput = {
@@ -341,12 +312,10 @@ export type SectionCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  productId?: Prisma.SortOrder
 }
 
 export type SectionAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  productId?: Prisma.SortOrder
 }
 
 export type SectionMaxOrderByAggregateInput = {
@@ -354,7 +323,6 @@ export type SectionMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  productId?: Prisma.SortOrder
 }
 
 export type SectionMinOrderByAggregateInput = {
@@ -362,133 +330,99 @@ export type SectionMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  productId?: Prisma.SortOrder
 }
 
 export type SectionSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  productId?: Prisma.SortOrder
 }
 
-export type SectionCreateNestedManyWithoutProductInput = {
-  create?: Prisma.XOR<Prisma.SectionCreateWithoutProductInput, Prisma.SectionUncheckedCreateWithoutProductInput> | Prisma.SectionCreateWithoutProductInput[] | Prisma.SectionUncheckedCreateWithoutProductInput[]
-  connectOrCreate?: Prisma.SectionCreateOrConnectWithoutProductInput | Prisma.SectionCreateOrConnectWithoutProductInput[]
-  createMany?: Prisma.SectionCreateManyProductInputEnvelope
-  connect?: Prisma.SectionWhereUniqueInput | Prisma.SectionWhereUniqueInput[]
+export type SectionCreateNestedOneWithoutProductsInput = {
+  create?: Prisma.XOR<Prisma.SectionCreateWithoutProductsInput, Prisma.SectionUncheckedCreateWithoutProductsInput>
+  connectOrCreate?: Prisma.SectionCreateOrConnectWithoutProductsInput
+  connect?: Prisma.SectionWhereUniqueInput
 }
 
-export type SectionUncheckedCreateNestedManyWithoutProductInput = {
-  create?: Prisma.XOR<Prisma.SectionCreateWithoutProductInput, Prisma.SectionUncheckedCreateWithoutProductInput> | Prisma.SectionCreateWithoutProductInput[] | Prisma.SectionUncheckedCreateWithoutProductInput[]
-  connectOrCreate?: Prisma.SectionCreateOrConnectWithoutProductInput | Prisma.SectionCreateOrConnectWithoutProductInput[]
-  createMany?: Prisma.SectionCreateManyProductInputEnvelope
-  connect?: Prisma.SectionWhereUniqueInput | Prisma.SectionWhereUniqueInput[]
+export type SectionUpdateOneWithoutProductsNestedInput = {
+  create?: Prisma.XOR<Prisma.SectionCreateWithoutProductsInput, Prisma.SectionUncheckedCreateWithoutProductsInput>
+  connectOrCreate?: Prisma.SectionCreateOrConnectWithoutProductsInput
+  upsert?: Prisma.SectionUpsertWithoutProductsInput
+  disconnect?: Prisma.SectionWhereInput | boolean
+  delete?: Prisma.SectionWhereInput | boolean
+  connect?: Prisma.SectionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SectionUpdateToOneWithWhereWithoutProductsInput, Prisma.SectionUpdateWithoutProductsInput>, Prisma.SectionUncheckedUpdateWithoutProductsInput>
 }
 
-export type SectionUpdateManyWithoutProductNestedInput = {
-  create?: Prisma.XOR<Prisma.SectionCreateWithoutProductInput, Prisma.SectionUncheckedCreateWithoutProductInput> | Prisma.SectionCreateWithoutProductInput[] | Prisma.SectionUncheckedCreateWithoutProductInput[]
-  connectOrCreate?: Prisma.SectionCreateOrConnectWithoutProductInput | Prisma.SectionCreateOrConnectWithoutProductInput[]
-  upsert?: Prisma.SectionUpsertWithWhereUniqueWithoutProductInput | Prisma.SectionUpsertWithWhereUniqueWithoutProductInput[]
-  createMany?: Prisma.SectionCreateManyProductInputEnvelope
-  set?: Prisma.SectionWhereUniqueInput | Prisma.SectionWhereUniqueInput[]
-  disconnect?: Prisma.SectionWhereUniqueInput | Prisma.SectionWhereUniqueInput[]
-  delete?: Prisma.SectionWhereUniqueInput | Prisma.SectionWhereUniqueInput[]
-  connect?: Prisma.SectionWhereUniqueInput | Prisma.SectionWhereUniqueInput[]
-  update?: Prisma.SectionUpdateWithWhereUniqueWithoutProductInput | Prisma.SectionUpdateWithWhereUniqueWithoutProductInput[]
-  updateMany?: Prisma.SectionUpdateManyWithWhereWithoutProductInput | Prisma.SectionUpdateManyWithWhereWithoutProductInput[]
-  deleteMany?: Prisma.SectionScalarWhereInput | Prisma.SectionScalarWhereInput[]
-}
-
-export type SectionUncheckedUpdateManyWithoutProductNestedInput = {
-  create?: Prisma.XOR<Prisma.SectionCreateWithoutProductInput, Prisma.SectionUncheckedCreateWithoutProductInput> | Prisma.SectionCreateWithoutProductInput[] | Prisma.SectionUncheckedCreateWithoutProductInput[]
-  connectOrCreate?: Prisma.SectionCreateOrConnectWithoutProductInput | Prisma.SectionCreateOrConnectWithoutProductInput[]
-  upsert?: Prisma.SectionUpsertWithWhereUniqueWithoutProductInput | Prisma.SectionUpsertWithWhereUniqueWithoutProductInput[]
-  createMany?: Prisma.SectionCreateManyProductInputEnvelope
-  set?: Prisma.SectionWhereUniqueInput | Prisma.SectionWhereUniqueInput[]
-  disconnect?: Prisma.SectionWhereUniqueInput | Prisma.SectionWhereUniqueInput[]
-  delete?: Prisma.SectionWhereUniqueInput | Prisma.SectionWhereUniqueInput[]
-  connect?: Prisma.SectionWhereUniqueInput | Prisma.SectionWhereUniqueInput[]
-  update?: Prisma.SectionUpdateWithWhereUniqueWithoutProductInput | Prisma.SectionUpdateWithWhereUniqueWithoutProductInput[]
-  updateMany?: Prisma.SectionUpdateManyWithWhereWithoutProductInput | Prisma.SectionUpdateManyWithWhereWithoutProductInput[]
-  deleteMany?: Prisma.SectionScalarWhereInput | Prisma.SectionScalarWhereInput[]
-}
-
-export type SectionCreateWithoutProductInput = {
+export type SectionCreateWithoutProductsInput = {
   name: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
-export type SectionUncheckedCreateWithoutProductInput = {
+export type SectionUncheckedCreateWithoutProductsInput = {
   id?: number
   name: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
-export type SectionCreateOrConnectWithoutProductInput = {
+export type SectionCreateOrConnectWithoutProductsInput = {
   where: Prisma.SectionWhereUniqueInput
-  create: Prisma.XOR<Prisma.SectionCreateWithoutProductInput, Prisma.SectionUncheckedCreateWithoutProductInput>
+  create: Prisma.XOR<Prisma.SectionCreateWithoutProductsInput, Prisma.SectionUncheckedCreateWithoutProductsInput>
 }
 
-export type SectionCreateManyProductInputEnvelope = {
-  data: Prisma.SectionCreateManyProductInput | Prisma.SectionCreateManyProductInput[]
-  skipDuplicates?: boolean
+export type SectionUpsertWithoutProductsInput = {
+  update: Prisma.XOR<Prisma.SectionUpdateWithoutProductsInput, Prisma.SectionUncheckedUpdateWithoutProductsInput>
+  create: Prisma.XOR<Prisma.SectionCreateWithoutProductsInput, Prisma.SectionUncheckedCreateWithoutProductsInput>
+  where?: Prisma.SectionWhereInput
 }
 
-export type SectionUpsertWithWhereUniqueWithoutProductInput = {
-  where: Prisma.SectionWhereUniqueInput
-  update: Prisma.XOR<Prisma.SectionUpdateWithoutProductInput, Prisma.SectionUncheckedUpdateWithoutProductInput>
-  create: Prisma.XOR<Prisma.SectionCreateWithoutProductInput, Prisma.SectionUncheckedCreateWithoutProductInput>
+export type SectionUpdateToOneWithWhereWithoutProductsInput = {
+  where?: Prisma.SectionWhereInput
+  data: Prisma.XOR<Prisma.SectionUpdateWithoutProductsInput, Prisma.SectionUncheckedUpdateWithoutProductsInput>
 }
 
-export type SectionUpdateWithWhereUniqueWithoutProductInput = {
-  where: Prisma.SectionWhereUniqueInput
-  data: Prisma.XOR<Prisma.SectionUpdateWithoutProductInput, Prisma.SectionUncheckedUpdateWithoutProductInput>
-}
-
-export type SectionUpdateManyWithWhereWithoutProductInput = {
-  where: Prisma.SectionScalarWhereInput
-  data: Prisma.XOR<Prisma.SectionUpdateManyMutationInput, Prisma.SectionUncheckedUpdateManyWithoutProductInput>
-}
-
-export type SectionScalarWhereInput = {
-  AND?: Prisma.SectionScalarWhereInput | Prisma.SectionScalarWhereInput[]
-  OR?: Prisma.SectionScalarWhereInput[]
-  NOT?: Prisma.SectionScalarWhereInput | Prisma.SectionScalarWhereInput[]
-  id?: Prisma.IntFilter<"Section"> | number
-  name?: Prisma.StringFilter<"Section"> | string
-  createdAt?: Prisma.DateTimeFilter<"Section"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Section"> | Date | string
-  productId?: Prisma.IntFilter<"Section"> | number
-}
-
-export type SectionCreateManyProductInput = {
-  id?: number
-  name: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type SectionUpdateWithoutProductInput = {
+export type SectionUpdateWithoutProductsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type SectionUncheckedUpdateWithoutProductInput = {
+export type SectionUncheckedUpdateWithoutProductsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type SectionUncheckedUpdateManyWithoutProductInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+
+/**
+ * Count Type SectionCountOutputType
+ */
+
+export type SectionCountOutputType = {
+  products: number
 }
 
+export type SectionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  products?: boolean | SectionCountOutputTypeCountProductsArgs
+}
+
+/**
+ * SectionCountOutputType without action
+ */
+export type SectionCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SectionCountOutputType
+   */
+  select?: Prisma.SectionCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * SectionCountOutputType without action
+ */
+export type SectionCountOutputTypeCountProductsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductWhereInput
+}
 
 
 export type SectionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -496,8 +430,8 @@ export type SectionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  productId?: boolean
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  products?: boolean | Prisma.Section$productsArgs<ExtArgs>
+  _count?: boolean | Prisma.SectionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["section"]>
 
 export type SectionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -505,8 +439,6 @@ export type SectionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   name?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  productId?: boolean
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["section"]>
 
 export type SectionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -514,8 +446,6 @@ export type SectionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   name?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  productId?: boolean
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["section"]>
 
 export type SectionSelectScalar = {
@@ -523,31 +453,26 @@ export type SectionSelectScalar = {
   name?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  productId?: boolean
 }
 
-export type SectionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "createdAt" | "updatedAt" | "productId", ExtArgs["result"]["section"]>
+export type SectionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "createdAt" | "updatedAt", ExtArgs["result"]["section"]>
 export type SectionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  products?: boolean | Prisma.Section$productsArgs<ExtArgs>
+  _count?: boolean | Prisma.SectionCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type SectionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
-}
-export type SectionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
-}
+export type SectionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type SectionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $SectionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Section"
   objects: {
-    product: Prisma.$ProductPayload<ExtArgs>
+    products: Prisma.$ProductPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
     createdAt: Date
     updatedAt: Date
-    productId: number
   }, ExtArgs["result"]["section"]>
   composites: {}
 }
@@ -942,7 +867,7 @@ readonly fields: SectionFieldRefs;
  */
 export interface Prisma__SectionClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  product<T extends Prisma.ProductDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductDefaultArgs<ExtArgs>>): Prisma.Prisma__ProductClient<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  products<T extends Prisma.Section$productsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Section$productsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -976,7 +901,6 @@ export interface SectionFieldRefs {
   readonly name: Prisma.FieldRef<"Section", 'String'>
   readonly createdAt: Prisma.FieldRef<"Section", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Section", 'DateTime'>
-  readonly productId: Prisma.FieldRef<"Section", 'Int'>
 }
     
 
@@ -1231,10 +1155,6 @@ export type SectionCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    */
   data: Prisma.SectionCreateManyInput | Prisma.SectionCreateManyInput[]
   skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SectionIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1305,10 +1225,6 @@ export type SectionUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many Sections to update.
    */
   limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SectionIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1375,6 +1291,30 @@ export type SectionDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Sections to delete.
    */
   limit?: number
+}
+
+/**
+ * Section.products
+ */
+export type Section$productsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Product
+   */
+  select?: Prisma.ProductSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Product
+   */
+  omit?: Prisma.ProductOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductInclude<ExtArgs> | null
+  where?: Prisma.ProductWhereInput
+  orderBy?: Prisma.ProductOrderByWithRelationInput | Prisma.ProductOrderByWithRelationInput[]
+  cursor?: Prisma.ProductWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductScalarFieldEnum | Prisma.ProductScalarFieldEnum[]
 }
 
 /**

@@ -1,15 +1,29 @@
 import {db} from "#server/utils/db";
 import {getSkip} from "#server/utils/getSkip";
 
-import {productSelect} from "#server/selects/productSelect";
+import {productFullSelect, productPreviewSelect} from "#server/selects/productSelect";
 
 export const ProductService = {
-    async getProducts(page: number, limit: number) {
+    async getProducts(
+        currentUserId: number,
+        page: number,
+        limit: number,
+    ) {
         const skip = getSkip(page, limit)
 
         const [products, total] = await Promise.all([
             db.product.findMany({
-                select: productSelect,
+                select: {
+                    ...productPreviewSelect,
+                    like: {
+                        where: {
+                            userId: currentUserId,
+                        },
+                        select: {
+                            id: true,
+                        },
+                    },
+                },
                 skip,
                 take: limit,
                 orderBy: {
@@ -20,19 +34,44 @@ export const ProductService = {
             db.product.count(),
         ])
 
+        const result = products.map(product => ({
+            ...product,
+            isLiked: !!product.like.length,
+            like: undefined,
+        }))
+
         return {
-            products,
+            result,
             total,
             skip,
         }
     },
 
-    async getProduct(id: number) {
-        return db.product.findUnique({
+    async getProduct(
+        id: number,
+        currentUserId: number,
+    ) {
+        const product =  db.product.findUnique({
             where: {
                 id,
             },
-            select: productSelect,
+            select: {
+                ...productFullSelect,
+                like: {
+                    where: {
+                        userId: currentUserId,
+                    },
+                    select: {
+                        id: true,
+                    },
+                },
+            },
         })
+
+        return product ? {
+                ...product,
+                isLiked: product.like.length > 0,
+                like: undefined,
+            } : null
     }
 }

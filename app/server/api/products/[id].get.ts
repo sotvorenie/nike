@@ -11,7 +11,5 @@ export default defineEventHandler(async (event) => {
 
     if (!product) throw productException
 
-    return {
-        data: product,
-    }
+    return product
 })

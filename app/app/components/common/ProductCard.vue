@@ -9,8 +9,8 @@ defineProps<{
 const isLoading = ref(false)
 
 const previewPositionsClasses = {
-  center: 'w-full top-[18%]',
-  bottom: 'bottom-0 h-full',
+  CENTER: 'w-full top-[18%]',
+  BOTTOM: 'bottom-0 h-full',
 }
 
 const handleLike = async () => {
@@ -20,7 +20,7 @@ const handleLike = async () => {
 
 <template>
 
-  <NuxtLink :to="product.detailHref"
+  <NuxtLink :to="`/products/${product.id}`"
             class="flex flex-col gap-4 !transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-100"
   >
     <div :class="[
@@ -34,13 +34,13 @@ const handleLike = async () => {
             @like="handleLike"
       />
 
-      <NuxtImg :src="product.previewSrc"
+      <NuxtImg :src="product.images?.[0]?.url"
                format="webp"
                quality="80"
                placeholder
                loading="lazy"
                :alt="product.name"
-               :class="['abs-x', previewPositionsClasses[product.previewPosition ?? 'center']]"
+               :class="['abs-x', previewPositionsClasses[product.images?.[0]?.position ?? 'CENTER']]"
       />
     </div>
 
