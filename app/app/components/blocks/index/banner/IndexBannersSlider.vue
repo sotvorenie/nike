@@ -64,12 +64,12 @@ const autoPlayDelay = 4000
   }
 }
 
-:global(.swiper-pagination-bullet-active) {
+:deep(.swiper-pagination-bullet-active) {
   background-color: color-mix(in srgb, var(--light) 40%, transparent);
   position: relative;
   overflow: hidden;
 }
-:global(.swiper-pagination-bullet-active::before) {
+:deep(.swiper-pagination-bullet-active::before) {
   content: '';
   position: absolute;
   left: 0;
