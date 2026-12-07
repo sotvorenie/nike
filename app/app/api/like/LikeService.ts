@@ -1,6 +1,6 @@
 import {api} from "~/api";
 
-export const ProductService = {
+export const LikeService = {
     like(
         id: number,
         signal?: AbortSignal,

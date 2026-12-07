@@ -1,12 +1,20 @@
 <script setup lang="ts">
+import {isCanceledErr} from "~/api";
+import {LikeService} from "~/api/like/LikeService.ts";
+
+import {useAbortableRequest} from "~/composables/useAbortableRequest.ts";
+
 import Like from "~/components/common/Like.vue";
 
-defineProps<{
+const props = defineProps<{
   product: ProductPreview
   fixMobileHeight?: number
 }>()
 
+const {nextSignal, isCurrent} = useAbortableRequest()
+
 const isLoading = ref(false)
+const isLiked = ref(props.product.isLiked)
 
 const previewPositionsClasses = {
   CENTER: 'w-full top-[18%]',
@@ -14,7 +22,20 @@ const previewPositionsClasses = {
 }
 
 const handleLike = async () => {
+  isLoading.value = true
+  const signal = nextSignal()
 
+  try {
+    const productId = props.product.id
+
+    isLiked.value ? await LikeService.dislike(productId, signal) : await LikeService.like(productId, signal)
+  } catch (err: unknown) {
+    if (isCanceledErr(err)) return
+  } finally {
+    if (isCurrent(signal)) {
+      isLoading.value = false
+    }
+  }
 }
 </script>
 
