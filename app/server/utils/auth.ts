@@ -1,8 +1,6 @@
 import type {H3Event} from "h3";
 import jwt from "jsonwebtoken";
 
-import type { User } from "#shared/types/user";
-
 import { db } from "#server/utils/db";
 import {jwtException} from "#server/utils/httpExceptions.ts";
 
