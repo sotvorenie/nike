@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../server/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ProductImagePosition {
+  CENTER
+  BOTTOM
+}
+
+model User {
+  id           Int    @id @default(autoincrement())
+  name         String @db.VarChar(20)
+  login        String @unique @db.VarChar(20)
+  password     String @db.VarChar(255)
+  tokenVersion Int    @default(0) @map("token_version")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  Like Like[]
+
+  @@map("users")
+}
+
+model Like {
+  id   Int      @id @default(autoincrement())
+  date DateTime @default(now())
+
+  userId    Int @map("user_id")
+  productId Int @map("product_id")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@map("likes")
+}
+
+model Product {
+  id    Int    @id @default(autoincrement())
+  name  String @db.VarChar(255)
+  price Float
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  images   ProductImage[]
+  variants ProductVariant[]
+  section  Section[]
+  Like     Like[]
+
+  @@map("products")
+}
+
+model ProductImage {
+  id       Int                  @id @default(autoincrement())
+  url      String               @db.Text
+  position ProductImagePosition @default(CENTER)
+
+  productId Int     @map("product_id")
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("product_images")
+}
+
+model ProductVariant {
+  id   Int   @id @default(autoincrement())
+  size Float
+
+  productId Int     @map("product_id")
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, size])
+  @@map("product_variants")
+}
+
+model Section {
+  id   Int    @id @default(autoincrement())
+  name String @unique @db.VarChar(255)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  productId Int     @map("product_id")
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, name])
+  @@map("sections")
+}

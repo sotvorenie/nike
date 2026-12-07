@@ -2,6 +2,9 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
+  runtimeConfig: {
+    secretKey: process.env.SECRET_KEY
+  },
   devtools: { enabled: true },
     modules: [
         '@pinia/nuxt',
