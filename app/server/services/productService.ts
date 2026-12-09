@@ -26,9 +26,6 @@ export const ProductService = {
                 },
                 skip,
                 take: limit,
-                orderBy: {
-                    createdAt: "desc",
-                },
             }),
 
             db.product.count(),
