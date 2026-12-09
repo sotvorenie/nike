@@ -16,3 +16,13 @@ export const isCanceledErr = (err: unknown): boolean => {
         err.name === "AbortError"
     )
 }
+
+export const getErrMessage = (
+    err: unknown,
+    fallback?: string,
+) => {
+    if (typeof err === 'object' && err !== null && 'message' in err && typeof err.message === 'string') {
+        return err.message
+    }
+    return fallback ?? 'Unknown error'
+}

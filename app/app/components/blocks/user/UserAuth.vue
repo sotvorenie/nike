@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {isCanceledErr} from "~/api";
+import {getErrMessage, isCanceledErr} from "~/api";
 import {AuthService} from "~/api/auth/AuthService.ts";
 
 import InputUi from "~/components/ui/InputUi.vue";
@@ -70,7 +70,7 @@ const onSubmit = async () => {
     clear()
   } catch (err: unknown) {
     if (isCanceledErr(err)) return
-    messageStore.show(err.data.message)
+    messageStore.show(getErrMessage(err))
   } finally {
     if (isCurrent(signal)) {
       isLoading.value = false
