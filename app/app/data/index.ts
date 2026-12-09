@@ -67,19 +67,19 @@ export const indexAboutData = [
 export const indexShopByCollectionData = [
     {
         id: 1,
-        href: '#',
+        href: '/products',
         title: 'Womens',
         imgSrc: '/images/shopByCollection/1.png',
     },
     {
         id: 2,
-        href: '#',
+        href: '/products',
         title: 'Mens',
         imgSrc: '/images/shopByCollection/2.png',
     },
     {
         id: 3,
-        href: '#',
+        href: '/products',
         title: 'Kids',
         imgSrc: '/images/shopByCollection/3.png',
     },
