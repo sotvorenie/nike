@@ -21,8 +21,16 @@ export const getErrMessage = (
     err: unknown,
     fallback?: string,
 ) => {
-    if (typeof err === 'object' && err !== null && 'message' in err && typeof err.message === 'string') {
-        return err.message
+    if (
+        typeof err === 'object'
+        && err !== null
+        && 'data' in err
+        && typeof err.data === 'object'
+        && err.data !== null
+        && 'message' in err.data
+        && typeof err.data.message === 'string'
+    ) {
+        return err.data.message
     }
     return fallback ?? 'Unknown error'
 }
