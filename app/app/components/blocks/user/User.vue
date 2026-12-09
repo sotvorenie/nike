@@ -14,7 +14,7 @@ const userStore = useUserStore()
 
   <Modal>
     <template #activator="{open}">
-      <button class="recolor-svg fixed bottom-5 right-5 hover:text-red bg-light rounded-full"
+      <button class="recolor-svg fixed z-[100] bottom-5 right-5 hover:text-red bg-light rounded-full"
               @click="open"
               title="Profile"
               aria-label="Profile"
