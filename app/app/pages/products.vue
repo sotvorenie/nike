@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import {ProductService} from "~/api/product/ProductService.ts";
+
 import NewArrivalsFilters from "~/components/blocks/new_arrivals/newArrivalFilters/NewArrivalsFilters.vue";
 import NewArrivalsProducts from "~/components/blocks/new_arrivals/NewArrivalsProducts.vue";
 
@@ -21,6 +23,11 @@ const breadcrumbsLinks = computed(() => [
     label: pageTitle.value,
   },
 ])
+
+const {data: products} = await useAsyncData(
+    'new-arrivals',
+    () => ProductService.getProducts()
+)
 </script>
 
 <template>
@@ -33,7 +40,7 @@ const breadcrumbsLinks = computed(() => [
             <Breadcrumbs :links="breadcrumbsLinks"/>
 
             <h2 class="font-accent flex uppercase leading-none">{{pageTitle}}
-              <span class="text-[0.65em] font-accent text-brown-200">(12)</span>
+              <span class="text-[0.65em] font-accent text-brown-200">({{products?.meta.total}})</span>
             </h2>
           </div>
         </section>
@@ -41,7 +48,9 @@ const breadcrumbsLinks = computed(() => [
         <NewArrivalsFilters/>
       </div>
 
-      <NewArrivalsProducts/>
+      <NewArrivalsProducts :products="products?.data"
+                           :total="products?.meta.total"
+      />
     </div>
   </div>
 
