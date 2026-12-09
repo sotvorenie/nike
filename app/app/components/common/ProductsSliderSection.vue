@@ -80,7 +80,7 @@ const nextBtnRef = ref<ArrowRef | null>(null)
 
           <template #fallback>
             <div class="container grid grid-cols-[repeat(4,18.75rem)] gap-10">
-              <Skeleton v-for="_ in Array.from({length: 4})" class="h-100"/>
+              <Skeleton v-for="_ in 4" class="h-100"/>
             </div>
           </template>
         </ClientOnly>
