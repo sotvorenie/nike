@@ -24,9 +24,11 @@ import ButtonUi from "~/components/ui/ButtonUi.vue";
       <div class="container py-10 md:py-11.5 flex-center flex-col md:flex-row gap-4 md:gap-8">
         <h4 class="font-accent text-center">JOIN OUR NIKE CLUB AND GET 15% OFF</h4>
 
-        <ButtonUi size="small" class="px-7.5">
-          SIGNUP FOR FREE!
-        </ButtonUi>
+        <a href="#">
+          <ButtonUi size="small" class="px-7.5">
+            SIGNUP FOR FREE!
+          </ButtonUi>
+        </a>
       </div>
     </div>
 
