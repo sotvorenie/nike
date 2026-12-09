@@ -19,6 +19,7 @@ export interface ProductPreview {
 export interface Product {
     id: number
     name: string
+    about: string
     price: number
     isLiked: boolean
     images: {
@@ -33,5 +34,6 @@ export interface Product {
     variants: {
         id: number
         size: string
+        isAvailable: boolean
     }[]
 }

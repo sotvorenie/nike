@@ -11,10 +11,9 @@ const {data: products} = await useAsyncData(
 
 <template>
 
-  <ProductsSliderSection v-if="products?.data?.length"
-                         title="NEW ARRIVALS"
+  <ProductsSliderSection title="NEW ARRIVALS"
                          :link="{label: 'See all items', href: '#'}"
-                         :products="products.data"
+                         :products="products?.data"
   />
 
 </template>

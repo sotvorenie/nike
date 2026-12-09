@@ -5,7 +5,6 @@ type HeaderMembersTheme = 'dark' | 'light'
 declare module '#app' {
     interface PageMeta {
         headerMembersTheme?: HeaderMembersTheme
-        pageName?: string
     }
 }
 

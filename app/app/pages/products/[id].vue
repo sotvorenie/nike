@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import {ProductService} from "~/api/product/ProductService.ts";
+
 import DetailSimilar from "~/components/blocks/detail/DetailSimilar.vue";
 import DetailInfo from "~/components/blocks/detail/info/DetailInfo.vue";
 
@@ -6,10 +8,25 @@ import Breadcrumbs from "~/components/common/Breadcrumbs.vue";
 
 const route = useRoute()
 
-definePageMeta({
-  pageName: 'Air Jordan 1 Retro Low Voodoo',
+const id = computed(() => {
+  const raw = route.params.id
+  const n = Number(Array.isArray(raw) ? raw[0] : raw)
+  if (!Number.isInteger(n) || n <= 0) {
+    throw createError({ statusCode: 404, statusMessage: 'Invalid product id' })
+  }
+  return n
 })
-const pageTitle = computed(() => route.meta.pageName ?? '')
+
+const {data: product} = await useAsyncData(
+    () => `product-${id.value}`,
+    () => ProductService.getProduct(id.value),
+)
+
+if (!product.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Product not found' })
+}
+
+const pageTitle = computed(() => product.value?.name ?? '')
 useHead({title: pageTitle.value})
 
 const breadcrumbsLinks = computed(() => [
@@ -19,7 +36,7 @@ const breadcrumbsLinks = computed(() => [
   },
   {
     label: 'New arrivals',
-    href: '/new_arrivals',
+    href: '/products',
   },
   {
     label: pageTitle.value,

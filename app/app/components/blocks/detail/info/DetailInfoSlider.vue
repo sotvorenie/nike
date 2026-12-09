@@ -3,11 +3,13 @@ import {Swiper, SwiperSlide} from "swiper/vue";
 import {Pagination} from "swiper/modules";
 import {Fancybox} from "@fancyapps/ui";
 
-import type {DetailImg} from "~/types/detailImg.ts";
+const route = useRoute()
 
-defineProps<{
-  images: DetailImg[]
-}>()
+const {data: product} = useNuxtData<Product>(`product-${route.params.id}`)
+
+const images = computed(() => {
+  return product.value?.images ?? []
+})
 
 const slider = ref<HTMLElement | null>(null)
 
@@ -53,18 +55,18 @@ onBeforeUnmount(() => {
                    :key="index"
                    class="aspect-[430/450] md:aspect-square"
       >
-        <a :href="image.src"
+        <a :href="image.url"
            data-fancybox="gallery"
            :data-caption="`Фото ${index + 1}`"
            class="block w-full h-full bg-gray-100 relative"
         >
-          <NuxtImg :src="image.src"
+          <NuxtImg :src="image.url"
                    format="webp"
                    quality="80"
                    placeholder
                    :class="[
                        'min-w-[70%]',
-                       image.position === 'center' ? 'abs-center' : 'abs-x bottom-0',
+                       image.position === 'CENTER' ? 'abs-center' : 'abs-x bottom-0',
                    ]"
           />
         </a>

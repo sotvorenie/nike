@@ -9,7 +9,7 @@ import LikeIcon from "~/components/icons/LikeIcon.vue";
 
 <template>
 
-  <div class="pt-6 lg:pt-10 grid gap-6 lg:gap-4">
+  <div class="grid gap-6 lg:gap-4">
     <div class="flex gap-2.5">
       <SelectUi class="w-20"
                 placeholder="1"

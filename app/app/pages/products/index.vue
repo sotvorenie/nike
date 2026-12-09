@@ -6,13 +6,8 @@ import NewArrivalsProducts from "~/components/blocks/new_arrivals/NewArrivalsPro
 
 import Breadcrumbs from "~/components/common/Breadcrumbs.vue";
 
-const route = useRoute()
-
-definePageMeta({
-  pageName: 'New arrivals',
-})
-const pageTitle = computed(() => route.meta.pageName ?? '')
-useHead({title: pageTitle.value})
+const pageTitle = 'New arrivals'
+useHead({ title: pageTitle })
 
 const breadcrumbsLinks = computed(() => [
   {
@@ -20,12 +15,12 @@ const breadcrumbsLinks = computed(() => [
     href: '/',
   },
   {
-    label: pageTitle.value,
+    label: pageTitle,
   },
 ])
 
 const {data: products} = await useAsyncData(
-    'new-arrivals',
+    'products',
     () => ProductService.getProducts()
 )
 </script>

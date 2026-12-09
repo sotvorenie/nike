@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import {detailImagesData} from "~/data/detail.ts";
-
 import DetailInfoGallery from "~/components/blocks/detail/info/DetailInfoGallery.vue";
 import DetailInfoSlider from "~/components/blocks/detail/info/DetailInfoSlider.vue";
 import DetailInfoData from "~/components/blocks/detail/info/DetailInfoData.vue";
@@ -10,7 +8,11 @@ import DetailInfoAbout from "~/components/blocks/detail/info/DetailInfoAbout.vue
 
 import Skeleton from "~/components/ui/Skeleton.vue";
 
+const route = useRoute()
+
 const {isTablet} = useResponsive()
+
+const {data: product} = useNuxtData<Product>(`product-${route.params.id}`)
 </script>
 
 <template>
@@ -22,15 +24,9 @@ const {isTablet} = useResponsive()
       />
 
       <ClientOnly>
-        <DetailInfoGallery
-            v-if="!isTablet"
-            :images="detailImagesData"
-        />
+        <DetailInfoGallery v-if="!isTablet"/>
 
-        <DetailInfoSlider
-            v-else
-            :images="detailImagesData"
-        />
+        <DetailInfoSlider v-else/>
 
         <template #fallback>
           <div class="grid grid-cols-2 gap-4">
@@ -50,7 +46,7 @@ const {isTablet} = useResponsive()
           <DetailInfoAbout/>
         </div>
 
-        <DetailInfoSizes/>
+        <DetailInfoSizes v-if="product?.variants?.length"/>
 
         <DetailInfoActions/>
       </div>

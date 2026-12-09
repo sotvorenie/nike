@@ -13,7 +13,7 @@ import Skeleton from "~/components/ui/Skeleton.vue";
 defineProps<{
   title: string
   link?: {label: string; href: string }
-  products: ProductPreview[]
+  products: ProductPreview[] | undefined
 }>()
 
 const prevBtnRef = ref<ArrowRef | null>(null)
@@ -22,7 +22,7 @@ const nextBtnRef = ref<ArrowRef | null>(null)
 
 <template>
 
-  <section>
+  <section v-if="products?.length">
     <div class="container">
       <SectionHeader :title="title">
         <template #left>

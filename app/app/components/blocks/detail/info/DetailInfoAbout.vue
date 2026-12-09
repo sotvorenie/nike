@@ -1,17 +1,21 @@
 <script setup lang="ts">
+const route = useRoute()
+
+const {data: product} = useNuxtData<Product>(`product-${route.params.id}`)
+
 const isExpanded = ref(false)
 const maxLength = 224
 
-const description = `New signature release for NBA player Zion Williamson, as he gets his first collaboration on a sneaker. The Air Jordan 1 Retro Low OG Zion Williamson Voodoo features a highly intricate design with a voodoo doll-inspired theme. New signature release for NBA player Zion Williamson, as he gets his first collaboration on a sneaker. The Air Jordan 1 Retro Low OG Zion Williamson Voodoo features a highly intricate design with a voodoo doll-inspired theme.`
+const about = computed(() => {
+  return product.value?.about?.trim() ?? ''
+})
 
-const isLong = computed(() => description.trim().length > maxLength)
+const isLong = computed(() => about.value.length > maxLength)
 
 const displayedText = computed(() => {
-  const text = description.trim()
+  if (isExpanded.value || !isLong.value) return about.value
 
-  if (isExpanded.value || !isLong.value) return text
-
-  return text.slice(0, maxLength).trimEnd() + "..."
+  return about.value.slice(0, maxLength).trimEnd() + "..."
 })
 </script>
 

@@ -40,7 +40,8 @@ export const productFullSelect = {
     variants: {
         select: {
             id: true,
-            name: true,
+            size: true,
+            isAvailable: true,
         },
     },
 } as Prisma.ProductSelect

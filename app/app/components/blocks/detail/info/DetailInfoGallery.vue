@@ -1,13 +1,22 @@
 <script setup lang="ts">
 import {Fancybox} from "@fancyapps/ui";
 
-import type {DetailImg} from "~/types/detailImg.ts";
+const route = useRoute()
 
-defineProps<{
-  images: DetailImg[]
-}>()
+const {data: product} = useNuxtData<Product>(`product-${route.params.id}`)
 
 const gallery = ref<HTMLElement | null>(null)
+
+const images = computed(() => {
+  return product.value?.images ?? []
+})
+
+const getPositionClass = (index: number) => {
+  if (images.value.length === 1) return 'aspect-square'
+  return images.value.length % 2 === 1 && index === images.value.length - 1
+      ? 'col-span-2'
+      : 'aspect-square'
+}
 
 onMounted(() => {
   if (!gallery.value) return
@@ -35,21 +44,21 @@ onBeforeUnmount(() => {
 
   <div class="grid grid-cols-2 gap-4 auto-rows-[1fr]" ref="gallery">
     <a v-for="(image, index) in images"
-       :key="index"
-       :href="image.src"
+       :key="image.id"
+       :href="image.url"
        :class="[
             'bg-gray-100 relative',
-            images.length % 2 === 1 && index === images.length - 1 ? 'col-span-2' : 'aspect-square',
+            getPositionClass(index),
         ]"
        data-fancybox="gallery"
        :data-caption="`Фото ${index + 1}`"
     >
-      <NuxtImg :src="image.src"
+      <NuxtImg :src="image.url"
                format="webp"
                quality="80"
                placeholder
                :class="[
-                   image.position === 'center' ? 'abs-center' : 'abs-x bottom-0',
+                   image.position === 'CENTER' ? 'abs-center' : 'abs-x bottom-0',
                ]"
       />
     </a>
