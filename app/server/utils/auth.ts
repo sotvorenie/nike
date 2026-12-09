@@ -33,18 +33,24 @@ export async function getUser(
     required = true,
 ) {
     const config = useRuntimeConfig(event)
-    const authHeader = getHeader(event, "authorization")
+    let token = getCookie(event, 'token')
 
     const deny = () => {
         throw jwtException
     }
 
-    if (!authHeader?.startsWith("Bearer ")) {
+    if (!token) {
+        const authHeader = getHeader(event, "authorization")
+        if (authHeader?.startsWith("Bearer ")) {
+            token = authHeader.slice("Bearer ".length)
+        }
+    }
+
+    if (!token) {
         if (required) deny()
         return null
     }
 
-    const token = authHeader.slice("Bearer ".length)
     let payload: Payload
     try {
         payload = jwt.verify(token, config.secretKey) as Payload
