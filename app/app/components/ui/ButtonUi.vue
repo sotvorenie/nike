@@ -9,10 +9,11 @@ withDefaults(
       size?: 'small' | 'default'
       isLoading?: boolean
       isDisabled?: boolean
-      isSubmit?: boolean
       hasBorder?: boolean
+      isFamilyAccent?: boolean
     }>(), {
       variant: 'light',
+      isFamilyAccent: true,
     }
 )
 </script>
@@ -24,12 +25,12 @@ withDefaults(
               variant === 'light' ? 'bg-light text-dark hover:bg-dark hover:text-light' : 'bg-dark text-light hover:bg-light hover:text-dark',
               size ? size === 'small' ? 'h-12.5 md:h-15' : 'h-20' : '',
               hasBorder && 'border',
+              isFamilyAccent && 'font-accent',
           ]"
           :disabled="isLoading || isDisabled"
-          :type="isSubmit ? 'submit' : 'button'"
   >
     <Transition name="fade">
-      <div v-if="!isLoading" class="font-accent h4 uppercase truncate"><slot/></div>
+      <div v-if="!isLoading" class="h4 uppercase truncate"><slot/></div>
     </Transition>
 
     <Transition name="fade">

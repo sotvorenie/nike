@@ -17,3 +17,13 @@
 .fade-enter-from, .fade-leave-to {
   opacity: 0;
 }
+
+.from-top-enter-active, .from-top-leave-active {
+  transition:
+          transform var(--transition-duration-big) ease,
+          opacity var(--transition-duration-big) ease;
+}
+.from-top-enter-from, .from-top-leave-to {
+  opacity: 0;
+  transform: translateY(-100%) !important;
+}

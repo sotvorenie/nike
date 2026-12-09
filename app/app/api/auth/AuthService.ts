@@ -2,34 +2,38 @@ import {api} from "~/api";
 
 export const AuthService = {
     register(
-        login: string,
-        password: string,
-        name: string,
-        signal?: AbortSignal,
+        payload: {
+            login: string
+            password: string
+            name: string
+            signal?: AbortSignal
+        }
     ): Promise<User> {
         return api(`/auth/register`, {
             method: 'POST',
             body: {
-              login,
-              password,
-              name,
+              login: payload.login,
+              password: payload.password,
+              name: payload.name,
             },
-            signal,
+            signal: payload.signal,
         })
     },
 
     logIn(
-        login: string,
-        password: string,
-        signal?: AbortSignal,
+        payload: {
+            login: string
+            password: string
+            signal?: AbortSignal
+        }
     ): Promise<User> {
         return api(`/auth/login`, {
             method: 'POST',
             body: {
-                login,
-                password,
+                login: payload.login,
+                password: payload.password,
             },
-            signal,
+            signal: payload.signal,
         })
     },
 

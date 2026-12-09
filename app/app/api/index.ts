@@ -1,5 +1,11 @@
 export const api = $fetch.create({
     baseURL: "/api",
+    onRequest({ options }) {
+        if (import.meta.server) {
+            const headers = useRequestHeaders(['cookie'])
+            options.headers = { ...options.headers, ...headers }
+        }
+    }
 })
 
 export const isCanceledErr = (err: unknown): boolean => {
