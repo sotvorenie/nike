@@ -16,7 +16,7 @@ export const AuthService = {
                 id: true,
             },
         })
-        if (existingUser) throw registrationException
+        if (existingUser) throw registrationException()
 
         const hashedPassword = await bcrypt.hash(password, 10)
 
@@ -43,10 +43,10 @@ export const AuthService = {
               password: true,
             },
         })
-        if (!user) throw authException
+        if (!user) throw authException()
 
         const isPasswordValid = await bcrypt.compare(password, user.password)
-        if (!isPasswordValid) throw authException
+        if (!isPasswordValid) throw authException()
 
         const {password: _, ...userWithoutPassword} = user
 

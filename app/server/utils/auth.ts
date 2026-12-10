@@ -36,7 +36,8 @@ export async function getUser(
     let token = getCookie(event, 'token')
 
     const deny = () => {
-        throw jwtException
+        deleteCookie(event, 'token', { path: '/' })
+        throw jwtException()
     }
 
     if (!token) {
@@ -55,6 +56,7 @@ export async function getUser(
     try {
         payload = jwt.verify(token, config.secretKey) as Payload
     } catch {
+        deleteCookie(event, 'token', { path: '/' })
         if (required) deny()
         return null
     }

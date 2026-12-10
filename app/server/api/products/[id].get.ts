@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
 
     const product = await ProductService.getProduct(id)
 
-    if (!product) throw productException
+    if (!product) throw productException()
 
     return product
 })
