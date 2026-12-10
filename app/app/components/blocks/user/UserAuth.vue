@@ -86,7 +86,7 @@ const onSubmit = async () => {
       <button v-for="button in headButtons"
               :key="button.label"
               :class="[
-                  'h6 !font-semibold hover:text-red',
+                  'h6 !font-semibold hover:text-red select-none',
                   button.isActive === isAuth && 'pointer-events-none text-red',
               ]"
               @click="button.func"
