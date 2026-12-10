@@ -13,7 +13,7 @@ const userStore = useUserStore()
 
 <template>
 
-  <Modal :size="500">
+  <Modal :size="userStore.isLogged ? 500 : 400">
     <template #activator="{open}">
       <button class="recolor-svg fixed z-[100] bottom-5 right-5 hover:text-red bg-light rounded-full"
               @click="open"
