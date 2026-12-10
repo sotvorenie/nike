@@ -15,6 +15,12 @@ const props = withDefaults(
 
 const isVisible = defineModel<boolean>({default: false})
 
+useHead({
+  htmlAttrs: {
+    class: computed(() => isVisible.value && 'is-lock'),
+  },
+})
+
 const open = () => {
   isVisible.value = true
 }
@@ -39,7 +45,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', handleEsc))
   <Transition name="fade">
     <Teleport to="body">
       <div v-if="isVisible"
-           class="absolute inset-0 z-[10000] flex-center bg-dark/40 backdrop-blur-[5px]"
+           class="fixed inset-0 z-[10000] flex-center bg-dark/40 backdrop-blur-[5px]"
            @click="close"
       >
         <div class="relative bg-light rounded-medium w-full mx-5 max-h-[70vh] flex flex-col"
