@@ -1,10 +1,4 @@
-import {AuthService} from "#server/services/authService.ts";
-
 export default defineEventHandler(async (event) => {
-    const user = await getUser(event)
-
-    await AuthService.logOut(user.id)
-
     deleteCookie(event, 'token', {
         path: '/',
     })

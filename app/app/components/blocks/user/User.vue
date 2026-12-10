@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import UserAuth from "~/components/blocks/user/UserAuth.vue";
+import UserProfile from "~/components/blocks/user/UserProfile.vue";
 
 import Modal from "~/components/ui/Modal.vue";
 import Icon from "~/components/ui/Icon.vue";
@@ -12,7 +13,7 @@ const userStore = useUserStore()
 
 <template>
 
-  <Modal>
+  <Modal :size="500">
     <template #activator="{open}">
       <button class="recolor-svg fixed z-[100] bottom-5 right-5 hover:text-red bg-light rounded-full"
               @click="open"
@@ -24,8 +25,10 @@ const userStore = useUserStore()
       </button>
     </template>
 
-    <template #default>
+    <template #default="{close}">
       <UserAuth v-if="!userStore.isLogged"/>
+
+      <UserProfile v-else @close="close"/>
     </template>
   </Modal>
 

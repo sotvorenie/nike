@@ -53,7 +53,7 @@ export const AuthService = {
         return userWithoutPassword
     },
 
-    async logOut(
+    async logOutForAll(
         id: number,
     ) {
         return db.user.update({

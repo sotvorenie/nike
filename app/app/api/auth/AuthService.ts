@@ -49,4 +49,13 @@ export const AuthService = {
             signal,
         })
     },
+
+    logOutForAll(
+        signal?: AbortSignal,
+    ): Promise<void> {
+        return api(`/auth/logout-for-all`, {
+            method: 'POST',
+            signal,
+        })
+    },
 }
