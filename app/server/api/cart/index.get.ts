@@ -5,8 +5,6 @@ export default defineEventHandler(async (event) => {
 
     const results = await cartService.getItems(user.id)
 
-    console.log(results)
-
     return {
         data: results,
     }
