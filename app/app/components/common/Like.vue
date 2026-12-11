@@ -26,7 +26,7 @@ const isLoading = ref(false)
 const isLiked = ref(props.isLiked)
 
 const titleText = computed(() => {
-  return isLiked.value ? 'Удалить из избранного' : 'Добавить в избранное'
+  return isLiked.value ? 'Remove from favorites' : 'Add to favorites'
 })
 
 const handleButton = () => {
