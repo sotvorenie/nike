@@ -6,6 +6,9 @@ import DetailInfo from "~/components/blocks/detail/info/DetailInfo.vue";
 
 import Breadcrumbs from "~/components/common/Breadcrumbs.vue";
 
+import useUserStore from "~/stores/useUserStore.ts";
+const userStore = useUserStore();
+
 const route = useRoute()
 
 const id = computed(() => {
@@ -17,7 +20,10 @@ const id = computed(() => {
   return n
 })
 
-const {data: product} = await useAsyncData(
+const {
+  data: product,
+  refresh: refreshProduct,
+} = await useAsyncData(
     () => `product-${id.value}`,
     () => ProductService.getProduct(id.value),
 )
@@ -42,6 +48,11 @@ const breadcrumbsLinks = computed(() => [
     label: pageTitle.value,
   },
 ])
+
+watch(
+    () => userStore.isLogged,
+    () => refreshProduct(),
+)
 </script>
 
 <template>
