@@ -10,7 +10,7 @@ services:
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
       POSTGRES_DB: ${DATABASE_NAME}
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - app_postgres_data:/var/lib/postgresql/data
 
   app:
     build: .
@@ -24,6 +24,4 @@ services:
       - db
 
 volumes:
-  postgres_data:
-    name: app_postgres_data
-    external: true
+  app_postgres_data:
