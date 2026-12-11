@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import type {ProductVariant} from "~/types/product.ts";
+import type {CartHasItem} from "~/types/cart.ts";
+
+import {isCanceledErr} from "~/api";
+import {CartService} from "~/api/cart/CartService.ts";
 
 import DetailInfoGallery from "~/components/blocks/detail/info/DetailInfoGallery.vue";
 import DetailInfoSlider from "~/components/blocks/detail/info/DetailInfoSlider.vue";
@@ -12,6 +16,8 @@ import Skeleton from "~/components/ui/Skeleton.vue";
 
 const route = useRoute()
 
+const {nextSignal, isCurrent, abort} = useAbortableRequest()
+
 const {isTablet} = useResponsive()
 
 const {data: product} = useNuxtData<Product>(`product-${route.params.id}`)
@@ -23,13 +29,37 @@ const isAvailable = computed(() => {
 const activeVariant = ref<ProductVariant | null>(null)
 provide('activeVariant', activeVariant)
 
-const quantity = ref<string | null>(null)
+const quantity = ref<string>('1')
 provide('quantity', quantity)
+
+const cartItem = ref<CartHasItem | null>(null)
+provide('cartItem', cartItem)
+
+const checkItemInCart = async () => {
+  if (!activeVariant.value?.id) return
+
+  const signal = nextSignal()
+
+  try {
+    const response = await CartService.checkItem({
+      variantId: activeVariant.value.id,
+      signal,
+    })
+
+    if (isCurrent(signal)) {
+      cartItem.value = response
+    }
+  } catch (err: unknown) {
+    if (isCanceledErr(err)) return
+  }
+}
 
 watch(
     activeVariant,
     () => {
-      quantity.value = null
+      abort()
+      quantity.value = '1'
+      checkItemInCart()
     },
 )
 </script>

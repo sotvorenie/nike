@@ -21,6 +21,7 @@ export const cartService = {
                     select: {
                         id: true,
                         size: true,
+                        count: true,
                         isAvailable: true,
 
                         product: {
@@ -29,6 +30,24 @@ export const cartService = {
                     },
                 },
             },
+        })
+    },
+
+    async checkItem(
+        variantId: number,
+        userId: number,
+    ) {
+        return db.cartItem.findUnique({
+            where: {
+                userId_variantId: {
+                    variantId,
+                    userId,
+                },
+            },
+            select: {
+                id: true,
+                quantity: true,
+            }
         })
     },
 
@@ -63,6 +82,10 @@ export const cartService = {
             },
             update: {
                 quantity: {increment: quantity},
+            },
+            select: {
+                id: true,
+                quantity: true,
             },
         })
     },

@@ -1,4 +1,4 @@
-import type {CartItem} from "~/types/cart.ts";
+import type {CartHasItem, CartItem} from "~/types/cart.ts";
 
 import {api} from "~/api";
 
@@ -9,13 +9,22 @@ export const CartService = {
         return api(`/cart`, {signal})
     },
 
+    checkItem(
+        payload: {
+            variantId: number,
+            signal?: AbortSignal,
+        }
+    ): Promise<CartHasItem> {
+        return api(`/cart/check/${payload.variantId}`, {signal: payload.signal})
+    },
+
     addItem(
         payload: {
             variantId: number,
             quantity: number,
             signal?: AbortSignal,
         }
-    ): Promise<void> {
+    ): Promise<CartHasItem> {
         return api(`/cart/${payload.variantId}`, {
             method: 'POST',
             body: {

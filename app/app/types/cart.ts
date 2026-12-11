@@ -14,10 +14,16 @@ export interface CartItem {
 export interface CartProductVariant {
     id: number
     size: number
+    count: number
     isAvailable: boolean
 
     product: ProductPreview
 
     isChecked: boolean
+    quantity: number
+}
+
+export interface CartHasItem {
+    id: number
     quantity: number
 }

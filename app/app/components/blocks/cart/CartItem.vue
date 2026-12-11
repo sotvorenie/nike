@@ -15,8 +15,6 @@ const emit = defineEmits<{
 
 const {nextSignal, isCurrent} = useAbortableRequest()
 
-const maxCount = 9
-
 const isDelete = computed(() => {
   if (!variant.value) return false
 
@@ -64,7 +62,7 @@ const handlePlus = () => {
   if (!variant.value) return false
   variant.value = {
     ...variant.value,
-    quantity: Math.min(variant.value.quantity + 1, maxCount),
+    quantity: Math.min(variant.value.quantity + 1, variant.value.count),
   }
 }
 </script>
@@ -117,7 +115,7 @@ const handlePlus = () => {
         <button class="square-8 md:square-10 text-3xl font-accent bg-gray-300 hover:bg-gray-200 hover:text-red select-none"
                 title="Plus"
                 aria-label="Plus"
-                :disabled="variant?.quantity === maxCount"
+                :disabled="variant?.quantity === variant?.count"
                 type="button"
                 @click="handlePlus"
         >

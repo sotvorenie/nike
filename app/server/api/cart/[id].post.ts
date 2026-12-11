@@ -8,7 +8,5 @@ export default defineEventHandler(async (event) => {
     const {quantity} = await readValidatedBody(event, quantitySchema.parse)
     const user = await getUser(event, true)
 
-    await cartService.addItem(variantId, user.id, quantity)
-
-    setResponseStatus(event, 201)
+    return cartService.addItem(variantId, user.id, quantity)
 })

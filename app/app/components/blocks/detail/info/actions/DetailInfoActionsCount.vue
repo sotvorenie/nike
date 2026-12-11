@@ -6,7 +6,7 @@ const {data: product} = useNuxtData<Product>(`product-${route.params.id}`)
 import SelectUi from "~/components/ui/SelectUi.vue";
 
 const activeVariant = inject<Ref<ProductVariant | null>>('activeVariant')
-const quantity = inject<Ref<string | null>>('quantity')
+const quantity = inject<Ref<string>>('quantity')
 
 const options = computed<Option[]>(() => {
   const length = product.value?.variants.find(variant => variant.id === (activeVariant?.value?.id ?? -1))?.count ?? 0

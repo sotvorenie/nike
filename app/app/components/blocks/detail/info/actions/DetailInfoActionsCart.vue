@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type {ProductVariant} from "~/types/product.ts";
+import type {CartHasItem} from "~/types/cart.ts";
 
 import {isCanceledErr} from "~/api";
 import {CartService} from "~/api/cart/CartService.ts";
@@ -16,28 +17,25 @@ const {nextSignal, isCurrent} = useAbortableRequest()
 const isLoading = ref<boolean>(false)
 
 const activeVariant = inject<Ref<ProductVariant | null>>('activeVariant')
-const quantity = inject<Ref<string | null>>('quantity')
-
-const isAddedToCart = ref<boolean>(false)
+const quantity = inject<Ref<string>>('quantity')
+const cartItem = inject<Ref<CartHasItem | null>>('cartItem')
 
 const handleCart = () => {
   userStore.isLogged ? addToCart() : authModalStore.open()
 }
 
 const addToCart = async () => {
-  if (isLoading.value || !activeVariant?.value?.id || !quantity?.value) return
+  if (isLoading.value || !activeVariant?.value?.id || !quantity?.value || !cartItem) return
 
   isLoading.value = true
   const signal = nextSignal()
 
   try {
-    await CartService.addItem({
+    cartItem.value = await CartService.addItem({
       variantId: activeVariant.value.id,
       quantity: +quantity.value,
       signal,
     })
-
-    isAddedToCart.value = true
   } catch (err: unknown) {
     if (isCanceledErr(err)) return
   } finally {
@@ -58,7 +56,7 @@ const addToCart = async () => {
             :is-disabled="!activeVariant"
             @click="handleCart"
   >
-    {{ isAddedToCart ? 'Added to cart' : 'Add to cart' }}
+    Add to cart
   </ButtonUi>
 
 </template>
