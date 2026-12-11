@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import ArrowIcon from "~/components/icons/ArrowIcon.vue";
 
-defineProps<{
+const props = defineProps<{
   placeholder: string
   options: Option[]
   isAbsolute?: boolean
+  isDisabled?: boolean
 }>()
+
+const activeElement = defineModel<string | null>({default: null})
 
 const emit = defineEmits<{
   select: [option: Option]
@@ -15,7 +18,22 @@ const isOpen = ref<boolean>(false)
 
 const selectRef = ref<HTMLElement | null>(null)
 
+const visibleLabel = computed(() => {
+  if (activeElement.value) {
+    return props.options.find(option => option.label === activeElement.value)?.label
+  }
+
+  return props.placeholder ?? 'Select'
+})
+
+const handleOpen = () => {
+  if (props.isDisabled) return
+
+  isOpen.value = !isOpen.value
+}
+
 const handleOption = (option: Option) => {
+  activeElement.value = option.value
   isOpen.value = false
   emit('select', option)
 }
@@ -34,15 +52,18 @@ onBeforeUnmount(() => window.removeEventListener('click', onClick))
   <div :class="[
           'border border-brown-300 transition-colors select-none',
           isAbsolute && 'relative',
-          !isOpen && 'hover:bg-gray-100',
+          !isOpen && !isDisabled && 'hover:bg-gray-100',
        ]"
        ref="selectRef"
   >
     <div
-        class="recolor-svg flex-center h-full gap-3 cursor-pointer pl-3 pr-4.5 py-4.5"
-        @click="isOpen = !isOpen"
+        :class="[
+            'recolor-svg flex-center h-full gap-3 pl-3 pr-4.5 py-4.5',
+            isDisabled ? 'opacity-60' : 'cursor-pointer',
+        ]"
+        @click="handleOpen"
     >
-      <span class="h6 !font-semibold">{{ placeholder }}</span>
+      <span class="h6 !font-semibold">{{ visibleLabel }}</span>
       <ArrowIcon
           :class="[
             'w-[0.4375rem] transition-transform',
@@ -59,10 +80,14 @@ onBeforeUnmount(() => window.removeEventListener('click', onClick))
         <li v-for="option in options"
             :key="option.value"
         >
-          <button class="hover:text-red font-medium text-left truncate w-full"
-                  :title="option.label"
-                  type="button"
-                  @click="handleOption(option)"
+          <button
+              :class="[
+                  'hover:text-red font-medium text-left truncate w-full',
+                  activeElement === option.label && 'pointer-events-none text-red',
+              ]"
+              :title="option.label"
+              type="button"
+              @click="handleOption(option)"
           >
             {{ option.label }}
           </button>

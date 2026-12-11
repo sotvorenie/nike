@@ -12,6 +12,8 @@ const {nextSignal, isCurrent} = useAbortableRequest()
 
 const isLoading = ref<boolean>(false)
 
+const activeSize = inject('activeSize')
+
 const handleCart = () => {
   userStore.isLogged ? addToCart() : authModalStore.open()
 }
@@ -41,6 +43,7 @@ const addToCart = async () => {
             variant="dark"
             has-border
             :is-loading="isLoading"
+            :is-disabled="!activeSize"
             @click="handleCart"
   >
     Add to cart

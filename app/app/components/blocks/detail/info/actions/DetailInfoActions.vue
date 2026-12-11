@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DetailInfoActionsSizes from "~/components/blocks/detail/info/actions/DetailInfoActionsSizes.vue";
+import DetailInfoActionsCount from "~/components/blocks/detail/info/actions/DetailInfoActionsCount.vue";
 import DetailInfoActionsCart from "~/components/blocks/detail/info/actions/DetailInfoActionsCart.vue";
 import DetailInfoActionsFavorite from "~/components/blocks/detail/info/actions/DetailInfoActionsFavorite.vue";
 </script>
@@ -8,7 +8,7 @@ import DetailInfoActionsFavorite from "~/components/blocks/detail/info/actions/D
 
   <div class="grid gap-6 lg:gap-4">
     <div class="flex gap-2.5">
-      <DetailInfoActionsSizes/>
+      <DetailInfoActionsCount/>
 
       <DetailInfoActionsCart/>
     </div>

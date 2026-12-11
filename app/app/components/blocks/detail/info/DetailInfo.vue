@@ -17,6 +17,19 @@ const {data: product} = useNuxtData<Product>(`product-${route.params.id}`)
 const isAvailable = computed(() => {
   return product.value?.variants.some(variant => variant.isAvailable)
 })
+
+const activeSize = ref<number | null>(null)
+provide('activeSize', activeSize)
+
+const quantity = ref<string | null>(null)
+provide('quantity', quantity)
+
+watch(
+    activeSize,
+    () => {
+      quantity.value = null
+    },
+)
 </script>
 
 <template>

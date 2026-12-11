@@ -34,6 +34,7 @@ export interface Product {
     variants: {
         id: number
         size: string
+        count: number
         isAvailable: boolean
     }[]
 }

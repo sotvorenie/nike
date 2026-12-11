@@ -2,6 +2,8 @@
 const route = useRoute()
 
 const {data: product} = useNuxtData<Product>(`product-${route.params.id}`)
+
+const activeSize = inject('activeSize')
 </script>
 
 <template>
@@ -11,11 +13,14 @@ const {data: product} = useNuxtData<Product>(`product-${route.params.id}`)
       <li v-for="item in product?.variants"
           :key="item.id"
       >
-        <button :class="[
-                        'h6 flex-center !font-semibold aspect-square border w-full',
-                        item.isAvailable ? 'border-dark hover:bg-gray-200' : 'bg-gray-300 border-gray-800 text-gray-1000 pointer-events-none',
-                      ]"
-                type="button"
+        <button
+            :class="[
+                'h6 flex-center !font-semibold aspect-square border w-full',
+                item.isAvailable ? 'border-dark hover:bg-gray-200' : 'bg-gray-300 border-gray-800 text-gray-1000 pointer-events-none',
+                activeSize === item.id && 'pointer-events-none border-red text-red bg-gray-200'
+            ]"
+            type="button"
+            @click="activeSize = item.id"
         >
           {{item.size}}
         </button>
