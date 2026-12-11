@@ -28,6 +28,11 @@ export type User = Prisma.UserModel
  */
 export type Like = Prisma.LikeModel
 /**
+ * Model CartItem
+ * 
+ */
+export type CartItem = Prisma.CartItemModel
+/**
  * Model Product
  * 
  */

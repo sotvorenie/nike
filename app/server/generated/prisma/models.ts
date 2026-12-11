@@ -10,6 +10,7 @@
  */
 export type * from './models/User.ts'
 export type * from './models/Like.ts'
+export type * from './models/CartItem.ts'
 export type * from './models/Product.ts'
 export type * from './models/ProductImage.ts'
 export type * from './models/ProductVariant.ts'

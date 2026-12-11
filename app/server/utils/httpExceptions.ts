@@ -36,3 +36,7 @@ export const userException = () => HttpError(404, "Пользователь не
 
 //товар
 export const productException = () => HttpError(404, "Товар не найден");
+export const variantException = () => HttpError(404, "Вариант товара не найден");
+
+// корзина
+export const cartItemException = () => HttpError(404, "Элемент корзины не найден");
