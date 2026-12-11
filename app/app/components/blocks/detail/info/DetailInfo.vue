@@ -3,7 +3,7 @@ import DetailInfoGallery from "~/components/blocks/detail/info/DetailInfoGallery
 import DetailInfoSlider from "~/components/blocks/detail/info/DetailInfoSlider.vue";
 import DetailInfoData from "~/components/blocks/detail/info/DetailInfoData.vue";
 import DetailInfoSizes from "~/components/blocks/detail/info/DetailInfoSizes.vue";
-import DetailInfoActions from "~/components/blocks/detail/info/DetailInfoActions.vue";
+import DetailInfoActions from "~/components/blocks/detail/info/actions/DetailInfoActions.vue";
 import DetailInfoAbout from "~/components/blocks/detail/info/DetailInfoAbout.vue";
 
 import Skeleton from "~/components/ui/Skeleton.vue";

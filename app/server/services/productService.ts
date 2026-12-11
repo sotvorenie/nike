@@ -67,7 +67,7 @@ export const ProductService = {
 
         return product ? {
                 ...product,
-                isLiked: product.like.length > 0,
+                isLiked: !!product.like.length,
                 like: undefined,
             } : null
     },
