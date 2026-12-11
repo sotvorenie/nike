@@ -24,4 +24,4 @@ logs
 !.env.example
 
 /app/generated/prisma
-/postgres_data_backup.tar.gz
+/app_backup.sql
