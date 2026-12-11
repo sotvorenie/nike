@@ -5,11 +5,11 @@ const {data: product} = useNuxtData<Product>(`product-${route.params.id}`)
 
 import SelectUi from "~/components/ui/SelectUi.vue";
 
-const activeSize = inject<Ref<number | null>>('activeSize')
+const activeVariant = inject<Ref<ProductVariant | null>>('activeVariant')
 const quantity = inject<Ref<string | null>>('quantity')
 
 const options = computed<Option[]>(() => {
-  const length = product.value?.variants.find(variant => variant.id === (activeSize?.value ?? -1))?.count ?? 0
+  const length = product.value?.variants.find(variant => variant.id === (activeVariant?.value?.id ?? -1))?.count ?? 0
   return Array.from({length}, (_, index) => ({
     label: String(index + 1),
     value: String(index + 1),
@@ -24,7 +24,7 @@ const options = computed<Option[]>(() => {
             placeholder="1"
             :options="options"
             is-absolute
-            :is-disabled="!activeSize"
+            :is-disabled="!activeVariant"
   />
 
 </template>

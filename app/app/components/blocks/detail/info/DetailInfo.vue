@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type {ProductVariant} from "~/types/product.ts";
+
 import DetailInfoGallery from "~/components/blocks/detail/info/DetailInfoGallery.vue";
 import DetailInfoSlider from "~/components/blocks/detail/info/DetailInfoSlider.vue";
 import DetailInfoData from "~/components/blocks/detail/info/DetailInfoData.vue";
@@ -18,14 +20,14 @@ const isAvailable = computed(() => {
   return product.value?.variants.some(variant => variant.isAvailable)
 })
 
-const activeSize = ref<number | null>(null)
-provide('activeSize', activeSize)
+const activeVariant = ref<ProductVariant | null>(null)
+provide('activeVariant', activeVariant)
 
 const quantity = ref<string | null>(null)
 provide('quantity', quantity)
 
 watch(
-    activeSize,
+    activeVariant,
     () => {
       quantity.value = null
     },

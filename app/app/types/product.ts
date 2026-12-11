@@ -1,5 +1,12 @@
 export type ProductImagePosition = "CENTER" | "BOTTOM"
 
+export interface ProductVariant {
+    id: number
+    size: string
+    count: number
+    isAvailable: boolean
+}
+
 export interface ProductPreview {
     id: number
     name: string
@@ -31,10 +38,5 @@ export interface Product {
         id: number
         name: string
     }
-    variants: {
-        id: number
-        size: string
-        count: number
-        isAvailable: boolean
-    }[]
+    variants: ProductVariant[]
 }
