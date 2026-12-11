@@ -24,7 +24,7 @@ const buttons = [
     func: () => handleLogout(),
   },
   {
-    label: 'LogOut fro all',
+    label: 'LogOut for all',
     func: () => handleLogout(true),
   },
 ]
@@ -35,6 +35,7 @@ const handleLogout = async (forAll: boolean = false) => {
 
   try {
     forAll ? await AuthService.logOutForAll(signal) : await AuthService.logOut(signal)
+    userStore.clear()
     emit('close')
   } catch (err) {
     if (isCanceledErr(err)) return
@@ -63,6 +64,7 @@ const handleLogout = async (forAll: boolean = false) => {
                   variant="dark"
                   has-border
                   :is-loading="isLoading"
+                  @click="btn.func"
         >
           {{btn.label}}
         </ButtonUi>
