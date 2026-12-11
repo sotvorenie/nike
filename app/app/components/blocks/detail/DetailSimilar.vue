@@ -6,6 +6,10 @@ import ProductsSliderSection from "~/components/common/ProductsSliderSection.vue
 import useUserStore from "~/stores/useUserStore.ts";
 const userStore = useUserStore();
 
+const route = useRoute()
+
+const {data: currentProduct} = useNuxtData<Product>(`product-${route.params.id}`)
+
 const {
   data: products,
   refresh: refreshProducts,
@@ -13,6 +17,10 @@ const {
     'similar-products',
     () => ProductService.getProducts()
 )
+
+const filteredProducts = computed(() => {
+  return products.value?.data.filter(product => product.id !== (currentProduct.value?.id ?? -1)) ?? []
+})
 
 watch(
     () => userStore.isLogged,
@@ -23,7 +31,7 @@ watch(
 <template>
 
   <ProductsSliderSection title="YOU MAY ALSO LIKE"
-                         :products="products?.data ?? []"
+                         :products="filteredProducts"
   />
 
 </template>
