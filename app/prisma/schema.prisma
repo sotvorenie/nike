@@ -90,6 +90,7 @@ model ProductImage {
 model ProductVariant {
   id          Int     @id @default(autoincrement())
   size        Float
+  count       Int     @default(0)
   isAvailable Boolean @default(false) @map("is_available")
 
   productId Int        @map("product_id")

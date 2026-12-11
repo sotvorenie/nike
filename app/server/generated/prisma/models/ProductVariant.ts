@@ -29,18 +29,21 @@ export type AggregateProductVariant = {
 export type ProductVariantAvgAggregateOutputType = {
   id: number | null
   size: number | null
+  count: number | null
   productId: number | null
 }
 
 export type ProductVariantSumAggregateOutputType = {
   id: number | null
   size: number | null
+  count: number | null
   productId: number | null
 }
 
 export type ProductVariantMinAggregateOutputType = {
   id: number | null
   size: number | null
+  count: number | null
   isAvailable: boolean | null
   productId: number | null
 }
@@ -48,6 +51,7 @@ export type ProductVariantMinAggregateOutputType = {
 export type ProductVariantMaxAggregateOutputType = {
   id: number | null
   size: number | null
+  count: number | null
   isAvailable: boolean | null
   productId: number | null
 }
@@ -55,6 +59,7 @@ export type ProductVariantMaxAggregateOutputType = {
 export type ProductVariantCountAggregateOutputType = {
   id: number
   size: number
+  count: number
   isAvailable: number
   productId: number
   _all: number
@@ -64,18 +69,21 @@ export type ProductVariantCountAggregateOutputType = {
 export type ProductVariantAvgAggregateInputType = {
   id?: true
   size?: true
+  count?: true
   productId?: true
 }
 
 export type ProductVariantSumAggregateInputType = {
   id?: true
   size?: true
+  count?: true
   productId?: true
 }
 
 export type ProductVariantMinAggregateInputType = {
   id?: true
   size?: true
+  count?: true
   isAvailable?: true
   productId?: true
 }
@@ -83,6 +91,7 @@ export type ProductVariantMinAggregateInputType = {
 export type ProductVariantMaxAggregateInputType = {
   id?: true
   size?: true
+  count?: true
   isAvailable?: true
   productId?: true
 }
@@ -90,6 +99,7 @@ export type ProductVariantMaxAggregateInputType = {
 export type ProductVariantCountAggregateInputType = {
   id?: true
   size?: true
+  count?: true
   isAvailable?: true
   productId?: true
   _all?: true
@@ -184,6 +194,7 @@ export type ProductVariantGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 export type ProductVariantGroupByOutputType = {
   id: number
   size: number
+  count: number
   isAvailable: boolean
   productId: number
   _count: ProductVariantCountAggregateOutputType | null
@@ -214,6 +225,7 @@ export type ProductVariantWhereInput = {
   NOT?: Prisma.ProductVariantWhereInput | Prisma.ProductVariantWhereInput[]
   id?: Prisma.IntFilter<"ProductVariant"> | number
   size?: Prisma.FloatFilter<"ProductVariant"> | number
+  count?: Prisma.IntFilter<"ProductVariant"> | number
   isAvailable?: Prisma.BoolFilter<"ProductVariant"> | boolean
   productId?: Prisma.IntFilter<"ProductVariant"> | number
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
@@ -223,6 +235,7 @@ export type ProductVariantWhereInput = {
 export type ProductVariantOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   size?: Prisma.SortOrder
+  count?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   product?: Prisma.ProductOrderByWithRelationInput
@@ -236,6 +249,7 @@ export type ProductVariantWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ProductVariantWhereInput[]
   NOT?: Prisma.ProductVariantWhereInput | Prisma.ProductVariantWhereInput[]
   size?: Prisma.FloatFilter<"ProductVariant"> | number
+  count?: Prisma.IntFilter<"ProductVariant"> | number
   isAvailable?: Prisma.BoolFilter<"ProductVariant"> | boolean
   productId?: Prisma.IntFilter<"ProductVariant"> | number
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
@@ -245,6 +259,7 @@ export type ProductVariantWhereUniqueInput = Prisma.AtLeast<{
 export type ProductVariantOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   size?: Prisma.SortOrder
+  count?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   _count?: Prisma.ProductVariantCountOrderByAggregateInput
@@ -260,12 +275,14 @@ export type ProductVariantScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ProductVariantScalarWhereWithAggregatesInput | Prisma.ProductVariantScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"ProductVariant"> | number
   size?: Prisma.FloatWithAggregatesFilter<"ProductVariant"> | number
+  count?: Prisma.IntWithAggregatesFilter<"ProductVariant"> | number
   isAvailable?: Prisma.BoolWithAggregatesFilter<"ProductVariant"> | boolean
   productId?: Prisma.IntWithAggregatesFilter<"ProductVariant"> | number
 }
 
 export type ProductVariantCreateInput = {
   size: number
+  count?: number
   isAvailable?: boolean
   product: Prisma.ProductCreateNestedOneWithoutVariantsInput
   cartItems?: Prisma.CartItemCreateNestedManyWithoutVariantInput
@@ -274,6 +291,7 @@ export type ProductVariantCreateInput = {
 export type ProductVariantUncheckedCreateInput = {
   id?: number
   size: number
+  count?: number
   isAvailable?: boolean
   productId: number
   cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutVariantInput
@@ -281,6 +299,7 @@ export type ProductVariantUncheckedCreateInput = {
 
 export type ProductVariantUpdateInput = {
   size?: Prisma.FloatFieldUpdateOperationsInput | number
+  count?: Prisma.IntFieldUpdateOperationsInput | number
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product?: Prisma.ProductUpdateOneRequiredWithoutVariantsNestedInput
   cartItems?: Prisma.CartItemUpdateManyWithoutVariantNestedInput
@@ -289,6 +308,7 @@ export type ProductVariantUpdateInput = {
 export type ProductVariantUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   size?: Prisma.FloatFieldUpdateOperationsInput | number
+  count?: Prisma.IntFieldUpdateOperationsInput | number
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   productId?: Prisma.IntFieldUpdateOperationsInput | number
   cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutVariantNestedInput
@@ -297,18 +317,21 @@ export type ProductVariantUncheckedUpdateInput = {
 export type ProductVariantCreateManyInput = {
   id?: number
   size: number
+  count?: number
   isAvailable?: boolean
   productId: number
 }
 
 export type ProductVariantUpdateManyMutationInput = {
   size?: Prisma.FloatFieldUpdateOperationsInput | number
+  count?: Prisma.IntFieldUpdateOperationsInput | number
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type ProductVariantUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   size?: Prisma.FloatFieldUpdateOperationsInput | number
+  count?: Prisma.IntFieldUpdateOperationsInput | number
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   productId?: Prisma.IntFieldUpdateOperationsInput | number
 }
@@ -336,6 +359,7 @@ export type ProductVariantProductIdSizeCompoundUniqueInput = {
 export type ProductVariantCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   size?: Prisma.SortOrder
+  count?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
   productId?: Prisma.SortOrder
 }
@@ -343,12 +367,14 @@ export type ProductVariantCountOrderByAggregateInput = {
 export type ProductVariantAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   size?: Prisma.SortOrder
+  count?: Prisma.SortOrder
   productId?: Prisma.SortOrder
 }
 
 export type ProductVariantMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   size?: Prisma.SortOrder
+  count?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
   productId?: Prisma.SortOrder
 }
@@ -356,6 +382,7 @@ export type ProductVariantMaxOrderByAggregateInput = {
 export type ProductVariantMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   size?: Prisma.SortOrder
+  count?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
   productId?: Prisma.SortOrder
 }
@@ -363,6 +390,7 @@ export type ProductVariantMinOrderByAggregateInput = {
 export type ProductVariantSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   size?: Prisma.SortOrder
+  count?: Prisma.SortOrder
   productId?: Prisma.SortOrder
 }
 
@@ -428,6 +456,7 @@ export type BoolFieldUpdateOperationsInput = {
 
 export type ProductVariantCreateWithoutCartItemsInput = {
   size: number
+  count?: number
   isAvailable?: boolean
   product: Prisma.ProductCreateNestedOneWithoutVariantsInput
 }
@@ -435,6 +464,7 @@ export type ProductVariantCreateWithoutCartItemsInput = {
 export type ProductVariantUncheckedCreateWithoutCartItemsInput = {
   id?: number
   size: number
+  count?: number
   isAvailable?: boolean
   productId: number
 }
@@ -457,6 +487,7 @@ export type ProductVariantUpdateToOneWithWhereWithoutCartItemsInput = {
 
 export type ProductVariantUpdateWithoutCartItemsInput = {
   size?: Prisma.FloatFieldUpdateOperationsInput | number
+  count?: Prisma.IntFieldUpdateOperationsInput | number
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product?: Prisma.ProductUpdateOneRequiredWithoutVariantsNestedInput
 }
@@ -464,12 +495,14 @@ export type ProductVariantUpdateWithoutCartItemsInput = {
 export type ProductVariantUncheckedUpdateWithoutCartItemsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   size?: Prisma.FloatFieldUpdateOperationsInput | number
+  count?: Prisma.IntFieldUpdateOperationsInput | number
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   productId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ProductVariantCreateWithoutProductInput = {
   size: number
+  count?: number
   isAvailable?: boolean
   cartItems?: Prisma.CartItemCreateNestedManyWithoutVariantInput
 }
@@ -477,6 +510,7 @@ export type ProductVariantCreateWithoutProductInput = {
 export type ProductVariantUncheckedCreateWithoutProductInput = {
   id?: number
   size: number
+  count?: number
   isAvailable?: boolean
   cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutVariantInput
 }
@@ -513,6 +547,7 @@ export type ProductVariantScalarWhereInput = {
   NOT?: Prisma.ProductVariantScalarWhereInput | Prisma.ProductVariantScalarWhereInput[]
   id?: Prisma.IntFilter<"ProductVariant"> | number
   size?: Prisma.FloatFilter<"ProductVariant"> | number
+  count?: Prisma.IntFilter<"ProductVariant"> | number
   isAvailable?: Prisma.BoolFilter<"ProductVariant"> | boolean
   productId?: Prisma.IntFilter<"ProductVariant"> | number
 }
@@ -520,11 +555,13 @@ export type ProductVariantScalarWhereInput = {
 export type ProductVariantCreateManyProductInput = {
   id?: number
   size: number
+  count?: number
   isAvailable?: boolean
 }
 
 export type ProductVariantUpdateWithoutProductInput = {
   size?: Prisma.FloatFieldUpdateOperationsInput | number
+  count?: Prisma.IntFieldUpdateOperationsInput | number
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cartItems?: Prisma.CartItemUpdateManyWithoutVariantNestedInput
 }
@@ -532,6 +569,7 @@ export type ProductVariantUpdateWithoutProductInput = {
 export type ProductVariantUncheckedUpdateWithoutProductInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   size?: Prisma.FloatFieldUpdateOperationsInput | number
+  count?: Prisma.IntFieldUpdateOperationsInput | number
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutVariantNestedInput
 }
@@ -539,6 +577,7 @@ export type ProductVariantUncheckedUpdateWithoutProductInput = {
 export type ProductVariantUncheckedUpdateManyWithoutProductInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   size?: Prisma.FloatFieldUpdateOperationsInput | number
+  count?: Prisma.IntFieldUpdateOperationsInput | number
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -576,6 +615,7 @@ export type ProductVariantCountOutputTypeCountCartItemsArgs<ExtArgs extends runt
 export type ProductVariantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   size?: boolean
+  count?: boolean
   isAvailable?: boolean
   productId?: boolean
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
@@ -586,6 +626,7 @@ export type ProductVariantSelect<ExtArgs extends runtime.Types.Extensions.Intern
 export type ProductVariantSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   size?: boolean
+  count?: boolean
   isAvailable?: boolean
   productId?: boolean
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
@@ -594,6 +635,7 @@ export type ProductVariantSelectCreateManyAndReturn<ExtArgs extends runtime.Type
 export type ProductVariantSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   size?: boolean
+  count?: boolean
   isAvailable?: boolean
   productId?: boolean
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
@@ -602,11 +644,12 @@ export type ProductVariantSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
 export type ProductVariantSelectScalar = {
   id?: boolean
   size?: boolean
+  count?: boolean
   isAvailable?: boolean
   productId?: boolean
 }
 
-export type ProductVariantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "size" | "isAvailable" | "productId", ExtArgs["result"]["productVariant"]>
+export type ProductVariantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "size" | "count" | "isAvailable" | "productId", ExtArgs["result"]["productVariant"]>
 export type ProductVariantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
   cartItems?: boolean | Prisma.ProductVariant$cartItemsArgs<ExtArgs>
@@ -628,6 +671,7 @@ export type $ProductVariantPayload<ExtArgs extends runtime.Types.Extensions.Inte
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     size: number
+    count: number
     isAvailable: boolean
     productId: number
   }, ExtArgs["result"]["productVariant"]>
@@ -1057,6 +1101,7 @@ export interface Prisma__ProductVariantClient<T, Null = never, ExtArgs extends r
 export interface ProductVariantFieldRefs {
   readonly id: Prisma.FieldRef<"ProductVariant", 'Int'>
   readonly size: Prisma.FieldRef<"ProductVariant", 'Float'>
+  readonly count: Prisma.FieldRef<"ProductVariant", 'Int'>
   readonly isAvailable: Prisma.FieldRef<"ProductVariant", 'Boolean'>
   readonly productId: Prisma.FieldRef<"ProductVariant", 'Int'>
 }

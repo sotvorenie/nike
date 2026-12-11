@@ -41,6 +41,7 @@ export const productFullSelect = {
         select: {
             id: true,
             size: true,
+            count: true,
             isAvailable: true,
         },
     },
