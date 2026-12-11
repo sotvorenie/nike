@@ -13,6 +13,10 @@ const route = useRoute()
 const {isTablet} = useResponsive()
 
 const {data: product} = useNuxtData<Product>(`product-${route.params.id}`)
+
+const isAvailable = computed(() => {
+  return product.value?.variants.some(variant => variant.isAvailable)
+})
 </script>
 
 <template>
@@ -46,9 +50,13 @@ const {data: product} = useNuxtData<Product>(`product-${route.params.id}`)
           <DetailInfoAbout/>
         </div>
 
-        <DetailInfoSizes v-if="product?.variants?.length"/>
+        <template v-if="isAvailable">
+          <DetailInfoSizes v-if="product?.variants?.length"/>
 
-        <DetailInfoActions/>
+          <DetailInfoActions/>
+        </template>
+
+        <p v-else class="h6 text-red !font-medium select-none">Not available..</p>
       </div>
     </div>
   </section>
