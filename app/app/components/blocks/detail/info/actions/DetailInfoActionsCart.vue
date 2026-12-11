@@ -58,7 +58,7 @@ const addToCart = async () => {
             :is-disabled="!activeVariant"
             @click="handleCart"
   >
-    {{ addedToCart ? 'Added to cart' : 'Add to cart' }}
+    {{ isAddedToCart ? 'Added to cart' : 'Add to cart' }}
   </ButtonUi>
 
 </template>
