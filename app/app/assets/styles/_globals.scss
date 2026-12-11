@@ -13,7 +13,6 @@ html, body, #__nuxt {
 html {
   height: 100%;
   scroll-behavior: smooth;
-  scrollbar-gutter: stable;
 
   &.is-lock {
     overflow: hidden;
