@@ -18,7 +18,8 @@ const cartProducts = useState<CartProductVariant[]>('cart-products', () => [])
 
 if (cartItems.value?.data && cartProducts.value.length === 0) {
   cartProducts.value = cartItems.value.data.map(item => ({
-    id: item.variant.id,
+    id: item.id,
+    variantId: item.variant.id,
     size: item.variant.size,
     isAvailable: item.variant.isAvailable,
     product: item.variant.product,
@@ -38,9 +39,7 @@ const animatedTotal = useTransition(totalSum, {
 
 const listRef = ref<HTMLUListElement | null>(null)
 
-const deleteItem = (id: number) => {
-  if (!cartProducts.value?.length) return
-
+const deleteItem = async (id: number) => {
   cartProducts.value = cartProducts.value.filter(p => p.id !== id)
 }
 

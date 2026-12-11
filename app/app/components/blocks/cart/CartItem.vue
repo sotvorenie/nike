@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import {isCanceledErr} from "~/api";
+import {CartService} from "~/api/cart/CartService.ts";
+
 import Checkbox from "~/components/ui/Checkbox.vue";
 import Icon from "~/components/ui/Icon.vue";
 
@@ -10,6 +13,8 @@ const emit = defineEmits<{
   delete: []
 }>()
 
+const {nextSignal, isCurrent} = useAbortableRequest()
+
 const maxCount = 9
 
 const isDelete = computed(() => {
@@ -18,16 +23,40 @@ const isDelete = computed(() => {
   return variant.value.quantity === 1
 })
 
+const isLoading = ref<boolean>(false)
+
 const handleMinus = () => {
   if (!variant.value) return false
 
   if (isDelete.value) {
-    return emit('delete')
+    return deleteItem()
   }
 
   variant.value = {
     ...variant.value,
     quantity: Math.max(variant.value.quantity - 1, 1),
+  }
+}
+
+const deleteItem = async () => {
+  if (isLoading.value || !variant.value?.id) return
+
+  isLoading.value = true
+  const signal = nextSignal()
+
+  try {
+    await CartService.deleteItem({
+      cartItemId: variant.value.id,
+      signal,
+    })
+
+    emit('delete')
+  } catch (err: unknown) {
+    if (isCanceledErr(err)) return
+  } finally {
+    if (isCurrent(signal)) {
+      isLoading.value = false
+    }
   }
 }
 
