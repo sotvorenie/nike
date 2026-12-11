@@ -21,7 +21,7 @@ const displayedText = computed(() => {
 
 <template>
 
-  <div class="flex flex-col gap-4">
+  <div v-if="about" class="flex flex-col gap-4">
     <p class="h6">
       {{ displayedText }}
     </p>
