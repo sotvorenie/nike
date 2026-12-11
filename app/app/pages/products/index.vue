@@ -26,7 +26,7 @@ const {
   data: products,
   refresh: refreshProducts,
 } = await useAsyncData(
-    "new-arrivals",
+    "products",
     () => ProductService.getProducts()
 )
 
