@@ -17,8 +17,8 @@ const isLoading = ref(false)
 const isLiked = ref(props.product.isLiked)
 
 const previewPositionsClasses = {
-  CENTER: 'w-full top-[18%]',
-  BOTTOM: 'bottom-0 h-full',
+  CENTER: 'abs-center',
+  BOTTOM: 'bottom-0',
 }
 
 const handleLike = async () => {
@@ -61,7 +61,8 @@ const handleLike = async () => {
                placeholder
                loading="lazy"
                :alt="product.name"
-               :class="['abs-x', previewPositionsClasses[product.images?.[0]?.position ?? 'CENTER']]"
+               fit="cover"
+               :class="['img-contain', previewPositionsClasses[product.images?.[0]?.position ?? 'CENTER']]"
       />
     </div>
 

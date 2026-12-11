@@ -58,6 +58,7 @@ onBeforeUnmount(() => {
                quality="80"
                placeholder
                :class="[
+                   'img-contain',
                    image.position === 'CENTER' ? 'abs-center' : 'abs-x bottom-0',
                ]"
       />
