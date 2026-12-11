@@ -2,8 +2,8 @@
 import ProductCard from "~/components/common/ProductCard.vue";
 
 defineProps<{
-  products: ProductPreview[] | undefined
-  total: number | undefined
+  products: ProductPreview[]
+  total: number
 }>()
 </script>
 

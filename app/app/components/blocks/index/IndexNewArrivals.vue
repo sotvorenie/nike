@@ -13,7 +13,7 @@ const {data: products} = await useAsyncData(
 
   <ProductsSliderSection title="NEW ARRIVALS"
                          :link="{label: 'See all items', href: '#'}"
-                         :products="products?.data"
+                         :products="products?.data ?? []"
   />
 
 </template>

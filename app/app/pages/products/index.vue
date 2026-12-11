@@ -6,6 +6,9 @@ import NewArrivalsProducts from "~/components/blocks/new_arrivals/NewArrivalsPro
 
 import Breadcrumbs from "~/components/common/Breadcrumbs.vue";
 
+import useUserStore from "~/stores/useUserStore.ts";
+const userStore = useUserStore();
+
 const pageTitle = 'New arrivals'
 useHead({ title: pageTitle })
 
@@ -19,9 +22,17 @@ const breadcrumbsLinks = computed(() => [
   },
 ])
 
-const {data: products} = await useAsyncData(
-    'products',
+const {
+  data: products,
+  refresh: refreshProducts,
+} = await useAsyncData(
+    "new-arrivals",
     () => ProductService.getProducts()
+)
+
+watch(
+    () => userStore.isLogged,
+    () => refreshProducts(),
 )
 </script>
 
@@ -43,8 +54,8 @@ const {data: products} = await useAsyncData(
         <NewArrivalsFilters/>
       </div>
 
-      <NewArrivalsProducts :products="products?.data"
-                           :total="products?.meta.total"
+      <NewArrivalsProducts :products="products?.data ?? []"
+                           :total="products?.meta.total ?? 0"
       />
     </div>
   </div>

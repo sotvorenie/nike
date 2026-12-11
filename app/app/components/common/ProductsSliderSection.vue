@@ -13,7 +13,7 @@ import Skeleton from "~/components/ui/Skeleton.vue";
 defineProps<{
   title: string
   link?: {label: string; href: string }
-  products: ProductPreview[] | undefined
+  products: ProductPreview[]
 }>()
 
 const prevBtnRef = ref<ArrowRef | null>(null)

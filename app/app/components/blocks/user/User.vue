@@ -9,11 +9,15 @@ import UserIcon from "~/components/icons/UserIcon.vue";
 
 import useUserStore from "~/stores/useUserStore.ts";
 const userStore = useUserStore()
+import useAuthModalStore from "~/stores/useAuthModalStore.ts";
+const authModalStore = useAuthModalStore()
 </script>
 
 <template>
 
-  <Modal :size="userStore.isLogged ? 500 : 400">
+  <Modal v-model="authModalStore.isOpen"
+         :size="userStore.isLogged ? 500 : 400"
+  >
     <template #activator="{open}">
       <button class="recolor-svg fixed z-[100] bottom-5 right-5 hover:text-red bg-light rounded-full"
               @click="open"
