@@ -48,7 +48,7 @@ export const headerActionLinks: MenuLinkWithIcon[] = [
     {
         id: 3,
         icon: CartIcon,
-        href: '#',
+        href: '/cart',
         title: 'Cart',
     },
 ]

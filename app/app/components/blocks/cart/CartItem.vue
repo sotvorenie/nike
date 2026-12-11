@@ -1,0 +1,111 @@
+<script setup lang="ts">
+import type {CartProduct} from "~/types/cart.ts";
+
+import Checkbox from "~/components/ui/Checkbox.vue";
+import Icon from "~/components/ui/Icon.vue";
+
+import DeleteIcon from "~/components/icons/DeleteIcon.vue";
+
+const product = defineModel<CartProduct>('product')
+
+const emit = defineEmits<{
+  delete: []
+}>()
+
+const maxCount = 9
+
+const isDelete = computed(() => {
+  if (!product.value) return false
+
+  return product.value.quantity === 1
+})
+
+const handleMinus = () => {
+  if (!product.value) return false
+
+  if (isDelete.value) {
+    return emit('delete')
+  }
+
+  product.value = {
+    ...product.value,
+    quantity: Math.max(product.value.quantity - 1, 1),
+  }
+}
+
+const handlePlus = () => {
+  if (!product.value) return false
+  product.value = {
+    ...product.value,
+    quantity: Math.min(product.value.quantity + 1, maxCount),
+  }
+}
+</script>
+
+<template>
+
+  <div class="flex items-center gap-5 lg:gap-10">
+    <div class="w-15 md:w-20 aspect-square bg-gray-100 relative rounded-lg overflow-hidden">
+      <NuxtImg :src="product?.images?.[0]?.url"
+               format="webp"
+               quality="80"
+               placeholder
+               :class="[
+                           'img-contain',
+                           product?.images?.[0]?.position === 'CENTER' ? 'abs-center' : 'abs-x bottom-0',
+                       ]"
+      />
+    </div>
+
+    <NuxtLink :to="`/products/${product?.id}`"
+              class="line-clamp-2 hidden md:inline h6 lg:h5 !font-medium"
+    >
+      {{product?.name}}
+    </NuxtLink>
+  </div>
+
+  <div class="flex flex-col gap-2">
+    <NuxtLink :to="`/products/${product?.id}`"
+              class="line-clamp-2 md:hidden !font-medium"
+    >
+      {{product?.name}}
+    </NuxtLink>
+
+    <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5">
+      <div class="grid grid-cols-[1fr_1.5fr_1fr] bg-gray-100 border border-gray-700 w-fit">
+        <button class="square-8 md:square-10 text-3xl font-accent bg-gray-300 hover:bg-gray-200 hover:text-red select-none"
+                :title="isDelete ? 'Delete' : 'Minus'"
+                :aria-label="isDelete ? 'Delete' : 'Minus'"
+                type="button"
+                @click="handleMinus"
+        >
+          <Icon v-if="isDelete" :name="DeleteIcon" :size="15"/>
+          <span v-else>-</span>
+        </button>
+
+        <div class="md:h6 flex-center !font-medium select-none">
+          {{product?.quantity}}
+        </div>
+
+        <button class="square-8 md:square-10 text-3xl font-accent bg-gray-300 hover:bg-gray-200 hover:text-red select-none"
+                title="Plus"
+                aria-label="Plus"
+                :disabled="product?.quantity === maxCount"
+                type="button"
+                @click="handlePlus"
+        >
+          +
+        </button>
+      </div>
+
+      <div class="text-lg font-medium">{{product?.price}}€ <span class="text-sm text-gray-1000">/ 1pc.</span></div>
+    </div>
+  </div>
+
+  <Checkbox v-if="product"
+            v-model:is-checked="product.isChecked"
+            :size="30"
+            class="ml-auto"
+  />
+
+</template>

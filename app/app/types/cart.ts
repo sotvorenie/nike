@@ -10,3 +10,5 @@ export interface CartItem {
         product: ProductPreview[]
     }[]
 }
+
+export type CartProduct = ProductPreview & {isChecked: boolean, quantity: number}
