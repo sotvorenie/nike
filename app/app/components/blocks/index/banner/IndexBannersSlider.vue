@@ -24,7 +24,7 @@ const autoPlayDelay = 4000
                 delay: autoPlayDelay,
               }"
               :speed="1000"
-              :style="{ '--autoplay-delay': `${autoPlayDelay}ms` }"
+              :style="{ '--autoplay-delay': `${autoPlayDelay + 1000}ms` }"
       >
         <SwiperSlide v-for="banner in indexBannersData"
                      :key="banner.id"
