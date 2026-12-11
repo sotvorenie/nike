@@ -14,12 +14,12 @@ export const LikeService = {
     },
 
     async dislike(
-        id: number,
+        productId: number,
         currentUserId: number,
     ) {
-        await db.like.delete({
+        await db.like.deleteMany({
             where: {
-                id,
+                productId,
                 userId: currentUserId,
             },
         })

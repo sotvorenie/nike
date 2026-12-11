@@ -15,7 +15,7 @@ export const LikeService = {
         id: number,
         signal?: AbortSignal,
     ): Promise<void> {
-        return api(`/dislike/${id}`, {
+        return api(`/like/${id}`, {
             method: 'DELETE',
             signal,
         })

@@ -1,25 +1,49 @@
 <script setup lang="ts">
+import {isCanceledErr} from "~/api";
+import {LikeService} from "~/api/like/LikeService.ts";
+
 import Icon from "~/components/ui/Icon.vue";
 
 import LikeIcon from "~/components/icons/LikeIcon.vue";
 
 const props = withDefaults(
     defineProps<{
+      productId: number
       isLiked: boolean
-      isLoading: boolean
     }>(), {
       isLiked: false,
-      isLoading: true,
     }
 )
 
-const emit = defineEmits<{
-  like: []
-}>()
+const {nextSignal, isCurrent} = useAbortableRequest()
+
+const isLoading = ref(false)
+const isLiked = ref(props.isLiked)
 
 const titleText = computed(() => {
-  return props.isLiked ? 'Удалить из избранного' : 'Добавить в избранное'
+  return isLiked.value ? 'Удалить из избранного' : 'Добавить в избранное'
 })
+
+const handleLike = async () => {
+  if (isLoading.value) return
+
+  isLoading.value = true
+  const signal = nextSignal()
+
+  try {
+    isLiked.value
+        ? await LikeService.dislike(props.productId, signal)
+        : await LikeService.like(props.productId, signal)
+
+    isLiked.value = !isLiked.value
+  } catch (err: unknown) {
+    if (isCanceledErr(err)) return
+  } finally {
+    if (isCurrent(signal)) {
+      isLoading.value = false
+    }
+  }
+}
 </script>
 
 <template>
@@ -31,7 +55,7 @@ const titleText = computed(() => {
           :disabled="isLoading"
           :title="titleText"
           :aria-label="titleText"
-          @click.stop="emit('like')"
+          @click.stop.prevent="handleLike"
           type="button"
   >
     <Icon :name="LikeIcon" :size="20"/>
