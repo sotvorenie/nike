@@ -12,7 +12,7 @@ const id = computed(() => {
   const raw = route.params.id
   const n = Number(Array.isArray(raw) ? raw[0] : raw)
   if (!Number.isInteger(n) || n <= 0) {
-    throw createError({ statusCode: 404, statusMessage: 'Invalid product id' })
+    throw createError({ status: 404, statusText: 'Product not found' })
   }
   return n
 })
@@ -23,7 +23,7 @@ const {data: product} = await useAsyncData(
 )
 
 if (!product.value) {
-  throw createError({ statusCode: 404, statusMessage: 'Product not found' })
+  throw createError({ status: 404, statusText: 'Product not found' })
 }
 
 const pageTitle = computed(() => product.value?.name ?? '')
