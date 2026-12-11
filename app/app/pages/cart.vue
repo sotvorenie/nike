@@ -1,31 +1,34 @@
 <script setup lang="ts">
 import { TransitionPresets } from '@vueuse/core'
 
-import type {CartProduct} from "~/types/cart.ts";
+import type {CartProductVariant} from "~/types/cart.ts";
 
-import {ProductService} from "~/api/product/ProductService.ts";
+import {CartService} from "~/api/cart/CartService.ts";
 
 import CartItem from "~/components/blocks/cart/CartItem.vue";
 
 import ButtonUi from "~/components/ui/ButtonUi.vue";
 
-const {data: products} = await useAsyncData(
+const {data: cartItems} = await useAsyncData(
     "cart",
-    () => ProductService.getProducts()
+    () => CartService.getItems()
 )
 
-const cartProducts = useState<CartProduct[]>('cart-products', () => [])
+const cartProducts = useState<CartProductVariant[]>('cart-products', () => [])
 
-if (products.value?.data && cartProducts.value.length === 0) {
-  cartProducts.value = products.value.data.map(p => ({
-    ...p,
+if (cartItems.value?.data && cartProducts.value.length === 0) {
+  cartProducts.value = cartItems.value.data.map(item => ({
+    id: item.variant.id,
+    size: item.variant.size,
+    isAvailable: item.variant.isAvailable,
+    product: item.variant.product,
     isChecked: false,
-    quantity: 1,
+    quantity: item.quantity,
   }))
 }
 
 const totalSum = computed(() => {
-  return cartProducts.value.filter(p => p.isChecked).reduce((a, b) => a + b.price * b.quantity, 0)
+  return cartProducts.value.filter(p => p.isChecked).reduce((a, b) => a + b.product.price * b.quantity, 0)
 })
 
 const animatedTotal = useTransition(totalSum, {
@@ -36,10 +39,9 @@ const animatedTotal = useTransition(totalSum, {
 const listRef = ref<HTMLUListElement | null>(null)
 
 const deleteItem = (id: number) => {
-  if (!products.value?.meta) return
+  if (!cartProducts.value?.length) return
 
   cartProducts.value = cartProducts.value.filter(p => p.id !== id)
-  products.value.meta.total--
 }
 
 onMounted(async () => {
@@ -55,9 +57,9 @@ onMounted(async () => {
   <div>
     <section class="pt-10 md:pt-25">
       <div class="container flex flex-col gap-10">
-        <template v-if="(products?.meta?.total ?? 0) > 0">
+        <template v-if="(cartProducts?.length ?? 0) > 0">
           <h2 class="font-accent flex uppercase leading-none">Cart
-            <span class="text-[0.65em] font-accent text-brown-200">({{products?.meta?.total ?? 0}})</span>
+            <span class="text-[0.65em] font-accent text-brown-200">({{cartProducts?.length ?? 0}})</span>
           </h2>
 
           <div class="border-y py-5 flex flex-wrap flex-col sm:flex-row md:items-center justify-between gap-y-4 gap-x-10">
@@ -82,11 +84,12 @@ onMounted(async () => {
                 :key="product.id"
                 class="flex md:grid md:grid-cols-[4fr_3fr_1fr] lg:grid-cols-[7fr_3fr_1fr] items-center gap-5 md:px-4 py-4 first:border-t border-b border-gray-700"
             >
-              <CartItem :product="product"
-                        @update:product="(val) => {
-                        if (val) cartProducts[index] = val
-                      }"
-                        @delete="deleteItem(product.id)"
+              <CartItem
+                  :variant="product"
+                  @update:variant="(val) => {
+                    if (val) cartProducts[index] = val
+                  }"
+                  @delete="deleteItem(product.id)"
               />
             </li>
           </ul>

@@ -6,7 +6,7 @@ export const cartService = {
     async getItems(
         userId: number,
     ) {
-        return db.cartItem.findMany({
+         return db.cartItem.findMany({
             where: {
                 userId,
             },

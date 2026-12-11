@@ -7,8 +7,17 @@ export interface CartItem {
        size: number
        isAvailable: boolean
 
-        product: ProductPreview[]
-    }[]
+        product: ProductPreview
+    }
 }
 
-export type CartProduct = ProductPreview & {isChecked: boolean, quantity: number}
+export interface CartProductVariant {
+    id: number
+    size: number
+    isAvailable: boolean
+
+    product: ProductPreview
+
+    isChecked: boolean
+    quantity: number
+}

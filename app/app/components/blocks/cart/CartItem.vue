@@ -1,12 +1,10 @@
 <script setup lang="ts">
-import type {CartProduct} from "~/types/cart.ts";
-
 import Checkbox from "~/components/ui/Checkbox.vue";
 import Icon from "~/components/ui/Icon.vue";
 
 import DeleteIcon from "~/components/icons/DeleteIcon.vue";
 
-const product = defineModel<CartProduct>('product')
+const variant = defineModel<CartProductVariant>('variant')
 
 const emit = defineEmits<{
   delete: []
@@ -15,29 +13,29 @@ const emit = defineEmits<{
 const maxCount = 9
 
 const isDelete = computed(() => {
-  if (!product.value) return false
+  if (!variant.value) return false
 
-  return product.value.quantity === 1
+  return variant.value.quantity === 1
 })
 
 const handleMinus = () => {
-  if (!product.value) return false
+  if (!variant.value) return false
 
   if (isDelete.value) {
     return emit('delete')
   }
 
-  product.value = {
-    ...product.value,
-    quantity: Math.max(product.value.quantity - 1, 1),
+  variant.value = {
+    ...variant.value,
+    quantity: Math.max(variant.value.quantity - 1, 1),
   }
 }
 
 const handlePlus = () => {
-  if (!product.value) return false
-  product.value = {
-    ...product.value,
-    quantity: Math.min(product.value.quantity + 1, maxCount),
+  if (!variant.value) return false
+  variant.value = {
+    ...variant.value,
+    quantity: Math.min(variant.value.quantity + 1, maxCount),
   }
 }
 </script>
@@ -46,29 +44,29 @@ const handlePlus = () => {
 
   <div class="flex items-center gap-5 lg:gap-10">
     <div class="w-15 md:w-20 aspect-square bg-gray-100 relative rounded-lg overflow-hidden">
-      <NuxtImg :src="product?.images?.[0]?.url"
+      <NuxtImg :src="variant?.product?.images?.[0]?.url"
                format="webp"
                quality="80"
                placeholder
                :class="[
                            'img-contain',
-                           product?.images?.[0]?.position === 'CENTER' ? 'abs-center' : 'abs-x bottom-0',
+                           variant?.product?.images?.[0]?.position === 'CENTER' ? 'abs-center' : 'abs-x bottom-0',
                        ]"
       />
     </div>
 
-    <NuxtLink :to="`/products/${product?.id}`"
+    <NuxtLink :to="`/products/${variant?.product?.id}`"
               class="line-clamp-2 hidden md:inline h6 lg:h5 !font-medium"
     >
-      {{product?.name}}
+      {{variant?.product?.name}}
     </NuxtLink>
   </div>
 
   <div class="flex flex-col gap-2">
-    <NuxtLink :to="`/products/${product?.id}`"
+    <NuxtLink :to="`/products/${variant?.product?.id}`"
               class="line-clamp-2 md:hidden !font-medium"
     >
-      {{product?.name}}
+      {{variant?.product?.name}}
     </NuxtLink>
 
     <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5">
@@ -84,13 +82,13 @@ const handlePlus = () => {
         </button>
 
         <div class="md:h6 flex-center !font-medium select-none">
-          {{product?.quantity}}
+          {{variant?.quantity}}
         </div>
 
         <button class="square-8 md:square-10 text-3xl font-accent bg-gray-300 hover:bg-gray-200 hover:text-red select-none"
                 title="Plus"
                 aria-label="Plus"
-                :disabled="product?.quantity === maxCount"
+                :disabled="variant?.quantity === maxCount"
                 type="button"
                 @click="handlePlus"
         >
@@ -98,12 +96,12 @@ const handlePlus = () => {
         </button>
       </div>
 
-      <div class="text-lg font-medium">{{product?.price}}€ <span class="text-sm text-gray-1000">/ 1pc.</span></div>
+      <div class="text-lg font-medium">{{variant?.product?.price}}€ <span class="text-sm text-gray-1000">/ 1pc.</span></div>
     </div>
   </div>
 
-  <Checkbox v-if="product"
-            v-model:is-checked="product.isChecked"
+  <Checkbox v-if="variant"
+            v-model:is-checked="variant.isChecked"
             :size="30"
             class="ml-auto"
   />
