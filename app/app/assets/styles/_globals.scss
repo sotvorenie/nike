@@ -16,6 +16,7 @@ html {
 
   &.is-lock {
     overflow: hidden;
+    padding-right: var(--f-scrollbar-compensate, 8px);
   }
 }
 
