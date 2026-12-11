@@ -3,6 +3,8 @@ services:
     image: postgres:15
     container_name: sneaker_db
     restart: always
+    ports:
+      - "5435:5432"
     environment:
       POSTGRES_USER: ${DATABASE_USER}
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
@@ -23,3 +25,5 @@ services:
 
 volumes:
   postgres_data:
+    name: app_postgres_data
+    external: true
