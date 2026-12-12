@@ -8,6 +8,7 @@ export interface MenuLinkWithIcon {
     id: number
     icon: Component
     href: string
+    isAuthRequired: boolean
     title?: string
 }
 

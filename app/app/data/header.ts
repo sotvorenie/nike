@@ -37,18 +37,21 @@ export const headerActionLinks: MenuLinkWithIcon[] = [
         id: 1,
         icon: SearchIcon,
         href: '#',
+        isAuthRequired: false,
         title: 'Search',
     },
     {
         id: 2,
         icon: FavoritesIcon,
         href: '#',
+        isAuthRequired: true,
         title: 'Favorites',
     },
     {
         id: 3,
         icon: CartIcon,
         href: '/cart',
+        isAuthRequired: true,
         title: 'Cart',
     },
 ]

@@ -49,7 +49,15 @@ const visibleActionLinks = computed(() => {
                :key="link.id"
                class="recolor-svg flex-center lg:border-r border-gray-800 lg:py-6 lg:px-3"
           >
-            <NuxtLink :to="link.href"
+            <button v-if="link.isAuthRequired"
+                    type="button"
+                    @click="requireAuth(() => navigateTo(link.href))"
+            >
+              <Component :is="link.icon" />
+            </button>
+
+            <NuxtLink v-else
+                      :to="link.href"
                       :title="link.title"
                       :aria-label="link.title"
             >
