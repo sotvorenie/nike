@@ -24,13 +24,13 @@ export const createJWTToken = (
     return jwt.sign(payload, config.secretKey, { expiresIn })
 }
 
-export function getUser(event: H3Event): Promise<User>
+export function getUser(event: H3Event): Promise<User | null>
 export function getUser(event: H3Event, required: true): Promise<User>
 export function getUser(event: H3Event, required: false): Promise<User | null>
 
 export async function getUser(
     event: any,
-    required = true,
+    required = false,
 ) {
     const config = useRuntimeConfig(event)
     let token = getCookie(event, 'token')

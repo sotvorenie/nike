@@ -8,7 +8,7 @@ export default defineEventHandler(async (event) => {
     const { id } = await getValidatedRouterParams(event, idSchema.parse)
     const user = await getUser(event)
 
-    const product = await ProductService.getProduct(id, user.id)
+    const product = await ProductService.getProduct(id, user?.id)
 
     if (!product) throw productException()
 
