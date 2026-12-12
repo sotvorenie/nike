@@ -19,7 +19,7 @@ const emit = defineEmits<{
   delete: []
 }>()
 
-const quantity = defineModel('quantity', {type: Number})
+const quantity = defineModel<number | undefined>('quantity')
 
 const {nextSignal, isCurrent} = useAbortableRequest()
 
@@ -66,6 +66,26 @@ const handlePlus = () => {
 
   quantity.value = Math.min( quantity.value + 1, (props.maxCount ?? 0))
 }
+
+const updateItem = async () => {
+  if (!props.cartItemId || !quantity.value) return
+
+  const signal = nextSignal()
+
+  try {
+    await CartService.updateItem({
+      cartItemId: props.cartItemId,
+      quantity: quantity.value,
+      signal,
+    })
+  } catch (err) {
+    if (isCanceledErr(err)) return
+  }
+}
+
+const debouncedUpdate = useDebounceFn(updateItem, 500)
+
+watch(quantity, debouncedUpdate)
 </script>
 
 <template>
