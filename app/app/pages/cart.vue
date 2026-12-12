@@ -7,6 +7,8 @@ import {CartService} from "~/api/cart/CartService.ts";
 
 import CartItem from "~/components/blocks/cart/CartItem.vue";
 
+import PageTopSectionWithBreadcrumbs from "~/components/common/PageTopSectionWithBreadcrumbs.vue";
+
 import ButtonUi from "~/components/ui/ButtonUi.vue";
 
 const {data: cartItems} = await useAsyncData(
@@ -28,6 +30,19 @@ if (cartItems.value?.data && cartProducts.value.length === 0) {
     quantity: item.quantity,
   }))
 }
+
+const pageTitle = 'Cart'
+useHead({ title: `${pageTitle} (${cartProducts.value?.length ?? 0})` })
+
+const breadcrumbsLinks = computed(() => [
+  {
+    label: 'Home page',
+    href: '/',
+  },
+  {
+    label: pageTitle,
+  },
+])
 
 const totalSum = computed(() => {
   return cartProducts.value.filter(p => p.isChecked).reduce((a, b) => a + b.product.price * b.quantity, 0)
@@ -55,14 +70,15 @@ onMounted(async () => {
 <template>
 
   <div>
-    <section class="pt-10 md:pt-25">
-      <div class="container flex flex-col gap-10">
-        <template v-if="(cartProducts?.length ?? 0) > 0">
-          <h2 class="font-accent flex uppercase leading-none">Cart
-            <span class="text-[0.65em] font-accent text-brown-200">({{cartProducts?.length ?? 0}})</span>
-          </h2>
+    <template v-if="(cartProducts?.length ?? 0) > 0">
+      <div>
+        <PageTopSectionWithBreadcrumbs :breadcrumbs-links="breadcrumbsLinks"
+                                       title="Cart"
+                                       :title-counter="cartProducts?.length ?? 0"
+        />
 
-          <div class="border-y py-5 flex flex-wrap flex-col sm:flex-row md:items-center justify-between gap-y-4 gap-x-10">
+        <section class="border-y">
+          <div class="container py-5 flex flex-wrap flex-col sm:flex-row md:items-center justify-between gap-y-4 gap-x-10">
             <div class="flex items-center gap-2 md:gap-5 font-accent">
               <h3>Total:</h3>
 
@@ -78,7 +94,11 @@ onMounted(async () => {
               Checkout
             </ButtonUi>
           </div>
+        </section>
+      </div>
 
+      <section>
+        <div class="container">
           <ul class="flex flex-col" ref="listRef">
             <li v-for="(product, index) in cartProducts"
                 :key="product.id"
@@ -93,11 +113,14 @@ onMounted(async () => {
               />
             </li>
           </ul>
-        </template>
+        </div>
+      </section>
+    </template>
 
-        <h3 v-else class="font-accent text-center py-30">
-          Cart is empty..
-        </h3>
+
+    <section v-else>
+      <div class="container flex flex-col gap-10">
+        <h3 class="font-accent text-center py-30">Cart is empty..</h3>
       </div>
     </section>
   </div>

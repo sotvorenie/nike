@@ -4,7 +4,7 @@ import {ProductService} from "~/api/product/ProductService.ts";
 import DetailSimilar from "~/components/blocks/detail/DetailSimilar.vue";
 import DetailInfo from "~/components/blocks/detail/info/DetailInfo.vue";
 
-import Breadcrumbs from "~/components/common/Breadcrumbs.vue";
+import PageTopSectionWithBreadcrumbs from "~/components/common/PageTopSectionWithBreadcrumbs.vue";
 
 import useUserStore from "~/stores/useUserStore.ts";
 const userStore = useUserStore();
@@ -58,11 +58,10 @@ watch(
 <template>
 
   <div>
-    <section class="border-b border-gray-800">
-      <div class="container py-7.5">
-        <Breadcrumbs :links="breadcrumbsLinks"/>
-      </div>
-    </section>
+    <PageTopSectionWithBreadcrumbs :breadcrumbs-links="breadcrumbsLinks"
+                                   size="small"
+                                   has-bottom-border
+    />
 
     <DetailInfo class="-mt-15 lg:mt-0"/>
 

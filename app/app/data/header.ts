@@ -43,7 +43,7 @@ export const headerActionLinks: MenuLinkWithIcon[] = [
     {
         id: 2,
         icon: FavoritesIcon,
-        href: '#',
+        href: '/favorites',
         isAuthRequired: true,
         title: 'Favorites',
     },
