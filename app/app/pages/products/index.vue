@@ -22,12 +22,14 @@ const breadcrumbsLinks = computed(() => [
   },
 ])
 
+const page = ref<number>(1)
+
 const {
   data: products,
   refresh: refreshProducts,
 } = await useAsyncData(
     "products",
-    () => ProductService.getProducts()
+    () => ProductService.getProducts({page: page.value})
 )
 
 watch(

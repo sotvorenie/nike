@@ -9,14 +9,16 @@ export const AuthService = {
             signal?: AbortSignal
         }
     ): Promise<User> {
+        const { login, password, name, signal } = payload
+
         return api(`/auth/register`, {
             method: 'POST',
             body: {
-              login: payload.login,
-              password: payload.password,
-              name: payload.name,
+              login,
+              password,
+              name,
             },
-            signal: payload.signal,
+            signal,
         })
     },
 
@@ -27,13 +29,15 @@ export const AuthService = {
             signal?: AbortSignal
         }
     ): Promise<User> {
+        const { login, password, signal } = payload
+
         return api(`/auth/login`, {
             method: 'POST',
             body: {
-                login: payload.login,
-                password: payload.password,
+                login,
+                password,
             },
-            signal: payload.signal,
+            signal,
         })
     },
 

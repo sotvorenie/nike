@@ -1,3 +1,5 @@
+import {getHasMore} from "#server/utils/getHasMore.ts";
+
 import {ProductService} from "#server/services/productService.ts";
 
 import {pageLimitSchema} from "#server/schemas/pageLimitSchema.ts";
@@ -15,7 +17,7 @@ export default defineEventHandler(async (event) => {
             page,
             limit,
             total,
-            hasMore: skip + limit < total,
+            hasMore: getHasMore(skip, limit, total),
         },
     }
 })

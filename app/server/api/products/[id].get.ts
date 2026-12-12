@@ -6,7 +6,7 @@ import {idSchema} from "#server/schemas/idSchema.ts";
 
 export default defineEventHandler(async (event) => {
     const { id } = await getValidatedRouterParams(event, idSchema.parse)
-    const user = await getUser(event)
+    const user = await getUser(event, false)
 
     const product = await ProductService.getProduct(id, user?.id)
 

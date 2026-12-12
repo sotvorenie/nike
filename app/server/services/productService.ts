@@ -1,6 +1,3 @@
-import {db} from "#server/utils/db";
-import {getSkip} from "#server/utils/getSkip";
-
 import {productFullSelect, productPreviewSelect} from "#server/selects/productSelect";
 
 export const ProductService = {

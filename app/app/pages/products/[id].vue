@@ -25,7 +25,7 @@ const {
   refresh: refreshProduct,
 } = await useAsyncData(
     () => `product-${id.value}`,
-    () => ProductService.getProduct(id.value),
+    () => ProductService.getProduct({id: id.value}),
 )
 
 if (!product.value) {

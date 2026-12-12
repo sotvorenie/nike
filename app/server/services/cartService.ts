@@ -41,7 +41,7 @@ export const cartService = {
             where: {
                 userId_variantId: {
                     variantId,
-                    userId,
+                    userId: userId ?? -1,
                 },
             },
             select: {

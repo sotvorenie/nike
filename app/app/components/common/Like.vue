@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {isCanceledErr} from "~/api";
-import {LikeService} from "~/api/like/LikeService.ts";
+import {FavoritesService} from "~/api/favorites/FavoritesService.ts";
 
 import Icon from "~/components/ui/Icon.vue";
 
@@ -14,6 +14,10 @@ const props = withDefaults(
       isLiked: false,
     }
 )
+
+const emit = defineEmits<{
+  like: []
+}>()
 
 const {nextSignal, isCurrent} = useAbortableRequest()
 
@@ -32,8 +36,8 @@ const handleLike = async () => {
 
   try {
     isLiked.value
-        ? await LikeService.dislike(props.productId, signal)
-        : await LikeService.like(props.productId, signal)
+        ? await FavoritesService.dislike(props.productId, signal)
+        : await FavoritesService.like(props.productId, signal)
 
     isLiked.value = !isLiked.value
   } catch (err: unknown) {

@@ -15,7 +15,9 @@ export const CartService = {
             signal?: AbortSignal,
         }
     ): Promise<CartHasItem> {
-        return api(`/cart/check/${payload.variantId}`, {signal: payload.signal})
+        const { variantId, signal } = payload
+
+        return api(`/cart/check/${variantId}`, {signal})
     },
 
     addItem(
@@ -25,12 +27,14 @@ export const CartService = {
             signal?: AbortSignal,
         }
     ): Promise<CartHasItem> {
-        return api(`/cart/${payload.variantId}`, {
+        const { variantId, quantity, signal } = payload
+
+        return api(`/cart/${variantId}`, {
             method: 'POST',
             body: {
-                quantity: payload.quantity,
+                quantity,
             },
-            signal: payload.signal,
+            signal,
         })
     },
 
@@ -41,12 +45,14 @@ export const CartService = {
             signal?: AbortSignal,
         }
     ): Promise<void> {
-        return api(`/cart/${payload.cartItemId}`, {
+        const { cartItemId, quantity, signal } = payload
+
+        return api(`/cart/${cartItemId}`, {
             method: 'PATCH',
             body: {
-                quantity: payload.quantity,
+                quantity,
             },
-            signal: payload.signal,
+            signal,
         })
     },
 
@@ -56,9 +62,11 @@ export const CartService = {
             signal?: AbortSignal,
         }
     ): Promise<void> {
-        return api(`/cart/${payload.cartItemId}`, {
+        const { cartItemId, signal } = payload
+
+        return api(`/cart/${cartItemId}`, {
             method: 'DELETE',
-            signal: payload.signal,
+            signal,
         })
     },
 }

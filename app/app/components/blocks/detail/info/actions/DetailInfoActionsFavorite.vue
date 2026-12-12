@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {isCanceledErr} from "~/api";
-import {LikeService} from "~/api/like/LikeService.ts";
+import {FavoritesService} from "~/api/favorites/FavoritesService.ts";
 
 import ButtonUi from "~/components/ui/ButtonUi.vue";
 
@@ -26,8 +26,8 @@ const handleFavorite = async () => {
 
   try {
     product.value.isLiked
-        ? await LikeService.dislike(product.value.id, signal)
-        : await LikeService.like(product.value.id, signal)
+        ? await FavoritesService.dislike(product.value.id, signal)
+        : await FavoritesService.like(product.value.id, signal)
 
     product.value = {
       ...product.value,

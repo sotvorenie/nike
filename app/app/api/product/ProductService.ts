@@ -2,10 +2,14 @@ import {api} from "~/api";
 
 export const ProductService = {
     getProducts(
-        page: number = 1,
-        limit: number = 21,
-        signal?: AbortSignal,
+        payload: {
+            page?: number,
+            limit?: number,
+            signal?: AbortSignal,
+        } = {}
     ): Promise<PaginatedResponse<ProductPreview>> {
+        const { page = 1, limit = 21, signal } = payload
+
         return api('/products', {
             query: {
                 page,
@@ -16,9 +20,13 @@ export const ProductService = {
     },
 
     getProduct(
-        id: number,
-        signal?: AbortSignal,
+        payload: {
+            id: number,
+            signal?: AbortSignal,
+        }
     ): Promise<Product> {
+        const { id, signal } = payload
+
         return api(`/products/${id}`, {
             signal,
         })
