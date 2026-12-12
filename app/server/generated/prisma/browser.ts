@@ -52,3 +52,8 @@ export type ProductVariant = Prisma.ProductVariantModel
  * 
  */
 export type Section = Prisma.SectionModel
+/**
+ * Model Order
+ * 
+ */
+export type Order = Prisma.OrderModel

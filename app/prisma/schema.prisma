@@ -12,6 +12,11 @@ enum ProductImagePosition {
   BOTTOM
 }
 
+enum OrderStatus {
+  PENDING
+  PAID
+}
+
 model User {
   id           Int    @id @default(autoincrement())
   name         String @db.VarChar(20)
@@ -24,6 +29,7 @@ model User {
 
   likes     Like[]
   cartItems CartItem[]
+  orders    Order[]
 
   @@map("users")
 }
@@ -111,4 +117,17 @@ model Section {
   products Product[]
 
   @@map("sections")
+}
+
+model Order {
+  id        Int         @id @default(autoincrement())
+  amount    Float
+  status    OrderStatus
+  paymentId String?
+
+  userId Int  @map("user_id")
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, paymentId])
+  @@map("orders")
 }

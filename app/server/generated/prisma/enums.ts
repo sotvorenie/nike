@@ -15,3 +15,11 @@ export const ProductImagePosition = {
 } as const
 
 export type ProductImagePosition = (typeof ProductImagePosition)[keyof typeof ProductImagePosition]
+
+
+export const OrderStatus = {
+  PENDING: 'PENDING',
+  PAID: 'PAID'
+} as const
+
+export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
