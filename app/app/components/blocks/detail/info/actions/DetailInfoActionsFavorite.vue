@@ -26,8 +26,8 @@ const handleFavorite = async () => {
 
   try {
     product.value.isLiked
-        ? await FavoritesService.dislike(product.value.id, signal)
-        : await FavoritesService.like(product.value.id, signal)
+        ? await FavoritesService.dislike({id: product.value.id, signal})
+        : await FavoritesService.like({id: product.value.id, signal})
 
     product.value = {
       ...product.value,
