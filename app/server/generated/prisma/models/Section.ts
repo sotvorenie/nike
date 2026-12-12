@@ -755,7 +755,7 @@ export interface SectionDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * Allows you to perform aggregations operations on a Section.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {SectionAggregateArgs} args - Select which aggregations you would favorites to apply and on what fields.
+   * @param {SectionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
    * @example
    * // Ordered by age ascending
    * // Where email contains prisma.io
@@ -860,7 +860,7 @@ readonly fields: SectionFieldRefs;
 }
 
 /**
- * The delegate class that acts as a "Promise-favorites" for Section.
+ * The delegate class that acts as a "Promise-like" for Section.
  * Why is this prefixed with `Prisma__`?
  * Because we want to prevent naming conflicts as mentioned in
  * https://github.com/prisma/prisma-client-js/issues/707

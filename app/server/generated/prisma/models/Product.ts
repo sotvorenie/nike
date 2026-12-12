@@ -1242,7 +1242,7 @@ export interface ProductDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * Allows you to perform aggregations operations on a Product.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {ProductAggregateArgs} args - Select which aggregations you would favorites to apply and on what fields.
+   * @param {ProductAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
    * @example
    * // Ordered by age ascending
    * // Where email contains prisma.io
@@ -1347,7 +1347,7 @@ readonly fields: ProductFieldRefs;
 }
 
 /**
- * The delegate class that acts as a "Promise-favorites" for Product.
+ * The delegate class that acts as a "Promise-like" for Product.
  * Why is this prefixed with `Prisma__`?
  * Because we want to prevent naming conflicts as mentioned in
  * https://github.com/prisma/prisma-client-js/issues/707
@@ -1862,7 +1862,7 @@ export type Product$sectionArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
- * Product.favorites
+ * Product.like
  */
 export type Product$likeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
