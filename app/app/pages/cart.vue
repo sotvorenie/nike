@@ -32,7 +32,7 @@ if (cartItems.value?.data && cartProducts.value.length === 0) {
 }
 
 const pageTitle = 'Cart'
-useHead({ title: `${pageTitle} (${cartProducts.value?.length ?? 0})` })
+useHead({ title: `(${cartProducts.value?.length ?? 0}) ${pageTitle}` })
 
 const breadcrumbsLinks = computed(() => [
   {
