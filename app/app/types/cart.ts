@@ -5,6 +5,7 @@ export interface CartItem {
     variant: {
        id: number
        size: number
+       count: number
        isAvailable: boolean
 
         product: ProductPreview

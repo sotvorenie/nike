@@ -21,6 +21,7 @@ if (cartItems.value?.data && cartProducts.value.length === 0) {
     id: item.id,
     variantId: item.variant.id,
     size: item.variant.size,
+    count: item.variant.count,
     isAvailable: item.variant.isAvailable,
     product: item.variant.product,
     isChecked: false,

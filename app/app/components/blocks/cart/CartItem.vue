@@ -83,17 +83,19 @@ const handlePlus = () => {
     </div>
 
     <NuxtLink :to="`/products/${variant?.product?.id}`"
-              class="line-clamp-2 hidden md:inline h6 lg:h5 !font-medium"
+              class="flex-col gap-1 hidden md:flex"
     >
-      {{variant?.product?.name}}
+      <span class="h6 lg:h5 line-clamp-2 !font-medium">{{variant?.product?.name}}</span>
+      <p class="text-gray-1000"><span class="font-bold">Size: </span>{{variant?.size}}</p>
     </NuxtLink>
   </div>
 
   <div class="flex flex-col gap-2">
     <NuxtLink :to="`/products/${variant?.product?.id}`"
-              class="line-clamp-2 md:hidden !font-medium"
+              class="flex flex-col gap-1 md:hidden !font-medium"
     >
-      {{variant?.product?.name}}
+      <span class="line-clamp-2 !font-medium">{{variant?.product?.name}}</span>
+      <p class="text-sm text-gray-1000"><span class="font-bold">Size: </span>{{variant?.size}}</p>
     </NuxtLink>
 
     <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5">
