@@ -2,10 +2,17 @@
 import {isCanceledErr} from "~/api";
 import {CartService} from "~/api/cart/CartService.ts";
 
+import Icon from "~/components/ui/Icon.vue";
+
+import DeleteIcon from "~/components/icons/DeleteIcon.vue";
+
 const props = defineProps<{
   maxCount: number | undefined
   variantId: number | undefined
   cartItemId: number | undefined
+  deleteIconSize?: number
+  btnClass?: string
+  counterClass?: string
 }>()
 
 const emit = defineEmits<{
@@ -64,14 +71,27 @@ const handlePlus = () => {
 <template>
 
   <div class="grid grid-cols-[1fr_2fr_1fr] bg-gray-100 border border-gray-300 w-fit">
-    <slot name="minus"
-          :handle-minus="handleMinus"
-          :is-delete="isDelete"
-    />
+    <button :class="['font-accent bg-gray-300 hover:bg-gray-200 hover:text-red select-none', btnClass]"
+            :disabled="isLoading"
+            type="button"
+            @click="handleMinus"
+    >
+      <Icon v-if="isDelete" :name="DeleteIcon" :size="deleteIconSize ?? 15"/>
 
-    <slot name="counter"/>
+      <span v-else>-</span>
+    </button>
 
-    <slot name="plus" :handle-plus="handlePlus"/>
+    <div :class="['flex-center !font-medium select-none', counterClass]">
+      {{quantity}}
+    </div>
+
+    <button :class="['font-accent bg-gray-300 hover:bg-gray-200 hover:text-red select-none', btnClass]"
+            :disabled="quantity === maxCount || isLoading"
+            type="button"
+            @click="handlePlus"
+    >
+      +
+    </button>
   </div>
 
 </template>

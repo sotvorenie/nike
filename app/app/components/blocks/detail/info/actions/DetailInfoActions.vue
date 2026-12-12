@@ -7,10 +7,6 @@ import DetailInfoActionsFavorite from "~/components/blocks/detail/info/actions/D
 
 import ProductCounter from "~/components/common/ProductCounter.vue";
 
-import Icon from "~/components/ui/Icon.vue";
-
-import DeleteIcon from "~/components/icons/DeleteIcon.vue";
-
 const activeVariant = inject<Ref<ProductVariant | null>>('activeVariant')
 const cartItem = inject<Ref<CartHasItem | null>>('cartItem')
 </script>
@@ -29,32 +25,11 @@ const cartItem = inject<Ref<CartHasItem | null>>('cartItem')
                     :max-count="activeVariant?.count"
                     :variant-id="activeVariant?.id"
                     :cart-item-id="cartItem?.id"
+                    :delete-icon-size="30"
+                    btn-class="h4 square-15"
+                    counter-class="h5"
                     @delete="cartItem = null"
-    >
-      <template #minus="{handleMinus, isDelete}">
-        <button class="h4 font-accent square-15 bg-gray-300 hover:bg-gray-500 hover:text-red"
-                type="button"
-                @click="handleMinus"
-        >
-          <Icon v-if="isDelete" :name="DeleteIcon" :size="30"/>
-
-          <span v-else>-</span>
-        </button>
-      </template>
-
-      <template #counter>
-        <div class="h5 flex-center !font-medium">{{cartItem?.quantity}}</div>
-      </template>
-
-      <template #plus="{handlePlus}">
-        <button class="h4 font-accent square-15 bg-gray-300 hover:bg-gray-500 hover:text-red"
-                type="button"
-                @click="handlePlus"
-        >
-          +
-        </button>
-      </template>
-    </ProductCounter>
+    />
 
     <DetailInfoActionsFavorite/>
   </div>

@@ -14,6 +14,7 @@ export interface CartItem {
 
 export interface CartProductVariant {
     id: number
+    variantId: number
     size: number
     count: number
     isAvailable: boolean
