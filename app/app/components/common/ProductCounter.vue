@@ -3,9 +3,9 @@ import {isCanceledErr} from "~/api";
 import {CartService} from "~/api/cart/CartService.ts";
 
 const props = defineProps<{
-  maxCount: number
-  variantId: number
-  cartItemId: number
+  maxCount: number | undefined
+  variantId: number | undefined
+  cartItemId: number | undefined
 }>()
 
 const emit = defineEmits<{
@@ -33,7 +33,7 @@ const handleMinus = () => {
 }
 
 const deleteItem = async () => {
-  if (isLoading.value) return
+  if (isLoading.value || !props.cartItemId) return
 
   isLoading.value = true
   const signal = nextSignal()
