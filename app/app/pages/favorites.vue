@@ -25,7 +25,7 @@ const {data: products} = await useAsyncData(
 )
 
 const pageTitle = 'Favorites'
-useHead({ title: `(${products.value?.meta?.total ?? 0}) ${pageTitle}` })
+useHead({ title: () => `(${products.value?.meta?.total ?? 0}) ${pageTitle}` })
 
 const hasItems = computed(() => {
   return (products.value?.data?.length ?? 0) > 0

@@ -8,7 +8,7 @@ export const headerMenuLinks: MenuLink[] = [
     {
         id: 1,
         label: 'New arrivals',
-        href: '/new_arrivals',
+        href: '/products',
     },
     {
         id: 2,
