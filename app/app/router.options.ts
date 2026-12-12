@@ -1,8 +1,8 @@
-import type { RouterConfig } from '@nuxt/schema'
+import type { RouterScrollBehavior } from 'vue-router'
 import { START_LOCATION } from 'vue-router'
 
-export default <RouterConfig>{
-    scrollBehavior(to, from, savedPosition) {
+export default {
+    scrollBehavior: ((to, from, savedPosition) => {
         if (from === START_LOCATION) {
             return false
         }
@@ -19,5 +19,5 @@ export default <RouterConfig>{
         }
 
         return { top: 0 }
-    }
+    }) satisfies RouterScrollBehavior,
 }
