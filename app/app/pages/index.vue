@@ -9,6 +9,10 @@ import IndexNewArrivals from "~/components/blocks/index/IndexNewArrivals.vue";
 definePageMeta({
   headerMembersTheme: 'light',
 })
+
+useHead({
+  title: 'Nike'
+})
 </script>
 
 <template>
