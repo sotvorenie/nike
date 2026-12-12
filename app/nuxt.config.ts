@@ -3,7 +3,11 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   runtimeConfig: {
-    secretKey: process.env.SECRET_KEY
+    secretKey: process.env.SECRET_KEY,
+      yookassa: {
+          shopId: process.env.YOOKASSA_SHOP_ID,
+          secretKey: process.env.YOOKASSA_SECRET_KEY,
+      },
   },
   devtools: { enabled: true },
     modules: [

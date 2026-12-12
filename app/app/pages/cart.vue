@@ -6,10 +6,9 @@ import type {CartProductVariant} from "~/types/cart.ts";
 import {CartService} from "~/api/cart/CartService.ts";
 
 import CartItem from "~/components/blocks/cart/CartItem.vue";
+import CartPayment from "~/components/blocks/cart/CartPayment.vue";
 
 import PageTopSectionWithBreadcrumbs from "~/components/common/PageTopSectionWithBreadcrumbs.vue";
-
-import ButtonUi from "~/components/ui/ButtonUi.vue";
 
 const listRef = ref<HTMLUListElement | null>(null)
 useAutoAnimate(listRef)
@@ -82,14 +81,7 @@ const deleteItem = async (id: number) => {
             <h3>{{Number(animatedTotal.toFixed(2)).toLocaleString()}}€</h3>
           </div>
 
-          <ButtonUi variant="dark"
-                    has-border
-                    size="small"
-                    class="px-6"
-                    :is-disabled="totalSum === 0"
-          >
-            Checkout
-          </ButtonUi>
+          <CartPayment :total-sum="totalSum"/>
         </div>
       </section>
     </div>
