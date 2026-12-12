@@ -105,8 +105,8 @@ onMounted(async () => {
                 class="flex md:grid md:grid-cols-[4fr_3fr_1fr] lg:grid-cols-[7fr_3fr_1fr] items-center gap-5 md:px-4 py-4 first:border-t border-b border-gray-700"
             >
               <CartItem
-                  :variant="product"
-                  @update:variant="(val) => {
+                  :cart-item="product"
+                  @update:cart-item="(val) => {
                     if (val) cartProducts[index] = val
                   }"
                   @delete="deleteItem(product.id)"

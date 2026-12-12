@@ -3,7 +3,7 @@ import ProductCounter from "~/components/common/ProductCounter.vue";
 
 import Checkbox from "~/components/ui/Checkbox.vue";
 
-const cartItem = defineModel<CartProductVariant>('variant')
+const cartItem = defineModel<CartProductVariant>('cartItem')
 
 const emit = defineEmits<{
   delete: []
