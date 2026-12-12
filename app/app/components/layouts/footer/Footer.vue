@@ -7,8 +7,8 @@ import {
   footerSocialLinks
 } from "~/data/footer.ts";
 
-import FooterColumn from "~/components/layouts/FooterColumn.vue";
-import FooterBottomLinks from "~/components/layouts/FooterBottomLinks.vue";
+import FooterColumn from "~/components/layouts/footer/FooterColumn.vue";
+import FooterBottomLinks from "~/components/layouts/footer/FooterBottomLinks.vue";
 
 const {isMobile} = useResponsive()
 
