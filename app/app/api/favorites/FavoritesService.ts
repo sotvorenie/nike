@@ -34,8 +34,8 @@ export const FavoritesService = {
             page?: number,
             limit?: number,
             signal?: AbortSignal,
-        }
-    ) {
+        } = {}
+    ): Promise<PaginatedResponse<ProductPreview>> {
         const { page = 1, limit = 21, signal } = payload
 
         return api(`/favorites`, {

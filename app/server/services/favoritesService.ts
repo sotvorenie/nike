@@ -44,13 +44,21 @@ export const FavoritesService = {
                 orderBy: {
                     date: 'desc',
                 },
-                select: productPreviewSelect,
+                select: {
+                    product: {
+                        select: productPreviewSelect,
+                    },
+                },
             }),
             db.like.count({where: {userId: currentUserId}})
         ])
 
+        const formattedData = items.map(item => ({
+            ...item.product,
+        }))
+
         return {
-            data: items,
+            data: formattedData,
             total,
             hasMore: getHasMore(skip, limit, total),
         }

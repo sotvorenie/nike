@@ -12,7 +12,7 @@ const emit = defineEmits<{
 
 <template>
 
-  <div class="flex items-center gap-5 lg:gap-10">
+  <div class="flex items-center gap-5">
     <div class="w-15 md:w-20 aspect-square bg-gray-100 relative rounded-lg overflow-hidden">
       <NuxtImg :src="product?.images?.[0]?.url"
                format="webp"

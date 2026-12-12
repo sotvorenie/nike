@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import {ProductService} from "~/api/product/ProductService.ts";
+import {FavoritesService} from "~/api/favorites/FavoritesService.ts";
 
 import FavoritesItem from "~/components/blocks/favorites/FavoritesItem.vue";
 
 import PageTopSectionWithBreadcrumbs from "~/components/common/PageTopSectionWithBreadcrumbs.vue";
+
+const listRef = ref<HTMLUListElement | null>(null)
+useAutoAnimate(listRef)
 
 const breadcrumbsLinks = computed(() => [
   {
@@ -17,11 +20,15 @@ const breadcrumbsLinks = computed(() => [
 
 const {data: products} = await useAsyncData(
     "favorites-products",
-    () => ProductService.getProducts()
+    () => FavoritesService.getItems()
 )
 
 const pageTitle = 'Favorites'
 useHead({ title: `(${products.value?.meta?.total ?? 0}) ${pageTitle}` })
+
+const hasItems = computed(() => {
+  return (products.value?.data?.length ?? 0) > 0
+})
 
 const deleteItem = (id: number) => {
   if (!products.value) return
@@ -46,9 +53,9 @@ const deleteItem = (id: number) => {
                                    :title-counter="products?.meta?.total ?? 0"
     />
 
-    <section>
+    <section v-if="hasItems">
       <div class="container">
-        <ul>
+        <ul ref="listRef">
           <li v-for="product in products?.data"
               :key="product.id"
               class="flex items-center justify-between gap-5 md:px-4 py-4 first:border-t border-b border-gray-700"
@@ -58,6 +65,12 @@ const deleteItem = (id: number) => {
             />
           </li>
         </ul>
+      </div>
+    </section>
+
+    <section v-else>
+      <div class="container flex flex-col gap-10">
+        <h3 class="font-accent text-center">Favorites is empty..</h3>
       </div>
     </section>
   </div>

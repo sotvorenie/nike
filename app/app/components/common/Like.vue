@@ -36,10 +36,11 @@ const handleLike = async () => {
 
   try {
     isLiked.value
-        ? await FavoritesService.dislike(props.productId, signal)
-        : await FavoritesService.like(props.productId, signal)
+        ? await FavoritesService.dislike({id: props.productId, signal})
+        : await FavoritesService.like({id: props.productId, signal})
 
     isLiked.value = !isLiked.value
+    emit('like')
   } catch (err: unknown) {
     if (isCanceledErr(err)) return
   } finally {
