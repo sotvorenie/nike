@@ -13,7 +13,7 @@ definePageMeta({
 
 <template>
 
-  <div class="index">
+  <div class="has-gap">
     <IndexBannersSlider/>
 
     <IndexNewArrivals/>

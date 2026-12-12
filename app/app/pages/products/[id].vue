@@ -57,7 +57,7 @@ watch(
 
 <template>
 
-  <div>
+  <div class="has-gap has-pb">
     <PageTopSectionWithBreadcrumbs :breadcrumbs-links="breadcrumbsLinks"
                                    size="small"
                                    has-bottom-border

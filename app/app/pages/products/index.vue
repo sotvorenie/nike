@@ -40,21 +40,19 @@ watch(
 
 <template>
 
-  <div>
-    <div class="flex flex-col gap-10 md:gap-20">
-      <div>
-        <PageTopSectionWithBreadcrumbs :breadcrumbs-links="breadcrumbsLinks"
-                                       title="New arrivals"
-                                       :title-counter="products?.meta.total ?? 0"
-        />
-
-        <NewArrivalsFilters/>
-      </div>
-
-      <NewArrivalsProducts :products="products?.data ?? []"
-                           :total="products?.meta.total ?? 0"
+  <div class="has-pb flex flex-col gap-10 md:gap-20">
+    <div>
+      <PageTopSectionWithBreadcrumbs :breadcrumbs-links="breadcrumbsLinks"
+                                     title="New arrivals"
+                                     :title-counter="products?.meta.total ?? 0"
       />
+
+      <NewArrivalsFilters/>
     </div>
+
+    <NewArrivalsProducts :products="products?.data ?? []"
+                         :total="products?.meta.total ?? 0"
+    />
   </div>
 
 </template>

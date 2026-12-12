@@ -50,9 +50,12 @@ body {
 main > div {
   display: flex;
   flex-direction: column;
-  gap: rem(100);
 
-  &:not([class='index']) {
+  &.has-gap {
+    gap: rem(100);
+  }
+
+  &.has-pb {
     padding-bottom: rem(100);
   }
 }

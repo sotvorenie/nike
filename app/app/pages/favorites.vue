@@ -4,6 +4,7 @@ import {FavoritesService} from "~/api/favorites/FavoritesService.ts";
 import FavoritesItem from "~/components/blocks/favorites/FavoritesItem.vue";
 
 import PageTopSectionWithBreadcrumbs from "~/components/common/PageTopSectionWithBreadcrumbs.vue";
+import EmptySection from "~/components/common/EmptySection.vue";
 
 const listRef = ref<HTMLUListElement | null>(null)
 useAutoAnimate(listRef)
@@ -47,7 +48,7 @@ const deleteItem = (id: number) => {
 
 <template>
 
-  <div>
+  <div class="has-pb">
     <PageTopSectionWithBreadcrumbs :breadcrumbs-links="breadcrumbsLinks"
                                    title="Favorites"
                                    :title-counter="products?.meta?.total ?? 0"
@@ -68,11 +69,7 @@ const deleteItem = (id: number) => {
       </div>
     </section>
 
-    <section v-else>
-      <div class="container flex flex-col gap-10">
-        <h3 class="font-accent text-center">Favorites is empty..</h3>
-      </div>
-    </section>
+    <EmptySection v-else title="Favorites is empty"/>
   </div>
 
 </template>
