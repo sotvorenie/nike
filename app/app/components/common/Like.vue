@@ -6,11 +6,6 @@ import Icon from "~/components/ui/Icon.vue";
 
 import LikeIcon from "~/components/icons/LikeIcon.vue";
 
-import useUserStore from "~/stores/useUserStore.ts";
-const userStore = useUserStore();
-import useAuthModalStore from "~/stores/useAuthModalStore.ts";
-const authModalStore = useAuthModalStore()
-
 const props = withDefaults(
     defineProps<{
       productId: number
@@ -29,12 +24,8 @@ const titleText = computed(() => {
   return isLiked.value ? 'Remove from favorites' : 'Add to favorites'
 })
 
-const handleButton = () => {
-  userStore.isLogged ? handleLike() : authModalStore.open()
-}
-
 const handleLike = async () => {
-  if (isLoading.value || !userStore.isLogged) return
+  if (isLoading.value) return
 
   isLoading.value = true
   const signal = nextSignal()
@@ -69,7 +60,7 @@ watch(
           :disabled="isLoading"
           :title="titleText"
           :aria-label="titleText"
-          @click.stop.prevent="handleButton"
+          @click.stop.prevent="requireAuth(handleLike)"
           type="button"
   >
     <Icon :name="LikeIcon" :size="20"/>

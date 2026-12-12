@@ -6,11 +6,6 @@ import ButtonUi from "~/components/ui/ButtonUi.vue";
 
 import LikeIcon from "~/components/icons/LikeIcon.vue";
 
-import useUserStore from "~/stores/useUserStore.ts";
-const userStore = useUserStore();
-import useAuthModalStore from "~/stores/useAuthModalStore.ts";
-const authModalStore = useAuthModalStore();
-
 const route = useRoute()
 
 const {data: product} = useNuxtData<Product>(`product-${route.params.id}`)
@@ -23,12 +18,8 @@ const labelText = computed(() => {
   return product.value?.isLiked ? 'REMOVE TO THE WISHLIST' : 'ADD TO THE WISHLIST'
 })
 
-const handleButton = () => {
-  userStore.isLogged ? handleFavorite() : authModalStore.open()
-}
-
 const handleFavorite = async () => {
-  if (isLoading.value || !userStore.isLogged || !product.value) return
+  if (isLoading.value || !product.value) return
 
   isLoading.value = true
   const signal = nextSignal()
@@ -57,7 +48,7 @@ const handleFavorite = async () => {
   <ButtonUi class="border-2 border-dark"
             size="default"
             :is-disabled="isLoading"
-            @click="handleButton"
+            @click="requireAuth(handleFavorite)"
   >
     <template #default>
       <div class="flex-center gap-6">
