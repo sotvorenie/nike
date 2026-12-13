@@ -1,14 +1,3 @@
-FROM node:22-alpine AS builder
-WORKDIR /app
-
-COPY package.json package-lock.json ./
-RUN npm ci
-
-COPY . .
-
-RUN npm run build
-
-
 FROM node:22-alpine
 WORKDIR /app
 ENV NODE_ENV=production
@@ -16,6 +5,13 @@ ENV PORT=3000
 
 COPY --from=builder /app/.output ./.output
 
-EXPOSE 3000
+COPY --from=builder /app/prisma ./prisma
 
-CMD ["node", ".output/server/index.mjs"]
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev && npm install prisma --no-save
+
+COPY entrypoint.sh ./
+RUN chmod +x entrypoint.sh
+
+EXPOSE 3000
+ENTRYPOINT ["./entrypoint.sh"]
