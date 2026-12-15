@@ -5,10 +5,10 @@ import {ProductService} from "~/api/product/ProductService.ts";
 import SearchHints from "~/components/blocks/search/SearchHints.vue";
 
 import PageTopSectionWithBreadcrumbs from "~/components/common/PageTopSectionWithBreadcrumbs.vue";
+import ProductCard from "~/components/common/ProductCard.vue";
 
 import InputUi from "~/components/ui/InputUi.vue";
 import ButtonUi from "~/components/ui/ButtonUi.vue";
-import ProductCard from "~/components/common/ProductCard.vue";
 import Icon from "~/components/ui/Icon.vue";
 import SearchIcon from "~/components/icons/SearchIcon.vue";
 
