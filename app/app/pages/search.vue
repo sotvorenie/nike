@@ -10,6 +10,7 @@ import ProductCard from "~/components/common/ProductCard.vue";
 import InputUi from "~/components/ui/InputUi.vue";
 import ButtonUi from "~/components/ui/ButtonUi.vue";
 import Icon from "~/components/ui/Icon.vue";
+
 import SearchIcon from "~/components/icons/SearchIcon.vue";
 
 const route = useRoute()
