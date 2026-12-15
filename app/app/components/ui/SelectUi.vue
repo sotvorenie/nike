@@ -83,7 +83,7 @@ onBeforeUnmount(() => window.removeEventListener('click', onClick))
           <button
               :class="[
                   'hover:text-red font-medium text-left truncate w-full',
-                  activeElement === option.label && 'pointer-events-none text-red',
+                  activeElement === option.value && 'pointer-events-none text-red',
               ]"
               :title="option.label"
               type="button"
@@ -104,7 +104,10 @@ onBeforeUnmount(() => window.removeEventListener('click', onClick))
       <div class="min-h-0">
         <ul class="flex flex-col gap-2 px-3 pb-4.5 max-h-40 overflow-y-auto">
           <li v-for="option in options" :key="option.value">
-            <button class="hover:text-red font-medium text-left truncate w-full"
+            <button  :class="[
+                          'hover:text-red font-medium text-left truncate w-full',
+                          activeElement === option.value && 'pointer-events-none text-red',
+                      ]"
                     :title="option.label"
                     type="button"
                     @click="handleOption(option)"
