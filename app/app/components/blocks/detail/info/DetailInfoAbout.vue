@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const route = useRoute()
 
-const {data: product} = useNuxtData<Product>(`product-${route.params.id}`)
+const {data: product} = useNuxtData<Product>(`product-${route.params.slug}`)
 
 const isExpanded = ref(false)
 const maxLength = 224

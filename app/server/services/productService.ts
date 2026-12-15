@@ -58,7 +58,7 @@ export const ProductService = {
                 }
                 : {}),
             ...(filters.color && {
-                color: {
+                colors: {
                     some: {
                         slug: filters.color,
                     },
@@ -182,12 +182,12 @@ export const ProductService = {
     },
 
     async getProduct(
-        id: number,
+        slug: string,
         currentUserId?: number,
     ) {
         const product = await db.product.findUnique({
             where: {
-                id,
+                slug,
             },
             select: {
                 ...productFullSelect,

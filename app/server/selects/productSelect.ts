@@ -3,6 +3,7 @@ import type { Prisma } from "#server/generated/prisma/client";
 export const productPreviewSelect = {
     id: true,
     name: true,
+    slug: true,
     price: true,
     images: {
         take: 1,
@@ -12,7 +13,7 @@ export const productPreviewSelect = {
             position: true,
         },
     },
-    section: {
+    category: {
         select: {
             id: true,
             name: true,
@@ -23,6 +24,7 @@ export const productPreviewSelect = {
 export const productFullSelect = {
     id: true,
     name: true,
+    slug: true,
     price: true,
     images: {
         select: {
@@ -31,7 +33,7 @@ export const productFullSelect = {
             position: true,
         },
     },
-    section: {
+    category: {
         select: {
             id: true,
             name: true,

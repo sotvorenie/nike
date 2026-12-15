@@ -8,7 +8,7 @@ const userStore = useUserStore();
 
 const route = useRoute()
 
-const {data: currentProduct} = useNuxtData<Product>(`product-${route.params.id}`)
+const {data: currentProduct} = useNuxtData<Product>(`product-${route.params.slug}`)
 
 const {
   data: products,
@@ -19,7 +19,7 @@ const {
 )
 
 const filteredProducts = computed(() => {
-  return products.value?.data.filter(product => product.id !== (currentProduct.value?.id ?? -1)) ?? []
+  return products.value?.data.products.filter(product => product.id !== (currentProduct.value?.id ?? -1)) ?? []
 })
 
 watch(

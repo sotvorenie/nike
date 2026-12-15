@@ -20,7 +20,7 @@ const {nextSignal, isCurrent, abort} = useAbortableRequest()
 
 const {isTablet} = useResponsive()
 
-const {data: product} = useNuxtData<Product>(`product-${route.params.id}`)
+const {data: product} = useNuxtData<Product>(`product-${route.params.slug}`)
 
 const isAvailable = computed(() => {
   return product.value?.variants.some(variant => variant.isAvailable)

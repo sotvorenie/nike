@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const route = useRoute()
 
-const {data: product} = useNuxtData<Product>(`product-${route.params.id}`)
+const {data: product} = useNuxtData<Product>(`product-${route.params.slug}`)
 
 import SelectUi from "~/components/ui/SelectUi.vue";
 
@@ -24,7 +24,7 @@ const options = computed<Option[]>(() => {
             placeholder="1"
             :options="options"
             is-absolute
-            :is-disabled="!activeVariant"
+            :is-disabled="!activeVariant || !options.length"
   />
 
 </template>

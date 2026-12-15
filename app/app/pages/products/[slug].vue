@@ -11,21 +11,17 @@ const userStore = useUserStore();
 
 const route = useRoute()
 
-const id = computed(() => {
-  const raw = route.params.id
-  const n = Number(Array.isArray(raw) ? raw[0] : raw)
-  if (!Number.isInteger(n) || n <= 0) {
-    throw createError({ status: 404, statusText: 'Product not found' })
-  }
-  return n
+const slug = computed(() => {
+  const s = route.params.slug
+  return (Array.isArray(s) ? s[0] : s) ?? ''
 })
 
 const {
   data: product,
   refresh: refreshProduct,
 } = await useAsyncData(
-    () => `product-${id.value}`,
-    () => ProductService.getProduct({id: id.value}),
+    () => `product-${slug.value}`,
+    () => ProductService.getProduct({slug: slug.value}),
 )
 
 if (!product.value) {

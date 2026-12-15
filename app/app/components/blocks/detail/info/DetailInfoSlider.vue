@@ -5,7 +5,7 @@ import {Fancybox} from "@fancyapps/ui";
 
 const route = useRoute()
 
-const {data: product} = useNuxtData<Product>(`product-${route.params.id}`)
+const {data: product} = useNuxtData<Product>(`product-${route.params.slug}`)
 
 const images = computed(() => {
   return product.value?.images ?? []

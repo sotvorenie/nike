@@ -24,13 +24,13 @@ export const ProductService = {
 
     getProduct(
         payload: {
-            id: number,
+            slug: string,
             signal?: AbortSignal,
         }
     ): Promise<Product> {
-        const { id, signal } = payload
+        const { slug, signal } = payload
 
-        return api(`/products/${id}`, {
+        return api(`/products/${slug}`, {
             signal,
         })
     }

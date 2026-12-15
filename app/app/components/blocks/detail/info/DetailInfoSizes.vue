@@ -3,7 +3,7 @@ import type {ProductVariant} from "~/types/product.ts";
 
 const route = useRoute()
 
-const {data: product} = useNuxtData<Product>(`product-${route.params.id}`)
+const {data: product} = useNuxtData<Product>(`product-${route.params.slug}`)
 
 const activeVariant = inject<Ref<ProductVariant | null>>('activeVariant')
 </script>

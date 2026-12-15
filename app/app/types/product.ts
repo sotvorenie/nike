@@ -12,6 +12,7 @@ export interface ProductVariant {
 export interface ProductPreview {
     id: number
     name: string
+    slug: string
     price: number
     isLiked: boolean
     images: {
@@ -19,7 +20,7 @@ export interface ProductPreview {
         url: string
         position: ProductImagePosition
     }[]
-    section: {
+    category: {
         id: number
         name: string
     }
@@ -28,6 +29,7 @@ export interface ProductPreview {
 export interface Product {
     id: number
     name: string
+    slug: string
     about: string
     price: number
     isLiked: boolean
@@ -36,7 +38,7 @@ export interface Product {
         url: string
         position: ProductImagePosition
     }[]
-    section: {
+    category: {
         id: number
         name: string
     }

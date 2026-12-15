@@ -50,7 +50,7 @@ watch(
       <NewArrivalsFilters/>
     </div>
 
-    <NewArrivalsProducts :products="products?.data ?? []"
+    <NewArrivalsProducts :products="products?.data?.products ?? []"
                          :total="products?.meta.total ?? 0"
     />
   </div>

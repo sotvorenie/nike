@@ -24,7 +24,7 @@ watch(
 
   <ProductsSliderSection title="NEW ARRIVALS"
                          :link="{label: 'See all items', href: '#'}"
-                         :products="products?.data ?? []"
+                         :products="products?.data?.products ?? []"
   />
 
 </template>

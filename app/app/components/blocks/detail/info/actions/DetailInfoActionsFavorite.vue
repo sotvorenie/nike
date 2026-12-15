@@ -8,7 +8,7 @@ import LikeIcon from "~/components/icons/LikeIcon.vue";
 
 const route = useRoute()
 
-const {data: product} = useNuxtData<Product>(`product-${route.params.id}`)
+const {data: product} = useNuxtData<Product>(`product-${route.params.slug}`)
 
 const {nextSignal, isCurrent} = useAbortableRequest()
 
