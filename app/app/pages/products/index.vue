@@ -7,6 +7,7 @@ import NewArrivalsProducts from "~/components/blocks/new_arrivals/NewArrivalsPro
 import PageTopSectionWithBreadcrumbs from "~/components/common/PageTopSectionWithBreadcrumbs.vue";
 
 import useUserStore from "~/stores/useUserStore.ts";
+import type {ActiveFilters} from "~/types/filter.ts";
 const userStore = useUserStore();
 
 const pageTitle = 'New arrivals'
@@ -27,23 +28,37 @@ const page = ref<number>(1)
 const filters = ref<Filters>()
 provide('filters', filters)
 
-const {
-  data: products,
-  refresh: refreshProducts,
-} = await useAsyncData(
-    "products",
-    () => ProductService.getProducts({
-      page: page.value,
-      filters: {
-        includeFilters: true,
-      }
-    })
+const activeFilters = ref<ActiveFilters>({})
+provide('activeFilters', activeFilters)
+
+const { data: products, refresh: refreshProducts } = await useAsyncData(
+    'products',
+    () => {
+      const { size, price, ...rest } = activeFilters.value ?? {}
+
+      return ProductService.getProducts({
+        page: page.value,
+        filters: {
+          includeFilters: true,
+          ...rest,
+          ...(size && { size: +size }),
+          ...(price && { price: `${price[0]}-${price[1]}` }),
+        },
+      })
+    },
+    { watch: [page] },
 )
 filters.value = products.value?.data?.filters
 
 watch(
     () => userStore.isLogged,
     () => refreshProducts(),
+)
+
+watch(
+    activeFilters,
+    () => refreshProducts(),
+    {deep: true},
 )
 </script>
 

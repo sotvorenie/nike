@@ -1,10 +1,14 @@
 <script setup lang="ts">
+import type {ActiveFilters} from "~/types/filter.ts";
+
 import ProductCard from "~/components/common/ProductCard.vue";
 
 defineProps<{
   products: ProductPreview[]
   total: number
 }>()
+
+const activeFilters = inject<Ref<ActiveFilters>>('activeFilters')
 </script>
 
 <template>
@@ -16,6 +20,7 @@ defineProps<{
 
         <button class="underline font-bold hover:text-red"
                 type="button"
+                @click="activeFilters = {}"
         >
           Clear all filters
         </button>

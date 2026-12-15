@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import type {Gender} from "#server/generated/prisma/enums.ts";
+import type {ActiveFilters} from "~/types/filter.ts";
+
 import NewArrivalFiltersButton
   from "~/components/blocks/new_arrivals/newArrivalFilters/NewArrivalFiltersButton.vue";
 
@@ -8,6 +11,7 @@ import RangeSlider from "~/components/ui/RangeSlider.vue";
 import ButtonUi from "~/components/ui/ButtonUi.vue";
 
 const filters = inject<Ref<Filters>>('filters')
+const activeFilters = inject<Ref<ActiveFilters>>('activeFilters')
 
 const genderOptions = computed<Option[]>(() => {
   return filters?.value?.genders.map(gender => ({
@@ -60,29 +64,39 @@ watch(
 <template>
 
   <div class="flex gap-6">
-    <SelectUi :options="genderOptions"
+    <SelectUi :model-value="activeFilters?.gender"
+              :options="genderOptions"
               placeholder="Gender"
               is-absolute
+              @update:model-value="(val) => activeFilters && (activeFilters.gender = (val as Gender | null) ?? undefined)"
     />
 
-    <SelectUi :options="categoryOptions"
+    <SelectUi :model-value="activeFilters?.category"
+              :options="categoryOptions"
               placeholder="Category"
               is-absolute
+              @update:model-value="(val) => activeFilters && (activeFilters.category = val ?? undefined)"
     />
 
-    <SelectUi :options="productTypeOptions"
+    <SelectUi :model-value="activeFilters?.productType"
+              :options="productTypeOptions"
               placeholder="Product type"
               is-absolute
+              @update:model-value="(val) => activeFilters && (activeFilters.productType = val ?? undefined)"
     />
 
-    <SelectUi :options="sizeOptions"
+    <SelectUi :model-value="activeFilters?.size"
+              :options="sizeOptions"
               placeholder="Size"
               is-absolute
+              @update:model-value="(val) => activeFilters && (activeFilters.size = val ?? undefined)"
     />
 
-    <SelectUi :options="colorOptions"
+    <SelectUi :model-value="activeFilters?.color"
+              :options="colorOptions"
               placeholder="Color"
               is-absolute
+              @update:model-value="(val) => activeFilters && (activeFilters.color = val ?? undefined)"
     />
 
     <Modal>
@@ -108,7 +122,10 @@ watch(
                     size="small"
                     variant="dark"
                     has-border
-                    @click="close"
+                    @click="() => {
+                      activeFilters && (activeFilters.price = range)
+                      close()
+                    }"
           >
             Confirm
           </ButtonUi>

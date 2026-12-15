@@ -16,3 +16,12 @@ export interface Filters {
         max: number
     }
 }
+
+export interface ActiveFilters {
+    gender?: Gender
+    category?: string
+    productType?: string
+    color?: string
+    size?: string
+    price?: [number, number]
+}
