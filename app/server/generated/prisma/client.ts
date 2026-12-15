@@ -72,10 +72,20 @@ export type ProductImage = Prisma.ProductImageModel
  */
 export type ProductVariant = Prisma.ProductVariantModel
 /**
- * Model Section
+ * Model Category
  * 
  */
-export type Section = Prisma.SectionModel
+export type Category = Prisma.CategoryModel
+/**
+ * Model ProductType
+ * 
+ */
+export type ProductType = Prisma.ProductTypeModel
+/**
+ * Model Color
+ * 
+ */
+export type Color = Prisma.ColorModel
 /**
  * Model Order
  * 

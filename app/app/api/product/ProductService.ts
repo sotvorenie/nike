@@ -1,3 +1,6 @@
+import type {PaginatedMultiResponse} from "~/types/response.ts";
+import type {ProductsResponse} from "~/types/product.ts";
+
 import {api} from "~/api";
 
 export const ProductService = {
@@ -7,7 +10,7 @@ export const ProductService = {
             limit?: number,
             signal?: AbortSignal,
         } = {}
-    ): Promise<PaginatedResponse<ProductPreview>> {
+    ): Promise<PaginatedMultiResponse<ProductsResponse>> {
         const { page = 1, limit = 21, signal } = payload
 
         return api('/products', {

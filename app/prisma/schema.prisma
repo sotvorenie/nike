@@ -17,6 +17,12 @@ enum OrderStatus {
   PAID
 }
 
+enum Gender {
+  MEN
+  WOMAN
+  UNISEX
+}
+
 model User {
   id           Int    @id @default(autoincrement())
   name         String @db.VarChar(20)
@@ -64,20 +70,26 @@ model CartItem {
 }
 
 model Product {
-  id    Int     @id @default(autoincrement())
-  name  String  @db.VarChar(255)
-  about String? @db.Text
-  price Float
+  id     Int     @id @default(autoincrement())
+  name   String  @db.VarChar(255)
+  slug   String  @unique @db.VarChar(60)
+  about  String? @db.Text
+  price  Float
+  gender Gender  @default(UNISEX)
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  sectionId Int?
+  categoryId    Int?
+  productTypeId Int?
+  colorId       Int?
 
-  images   ProductImage[]
-  variants ProductVariant[]
-  section  Section?         @relation(fields: [sectionId], references: [id], onDelete: SetNull)
-  like     Like[]
+  images      ProductImage[]
+  variants    ProductVariant[]
+  like        Like[]
+  category    Category?        @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  productType ProductType?     @relation(fields: [productTypeId], references: [id])
+  colors      Color[]
 
   @@map("products")
 }
@@ -107,16 +119,46 @@ model ProductVariant {
   @@map("product_variants")
 }
 
-model Section {
+model Category {
   id   Int    @id @default(autoincrement())
   name String @unique @db.VarChar(255)
+  slug String @unique @db.VarChar(60)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  products    Product[]
+  productType ProductType[]
+
+  @@map("categories")
+}
+
+model ProductType {
+  id   Int    @id @default(autoincrement())
+  name String
+  slug String @unique @db.VarChar(60)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  products   Product[]
+  category   Category? @relation(fields: [categoryId], references: [id])
+  categoryId Int?
+
+  @@map("product_types")
+}
+
+model Color {
+  id   Int    @id @default(autoincrement())
+  name String
+  slug String @unique @db.VarChar(60)
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
   products Product[]
 
-  @@map("sections")
+  @@map("colors")
 }
 
 model Order {

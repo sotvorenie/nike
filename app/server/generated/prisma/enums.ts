@@ -23,3 +23,12 @@ export const OrderStatus = {
 } as const
 
 export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
+
+
+export const Gender = {
+  MEN: 'MEN',
+  WOMAN: 'WOMAN',
+  UNISEX: 'UNISEX'
+} as const
+
+export type Gender = (typeof Gender)[keyof typeof Gender]

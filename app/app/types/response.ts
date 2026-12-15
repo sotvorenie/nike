@@ -7,3 +7,8 @@ export interface ListResponse<T> {
 export interface PaginatedResponse<T> extends ListResponse<T> {
     meta: Meta
 }
+
+export interface PaginatedMultiResponse<T> {
+    data: T
+    meta: Meta
+}

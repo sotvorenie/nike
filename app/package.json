@@ -9,6 +9,7 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "db:migrate": "prisma migrate dev",
+    "db:migrate-deploy": "prisma migrate deploy",
     "db:studio": "prisma studio",
     "db:reset": "prisma migrate reset",
     "db:generate": "prisma generate"
@@ -27,6 +28,7 @@
     "pg": "^8.23.1",
     "pinia": "^4.1.0",
     "swiper": "^14.5.0",
+    "transliteration": "^2.7.0",
     "vue": "^3.5.46",
     "vue-router": "^5.5.3",
     "zod": "^4.6.7"

@@ -1,0 +1,1 @@
+export const toNum = (v: string | undefined) => (v ? Number(v) : undefined)
