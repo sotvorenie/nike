@@ -10,45 +10,18 @@ import SelectUi from "~/components/ui/SelectUi.vue";
 import RangeSlider from "~/components/ui/RangeSlider.vue";
 import ButtonUi from "~/components/ui/ButtonUi.vue";
 
+defineProps<{
+  genderOptions: Option[]
+  categoryOptions: Option[]
+  productTypeOptions: Option[]
+  sizeOptions: Option[]
+  colorOptions: Option[]
+}>()
+
+const range = defineModel<[number, number]>('range')
+
 const filters = inject<Ref<Filters>>('filters')
 const activeFilters = inject<Ref<ActiveFilters>>('activeFilters')
-
-const genderOptions = computed<Option[]>(() => {
-  return filters?.value?.genders.map(gender => ({
-    label: `${gender[0]}${gender.slice(1, gender.length).toLowerCase()}`,
-    value: gender,
-  })) ?? []
-})
-
-const categoryOptions = computed<Option[]>(() => {
-  return filters?.value?.categories.map(category => ({
-    label: category.name,
-    value: category.slug,
-  })) ?? []
-})
-
-const productTypeOptions = computed<Option[]>(() => {
-  return filters?.value?.productTypes.map(productType => ({
-    label: productType.name,
-    value: productType.slug,
-  })) ?? []
-})
-
-const sizeOptions = computed<Option[]>(() => {
-  return filters?.value?.sizes.map(size => ({
-    label: String(size),
-    value: String(size),
-  })) ?? []
-})
-
-const colorOptions = computed<Option[]>(() => {
-  return filters?.value?.colors.map(color => ({
-    label: color.name,
-    value: color.slug,
-  })) ?? []
-})
-
-const range = ref<[number, number]>([0, 1000])
 </script>
 
 <template>
