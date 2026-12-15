@@ -72,8 +72,6 @@ export const ProductService = {
             }),
         }
 
-        console.log(filters.sortBy)
-
         const ORDER_BY: Record<SortBy, Prisma.ProductOrderByWithRelationInput> = {
             date: { createdAt: 'desc' },
             cheap: { price: 'asc' },
@@ -177,7 +175,7 @@ export const ProductService = {
                 categories,
                 productTypes,
                 colors,
-                sizes: sizes.map(s => s.size),
+                sizes: sizes.map((s: any) => s.size),
                 price: {
                     min: prices._min.price,
                     max: prices._max.price,
