@@ -9,6 +9,10 @@ defineProps<{
 }>()
 
 const activeFilters = inject<Ref<ActiveFilters>>('activeFilters')
+
+const listRef = ref<HTMLElement | null>(null)
+
+useAutoAnimate(listRef)
 </script>
 
 <template>
@@ -28,6 +32,7 @@ const activeFilters = inject<Ref<ActiveFilters>>('activeFilters')
 
       <ul v-if="products?.length"
           class="grid xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-10 gap-y-10 lg:gap-y-20"
+          ref="listRef"
       >
         <li v-for="product in products"
             :key="product.id"
