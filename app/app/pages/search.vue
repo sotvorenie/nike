@@ -31,6 +31,7 @@ const breadcrumbsLinks = computed(() => [
   },
 ])
 
+const containerRef = ref<HTMLElement | null>(null)
 const listRef = ref<HTMLElement | null>(null)
 const inputRef = ref<HTMLInputElement | null>(null)
 
@@ -72,7 +73,14 @@ const searchProducts = async () => {
   }
 }
 
+const handleClickOutside = (e: MouseEvent) => {
+  if (!containerRef.value?.contains(e.target as Node)) inFocus.value = false
+}
+
 useAutoAnimate(listRef)
+
+onMounted(() => globalThis.addEventListener('click', handleClickOutside))
+onBeforeUnmount(() => globalThis.removeEventListener('click', handleClickOutside))
 </script>
 
 <template>
@@ -82,7 +90,7 @@ useAutoAnimate(listRef)
                                    :title="pageTitle"
     />
 
-    <section>
+    <section ref="containerRef">
       <div class="container flex gap-1 md:gap-3">
         <div class="relative grow">
           <InputUi title=""

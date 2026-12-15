@@ -50,6 +50,7 @@ watch(
 
   <ul v-if="hints.length && !isSelected && name && inFocus"
       class="absolute z-10 top-[calc(100%_-_6px)] bg-gray-300 w-full px-2 pb-2 pt-4 rounded-b-lg flex flex-col gap-2"
+      ref="listRef"
   >
     <li v-for="hint in hints"
         :key="hint"
