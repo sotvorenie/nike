@@ -1,4 +1,4 @@
-import type {Gender} from "#server/generated/prisma/enums.ts";
+import {Gender} from "#server/generated/prisma/enums.ts";
 
 import {productFullSelect, productPreviewSelect} from "#server/selects/productSelect";
 
@@ -32,6 +32,9 @@ export const ProductService = {
         }
 
         const where = {
+            ...(filters.gender && {
+                gender: filters.gender,
+            }),
             ...(filters.category && {
                 category: {
                     slug: filters.category,
@@ -156,6 +159,7 @@ export const ProductService = {
             ])
 
             filtersData = {
+                genders: Object.values(Gender),
                 categories,
                 productTypes,
                 colors,

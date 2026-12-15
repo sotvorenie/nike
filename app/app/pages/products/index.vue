@@ -24,13 +24,22 @@ const breadcrumbsLinks = computed(() => [
 
 const page = ref<number>(1)
 
+const filters = ref<Filters>()
+provide('filters', filters)
+
 const {
   data: products,
   refresh: refreshProducts,
 } = await useAsyncData(
     "products",
-    () => ProductService.getProducts({page: page.value})
+    () => ProductService.getProducts({
+      page: page.value,
+      filters: {
+        includeFilters: true,
+      }
+    })
 )
+filters.value = products.value?.data?.filters
 
 watch(
     () => userStore.isLogged,

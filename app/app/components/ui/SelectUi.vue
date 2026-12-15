@@ -76,7 +76,7 @@ onBeforeUnmount(() => window.removeEventListener('click', onClick))
          v-show="isOpen"
          class="absolute top-full z-10 bg-white border border-brown-300 border-t-0 w-[calc(100%_+_2px)] -left-[1px]"
     >
-      <ul class="flex flex-col gap-2 px-3 pb-4.5">
+      <ul class="flex flex-col gap-2 px-3 pb-4.5 max-h-40 overflow-y-auto">
         <li v-for="option in options"
             :key="option.value"
         >
@@ -102,7 +102,7 @@ onBeforeUnmount(() => window.removeEventListener('click', onClick))
          ]"
     >
       <div class="min-h-0">
-        <ul class="flex flex-col gap-2 px-3 pb-4.5">
+        <ul class="flex flex-col gap-2 px-3 pb-4.5 max-h-40 overflow-y-auto">
           <li v-for="option in options" :key="option.value">
             <button class="hover:text-red font-medium text-left truncate w-full"
                     :title="option.label"

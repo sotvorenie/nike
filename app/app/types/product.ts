@@ -1,5 +1,3 @@
-import type {Filter} from "~/types/filter.ts";
-
 export type ProductImagePosition = "CENTER" | "BOTTOM"
 
 export interface ProductVariant {
@@ -47,14 +45,5 @@ export interface Product {
 
 export interface ProductsResponse {
     products: ProductPreview[]
-    filters?: {
-        categories: Filter[]
-        productTypes: Filter[]
-        colors: Filter[]
-        sizes: number[]
-        price: {
-            min: number
-            max: number
-        }
-    }
+    filters?: Filters
 }
