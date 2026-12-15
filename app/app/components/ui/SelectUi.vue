@@ -20,7 +20,7 @@ const selectRef = ref<HTMLElement | null>(null)
 
 const visibleLabel = computed(() => {
   if (activeElement.value) {
-    return props.options.find(option => option.label === activeElement.value)?.label ?? activeElement.value
+    return props.options.find(option => option.value === activeElement.value)?.label ?? activeElement.value
   }
 
   return props.placeholder ?? 'Select'

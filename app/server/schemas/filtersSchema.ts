@@ -4,6 +4,8 @@ import {Gender} from "#server/generated/prisma/enums.ts";
 
 import {toNum} from "#server/utils/toNum.ts";
 
+import {sortData} from "~/constants/sort.ts";
+
 export const filtersSchema = z.object({
     page: z.string().optional().default('1').transform(Number),
     limit: z.string().optional().default('21').transform(Number),
@@ -17,7 +19,8 @@ export const filtersSchema = z.object({
     product_type: z.string().optional(),
     size: z.string().optional().transform(toNum),
     price: z.string().optional(),
-    color: z.string().optional()
+    color: z.string().optional(),
+    sort_by: z.enum(sortData.map(o => o.value)).optional(),
 }).transform((q) => ({
     includeFilters: q.include_filters,
     gender: q.gender,
@@ -28,4 +31,5 @@ export const filtersSchema = z.object({
     color: q.color,
     page: q.page,
     limit: q.limit,
+    sortBy: q.sort_by,
 }))

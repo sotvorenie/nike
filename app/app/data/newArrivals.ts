@@ -123,18 +123,3 @@ export const colorOptionsData: Option[] = [
         value: "2",
     },
 ]
-
-export const sortByData: Option[] = [
-    {
-        label: 'Date',
-        value: 'date',
-    },
-    {
-        label: 'Price',
-        value: 'price',
-    },
-    {
-        label: 'Popularity',
-        value: 'popularity',
-    },
-]

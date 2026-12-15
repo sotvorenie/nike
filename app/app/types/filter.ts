@@ -1,5 +1,7 @@
 import type {Gender} from "#server/generated/prisma/enums.ts";
 
+import type {SortBy} from "#shared/types/sort.ts";
+
 export interface Filter {
     name: string
     slug: string
@@ -24,4 +26,5 @@ export interface ActiveFilters {
     color?: string
     size?: string
     price?: [number, number]
+    sortBy?: SortBy
 }

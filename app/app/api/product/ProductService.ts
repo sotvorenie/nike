@@ -18,6 +18,7 @@ export const ProductService = {
                 size?: number,
                 price?: string,
                 color?: string,
+                sortBy?: string,
             },
             signal?: AbortSignal,
         } = {}
@@ -36,6 +37,7 @@ export const ProductService = {
                 size: filters?.size,
                 price: filters?.price,
                 color: filters?.color,
+                sort_by: filters?.sortBy,
             },
             signal,
         })

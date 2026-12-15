@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type {ActiveFilters} from "~/types/filter.ts";
+
 import {ProductService} from "~/api/product/ProductService.ts";
 
 import NewArrivalsFilters from "~/components/blocks/new_arrivals/newArrivalFilters/NewArrivalsFilters.vue";
@@ -7,7 +9,6 @@ import NewArrivalsProducts from "~/components/blocks/new_arrivals/NewArrivalsPro
 import PageTopSectionWithBreadcrumbs from "~/components/common/PageTopSectionWithBreadcrumbs.vue";
 
 import useUserStore from "~/stores/useUserStore.ts";
-import type {ActiveFilters} from "~/types/filter.ts";
 const userStore = useUserStore();
 
 const pageTitle = 'New arrivals'

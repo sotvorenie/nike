@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import {sortByData} from "~/data/newArrivals.ts";
+import type {SortBy} from "#shared/types/sort.ts";
+
+import {sortData} from "~/constants/sort.ts";
 
 import SelectUi from "~/components/ui/SelectUi.vue";
 
@@ -9,6 +11,8 @@ import NewArrivalFiltersMobile
   from "~/components/blocks/new_arrivals/newArrivalFilters/NewArrivalFiltersMobile.vue";
 
 const {isDesktop} = useResponsive()
+
+const activeFilters = inject<Ref<ActiveFilters>>('activeFilters')
 </script>
 
 <template>
@@ -19,9 +23,11 @@ const {isDesktop} = useResponsive()
 
       <NewArrivalFiltersMobile v-else/>
 
-      <SelectUi :options="sortByData"
+      <SelectUi :model-value="activeFilters?.sortBy"
+                :options="sortData"
                 placeholder="Sort By"
                 is-absolute
+                @update:model-value="(val) => activeFilters && (activeFilters.sortBy = (val as SortBy))"
       />
     </div>
   </section>

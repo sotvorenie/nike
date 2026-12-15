@@ -49,16 +49,6 @@ const colorOptions = computed<Option[]>(() => {
 })
 
 const range = ref<[number, number]>([0, 1000])
-
-watch(
-    () => filters?.value?.price,
-    (price) => {
-      if (price) {
-        range.value = [price.min ?? 0, price.max ?? 1000]
-      }
-    },
-    {immediate: true},
-)
 </script>
 
 <template>
@@ -111,10 +101,11 @@ watch(
           <div class="flex flex-col gap-2">
             <span class="font-semibold">Price:</span>
             <RangeSlider
-                v-model="range"
+                :model-value="[filters?.price.min ?? 0, filters?.price.max ?? 1000]"
                 :min="filters?.price.min ?? 0"
                 :max="filters?.price.max ?? 1000"
                 :step="1"
+                @update:model-value="val => range = val"
             />
           </div>
 

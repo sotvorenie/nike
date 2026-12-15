@@ -1,0 +1,1 @@
+export type SortBy = 'cheap' | 'expensive' | 'popularity' | 'date'

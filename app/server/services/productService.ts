@@ -1,5 +1,7 @@
 import {Gender} from "#server/generated/prisma/enums.ts";
 
+import type {SortBy} from '~~/shared/types/sort'
+
 import {productFullSelect, productPreviewSelect} from "#server/selects/productSelect";
 
 export const ProductService = {
@@ -12,6 +14,7 @@ export const ProductService = {
             size: number | undefined,
             price: string | undefined,
             color: string | undefined,
+            sortBy: SortBy | undefined,
         },
         page: number,
         limit: number,
@@ -69,6 +72,16 @@ export const ProductService = {
             }),
         }
 
+        console.log(filters.sortBy)
+
+        const ORDER_BY: Record<SortBy, Prisma.ProductOrderByWithRelationInput> = {
+            date: { createdAt: 'desc' },
+            cheap: { price: 'asc' },
+            expensive: { price: 'desc' },
+            popularity: { like: { _count: 'desc' } },
+        }
+        const orderBy = filters.sortBy ? ORDER_BY[filters.sortBy] : undefined
+
         const [products, total] = await Promise.all([
             db.product.findMany({
                 where,
@@ -85,6 +98,7 @@ export const ProductService = {
                 },
                 skip,
                 take: limit,
+                orderBy,
             }),
             db.product.count({where}),
         ])
