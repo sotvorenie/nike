@@ -69,7 +69,7 @@ const deleteItem = async (id: number) => {
   <div :class="['has-pb', hasItems && 'has-gap']">
     <div>
       <PageTopSectionWithBreadcrumbs :breadcrumbs-links="breadcrumbsLinks"
-                                     title="Cart"
+                                     :title="pageTitle"
                                      :title-counter="cartProducts?.length ?? 0"
       />
 

@@ -20,10 +20,11 @@ export const ProductService = {
                 color?: string,
                 sortBy?: string,
             },
+            name?: string,
             signal?: AbortSignal,
         } = {}
     ): Promise<PaginatedMultiResponse<ProductsResponse>> {
-        const { page = 1, limit = 21, signal } = payload
+        const { page = 1, limit = 21, name, signal } = payload
         const filters = payload.filters
 
         return api('/products', {
@@ -38,6 +39,7 @@ export const ProductService = {
                 price: filters?.price,
                 color: filters?.color,
                 sort_by: filters?.sortBy,
+                name,
             },
             signal,
         })

@@ -68,7 +68,7 @@ watch(
   <div class="has-pb flex flex-col gap-10 md:gap-20">
     <div>
       <PageTopSectionWithBreadcrumbs :breadcrumbs-links="breadcrumbsLinks"
-                                     title="New arrivals"
+                                     :title="pageTitle"
                                      :title-counter="products?.meta.total ?? 0"
       />
 

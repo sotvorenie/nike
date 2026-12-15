@@ -50,7 +50,7 @@ const deleteItem = (id: number) => {
 
   <div class="has-pb">
     <PageTopSectionWithBreadcrumbs :breadcrumbs-links="breadcrumbsLinks"
-                                   title="Favorites"
+                                   :title="pageTitle"
                                    :title-counter="products?.meta?.total ?? 0"
     />
 

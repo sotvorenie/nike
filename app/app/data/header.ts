@@ -36,7 +36,7 @@ export const headerActionLinks: MenuLinkWithIcon[] = [
     {
         id: 1,
         icon: SearchIcon,
-        href: '#',
+        href: '/search',
         isAuthRequired: false,
         title: 'Search',
     },

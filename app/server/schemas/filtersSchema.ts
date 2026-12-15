@@ -21,15 +21,4 @@ export const filtersSchema = z.object({
     price: z.string().optional(),
     color: z.string().optional(),
     sort_by: z.enum(sortData.map(o => o.value)).optional(),
-}).transform((q) => ({
-    includeFilters: q.include_filters,
-    gender: q.gender,
-    category: q.category,
-    productType: q.product_type,
-    size: q.size,
-    price: q.price,
-    color: q.color,
-    page: q.page,
-    limit: q.limit,
-    sortBy: q.sort_by,
-}))
+})

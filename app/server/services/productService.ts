@@ -18,6 +18,7 @@ export const ProductService = {
         },
         page: number,
         limit: number,
+        name?: string,
         currentUserId?: number | null,
     ) {
         const skip = getSkip(page, limit)
@@ -69,6 +70,12 @@ export const ProductService = {
                         slug: filters.color,
                     },
                 },
+            }),
+            ...(name && {
+                name: {
+                    contains: name,
+                    mode: 'insensitive' as const,
+                }
             }),
         }
 
