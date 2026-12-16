@@ -4,11 +4,11 @@ import {ProductService} from "#server/services/productService.ts";
 
 import {pageLimitSchema} from "#server/schemas/pageLimitSchema.ts";
 import {filtersSchema} from "#server/schemas/filtersSchema.ts";
-import {nameSchema} from "#server/schemas/nameSchema.ts";
+import {nameOptionalSchema} from "#server/schemas/nameSchema.ts";
 
 export default defineEventHandler(async (event) => {
     const querySchema = pageLimitSchema
-        .extend(nameSchema.shape)
+        .extend(nameOptionalSchema.shape)
         .extend(filtersSchema.shape)
     const query = await getValidatedQuery(event, querySchema.parse)
     const {
