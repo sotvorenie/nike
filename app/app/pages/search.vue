@@ -34,10 +34,8 @@ const breadcrumbsLinks = computed(() => [
 
 const containerRef = ref<HTMLElement | null>(null)
 const listRef = ref<HTMLElement | null>(null)
-const inputRef = ref<HTMLInputElement | null>(null)
 
-const name = ref<string>(typeof route.query.s === 'string' ? route.query.s : '')
-const isSelected = ref<boolean>(false)
+const name = ref<string>('')
 const inFocus = ref<boolean>(false)
 
 const products = ref<ProductPreview[]>([])
@@ -45,10 +43,12 @@ const page = ref<number>(1)
 const isLoading = ref<boolean>(false)
 
 const searchProducts = async () => {
-  if (isLoading.value) return
+  const search = name.value.trim().toLowerCase()
+  if (!search) return
 
   isLoading.value = true
   inFocus.value = false
+
   const signal = nextSignal()
 
   try {
@@ -57,14 +57,9 @@ const searchProducts = async () => {
       name: name.value.toLowerCase(),
     })
 
-    products.value = response.data.products
+    if (!isCurrent(signal)) return
 
-    await router.replace({
-      query: {
-        ...route.query,
-        s: name.value || undefined,
-      },
-    })
+    products.value = response.data.products
   } catch (err: unknown) {
     if (isCanceledErr(err)) return
   } finally {
@@ -78,9 +73,30 @@ const handleClickOutside = (e: MouseEvent) => {
   if (!containerRef.value?.contains(e.target as Node)) inFocus.value = false
 }
 
+const setNameToQuery = async (value: string) => {
+  await router.replace({
+    query: {
+      ...route.query,
+      s: value || undefined,
+    },
+  })
+}
+
 useAutoAnimate(listRef)
 
-onMounted(() => globalThis.addEventListener('click', handleClickOutside))
+watch(
+    name,
+    useDebounceFn((val) => {
+      setNameToQuery(val)
+    }, 500)
+)
+
+onMounted(() => {
+  name.value = typeof route.query.s === 'string' ? route.query.s : ''
+
+  globalThis.addEventListener('click', handleClickOutside)
+  searchProducts()
+})
 onBeforeUnmount(() => globalThis.removeEventListener('click', handleClickOutside))
 </script>
 
@@ -97,14 +113,11 @@ onBeforeUnmount(() => globalThis.removeEventListener('click', handleClickOutside
           <InputUi title=""
                    v-model="name"
                    class="relative z-100"
-                   @input="isSelected = false"
                    @focus="inFocus = true"
-                   ref="inputRef"
           />
 
           <SearchHints v-model:name="name"
-                       v-model:is-selected="isSelected"
-                       :in-focus="inFocus"
+                       v-model:in-focus="inFocus"
                        @search="searchProducts"
           />
         </div>

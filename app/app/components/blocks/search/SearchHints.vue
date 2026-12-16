@@ -4,21 +4,17 @@ import {SearchService} from "~/api/search/SearchService.ts";
 
 const {nextSignal} = useAbortableRequest()
 
-defineProps<{
-  inFocus: boolean
-}>()
-
 const emit = defineEmits<{
   search: []
 }>()
 
 const name = defineModel<string>('name')
-const isSelected = defineModel<boolean>('isSelected')
+const inFocus = defineModel<boolean>('inFocus')
 
 const hints = ref<string[]>([])
 
 const handleSearch = (search: string) => {
-  isSelected.value = true
+  inFocus.value = false
   name.value = search
   emit('search')
 }
@@ -41,14 +37,14 @@ const throttledGetHints = useThrottleFn(getHints, 400)
 watch(
     name,
     () => {
-      if (!isSelected.value) throttledGetHints()
+      if (inFocus.value) throttledGetHints()
     }
 )
 </script>
 
 <template>
 
-  <ul v-if="hints.length && !isSelected && name && inFocus"
+  <ul v-if="hints.length && name && inFocus"
       class="absolute z-10 top-[calc(100%_-_6px)] bg-gray-300 w-full px-2 pb-2 pt-4 rounded-b-lg flex flex-col gap-2"
       ref="listRef"
   >
